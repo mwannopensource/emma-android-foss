@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle ember halo -->
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="#FF7A3D"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <!-- Primary 4-point radiant Emma star -->
+    <path android:pathData="M54,25 C55.6,41 67,52.4 83,54 C67,55.6 55.6,67 54,83 C52.4,67 41,55.6 25,54 C41,52.4 52.4,41 54,25 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="78"
+                android:endY="78"
+                android:startX="30"
+                android:startY="28"
+                android:type="linear">
+                <item android:color="#FFE1B5" android:offset="0.0" />
+                <item android:color="#FFA54C" android:offset="0.4" />
+                <item android:color="#FF7A3D" android:offset="0.72" />
+                <item android:color="#E8513A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Companion spark accent -->
+    <path
+        android:fillColor="#FFD29A"
+        android:pathData="M74,31 C74.7,35 77,37.3 81,38 C77,38.7 74.7,41 74,45 C73.3,41 71,38.7 67,38 C71,37.3 73.3,35 74,31 Z" />
+</vector>

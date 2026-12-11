@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    <uses-permission
+        android:name="android.permission.STATUS_BAR"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.NETWORK_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".core.EmmaApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Emma"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <meta-data
+            android:name="android.app.default_searchable"
+            android:value=".search.EmmaSearchActivity" />
+
+        <!-- Main Emma App -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.wannlabs.emma.main"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="emma" />
+            </intent-filter>
+        </activity>
+
+        <!-- Translucent Floating Digital Assistant Overlay (Power button / Corner swipe / Tile / Widget) -->
+        <activity
+            android:name=".assistant.AssistantOverlayActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Emma.Overlay"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH_LONG_PRESS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share Sheet Target ("Share to Emma") -->
+        <activity
+            android:name=".assistant.ShareReceiverActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_to_emma"
+            android:theme="@style/Theme.Emma.Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+
+        <!-- Persistent Background Foreground Service (specialUse: zero 6h timeout on Android 15-16) -->
+        <service
+            android:name=".background.EmmaBackgroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Emma OS Launcher floating taskbar, quick-settings pull-down shade handle, lock-screen controller, and assistant background routines." />
+        </service>
+
+        <!-- Notification Listener Service (Reads WhatsApp, SMS, Mail, DMs & enables Direct Reply) -->
+        <service
+            android:name=".comms.EmmaNotificationListenerService"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- System Default Digital Assistant Service -->
+        <service
+            android:name=".assistant.EmmaVoiceInteractionService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/emma_voice_interaction_service" />
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".assistant.EmmaVoiceInteractionSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+
+        <service
+            android:name=".assistant.EmmaRecognitionService"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/emma_recognition_service" />
+        </service>
+
+        <!-- Opt-in Accessibility UI Automation Agent -->
+        <service
+            android:name=".accessibility.EmmaAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/emma_accessibility_service" />
+        </service>
+
+        <!-- Quick Settings Tile ("Ask Emma") -->
+        <service
+            android:name=".assistant.EmmaTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_emma_tile"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Gboard-style Emma AI Keyboard (InputMethodService) -->
+        <service
+            android:name=".keyboard.EmmaInputMethodService"
+            android:exported="true"
+            android:label="@string/keyboard_service_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/emma_keyboard_method" />
+        </service>
+
+        <!-- Android System Spell Checker backed by Emma's on-device dictionary & personal learner -->
+        <service
+            android:name=".keyboard.EmmaSpellCheckerService"
+            android:exported="true"
+            android:label="@string/spell_checker_label"
+            android:permission="android.permission.BIND_TEXT_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.textservice.SpellCheckerService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.textservice.scs"
+                android:resource="@xml/emma_spellchecker" />
+        </service>
+
+        <!-- Incoming SMS Background Receiver -->
+        <receiver
+            android:name=".comms.SmsMonitorReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Scheduled Background Task Alarm Receiver -->
+        <receiver
+            android:name=".background.BackgroundTaskReceiver"
+            android:exported="false" />
+
+        <!-- PackageInstaller.Session commit result receiver for reliable Android 12-16 APK updates -->
+        <receiver
+            android:name=".core.UpdateInstallResultReceiver"
+            android:exported="false" />
+
+        <!-- Boot / App Update Receiver to keep Emma Background Service & tasks alive -->
+        <receiver
+            android:name=".background.EmmaBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Home Screen Widget (Emma AI Bar) -->
+        <receiver
+            android:name=".assistant.EmmaWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/emma_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Search Bar Widget (Replaces Google Search Bar) -->
+        <receiver
+            android:name=".search.EmmaSearchWidgetProvider"
+            android:exported="true"
+            android:label="@string/search_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/emma_search_widget_info" />
+        </receiver>
+
+        <!-- ============================================================= -->
+        <!-- EMMA HOME LAUNCHER (Replaces Pixel Launcher + Wannlabs Apps)  -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".launcher.EmmaLauncherActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/launcher_app_name"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:taskAffinity="com.wannlabs.emma.home"
+            android:theme="@style/Theme.Emma.Launcher"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Opt-in Customizable Emma Ambient Lock Screen -->
+        <activity
+            android:name=".launcher.EmmaLockScreenActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/launcher_app_name"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.wannlabs.emma.lockscreen"
+            android:theme="@style/Theme.Emma.Launcher"
+            android:turnScreenOn="false" />
+
+        <!-- Emma Screen Saver Preview & Bedside Ambient Activity -->
+        <activity
+            android:name=".launcher.EmmaScreenSaverActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/screen_saver_label"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.wannlabs.emma.screensaver"
+            android:theme="@style/Theme.Emma.Launcher" />
+
+        <!-- Official Android Screen Saver (DreamService: Display → Screen Saver → Emma Screen Saver) -->
+        <service
+            android:name=".launcher.EmmaScreenSaverService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/screen_saver_label"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dream"
+                android:resource="@xml/emma_screen_saver" />
+        </service>
+
+        <!-- Standalone Native App Container for all 18 Wannlabs Apps (own Recents task per app, zero browser chrome) -->
+        <activity
+            android:name=".launcher.WannlabsAppActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:documentLaunchMode="intoExisting"
+            android:exported="false"
+            android:maxRecents="18"
+            android:taskAffinity="com.wannlabs.emma.webapp"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ============================================================= -->
+        <!-- EMMA SEARCH (Replaces Google Search Bar + Global Web Search)  -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".search.EmmaSearchActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:label="@string/search_app_name"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.wannlabs.emma.search"
+            android:windowSoftInputMode="adjustResize|stateVisible">
+            <meta-data
+                android:name="android.app.searchable"
+                android:resource="@xml/searchable" />
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.app.action.GLOBAL_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter android:label="@string/search_with_emma">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================================= -->
+        <!-- EMMA PHONE (Default Dialer + Emma AI Call Screening)          -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".dialer.EmmaDialerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_phone"
+            android:label="@string/phone_app_name"
+            android:launchMode="singleTask"
+            android:roundIcon="@mipmap/ic_launcher_phone"
+            android:taskAffinity="com.wannlabs.emma.phone"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.CALL_BUTTON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".dialer.InCallActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/phone_app_name"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.wannlabs.emma.incall"
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".dialer.EmmaInCallService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <meta-data
+                android:name="android.telecom.IN_CALL_SERVICE_UI"
+                android:value="true" />
+            <meta-data
+                android:name="android.telecom.IN_CALL_SERVICE_RINGING"
+                android:value="false" />
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".dialer.EmmaCallScreeningService"
+            android:exported="true"
+            android:label="@string/call_screening_service_label"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".dialer.CallNotificationActionReceiver"
+            android:exported="false" />
+
+        <!-- ============================================================= -->
+        <!-- EMMA MESSAGES (Default SMS & MMS Messenger)                   -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".messaging.EmmaMessagesActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_messages"
+            android:label="@string/messages_app_name"
+            android:launchMode="singleTask"
+            android:roundIcon="@mipmap/ic_launcher_messages"
+            android:taskAffinity="com.wannlabs.emma.messages"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </activity>
+
+        <!-- Required by Android ROLE_SMS: Default SMS Deliver Receiver -->
+        <receiver
+            android:name=".messaging.SmsDeliverReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Required by Android ROLE_SMS: Default MMS WAP Push Deliver Receiver -->
+        <receiver
+            android:name=".messaging.MmsDeliverReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Required by Android ROLE_SMS: Quick Decline / Respond Via Message Service -->
+        <service
+            android:name=".messaging.HeadlessSmsSendService"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".messaging.MmsStatusReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".messaging.SmsNotificationActionReceiver"
+            android:exported="false" />
+
+        <!-- ============================================================= -->
+        <!-- EMMA CAMERA (Replaces System Camera: Photo, Video, QR & AI)   -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".camera.EmmaCameraActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_camera"
+            android:label="@string/camera_app_name"
+            android:launchMode="singleTop"
+            android:roundIcon="@mipmap/ic_launcher_camera"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.wannlabs.emma.camera"
+            android:turnScreenOn="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.VIDEO_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.IMAGE_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.IMAGE_CAPTURE_SECURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.VIDEO_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================================= -->
+        <!-- EMMA FILES (Replaces Internal Android File Manager)           -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".files.EmmaFilesActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_files"
+            android:label="@string/files_app_name"
+            android:launchMode="singleTop"
+            android:roundIcon="@mipmap/ic_launcher_files"
+            android:taskAffinity="com.wannlabs.emma.files"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="resource/folder" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.document/directory" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================================= -->
+        <!-- EMMA SETTINGS (Full Phone Control Center: Wi-Fi, BT, NFC...)  -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".settings.EmmaSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_settings"
+            android:label="@string/settings_app_name"
+            android:launchMode="singleTask"
+            android:roundIcon="@mipmap/ic_launcher_settings"
+            android:taskAffinity="com.wannlabs.emma.settings"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- WANNAMIA VOICE & SCREEN RECORDER -->
+        <activity
+            android:name=".settings.WannamiaRecorderActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="false"
+            android:label="Wannamia Recorder"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Emma"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- WANNAMIA OS SYSTEM & SECURITY HUB (SIM/eSIM, VPN, FBE Vault, Phone Transfer, Dev Mode) -->
+        <activity
+            android:name=".settings.WannamiaSystemHubActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="false"
+            android:label="Wannamia System &amp; Security"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Emma"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- EMMA CONTROL CENTER & NOTIFICATION SHADE (Pull-Down Quick Settings + Notifications) -->
+        <activity
+            android:name=".settings.EmmaControlCenterActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/control_center_label"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.wannlabs.emma.controlcenter"
+            android:theme="@style/Theme.Emma.Overlay"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- EMMA CIRCLE TO SEARCH & COPY (Touch & Hold Bottom Nav / Assistant Gesture) -->
+        <activity
+            android:name=".search.EmmaCircleSearchActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/circle_search_label"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.wannlabs.emma.circlesearch"
+            android:theme="@style/Theme.Emma.Overlay"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- EMMA PASSKEYS & ENCRYPTED PASSWORD VAULT (Google Passkeys + CSV Transfer + 2FA) -->
+        <activity
+            android:name=".passkeys.EmmaPasskeysActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:label="@string/passkeys_app_name"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.wannlabs.emma.passkeys"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Official Android Autofill Service powered by Emma Passkeys & Encrypted Vault -->
+        <service
+            android:name=".passkeys.EmmaAutofillService"
+            android:exported="true"
+            android:label="@string/autofill_service_label"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/emma_autofill_service" />
+        </service>
+
+        <!-- FileProvider for Camera Photo Capture, Updates, MMS PDUs & Internal Files -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

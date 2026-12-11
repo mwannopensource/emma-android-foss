@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Strictly enforce HTTPS for all Wannlabs & auth domains (never allow cleartext downgrade) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">wannlabs.com</domain>
+        <domain includeSubdomains="true">getopensign.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Allow cleartext HTTP only for user-initiated local LAN / Tailscale Remote Mode connections -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

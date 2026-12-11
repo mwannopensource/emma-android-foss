@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Wannlabs monochrome W + orb status bar / notification mark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2.6 A2.4,2.4 0 1,0 12,7.4 A2.4,2.4 0 1,0 12,2.6 Z" />
+    <path
+        android:pathData="M2.6,8.2 L7.2,19.6 L12,11.4 L16.8,19.6 L21.4,8.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

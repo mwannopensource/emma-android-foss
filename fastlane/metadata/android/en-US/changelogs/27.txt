@@ -1,0 +1,7 @@
+• Major stability overhaul: fixed Android 12–16 background foreground-service crashes, visual WindowContext overlays on fold/unfold, SystemUI accessibility loop throttling, and resilient battery-sensor reading.
+• New 4-slide Intro & Privacy Tour explaining what Emma does and how it protects your privacy.
+• New Pixel Fold / tablet split keyboard mode with duplicated G/V keys, superscript 1–0 hints, larger tap targets, and animated letter pop-up tap effects.
+• Redesigned 4-tab Emma Settings menu with crisp button alignment and clearer labels.
+• Overhauled Emma Messages with persisted drafts & open thread state, background SMS/MMS ContentObserver sync, inbox filters, and a dedicated Messages Settings screen with RCS info.
+• Easy in-app Subscriptions via Stripe (card) and NOWPayments Crypto (BTC, ETH, USDT, USDC, SOL, DAI).
+• F-Droid build flavor stripping self-update permissions and dependency metadata blocks.

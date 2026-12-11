@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emma</string>
+    <string name="share_to_emma">Ask Emma</string>
+    <string name="tile_label">Ask Emma</string>
+    <string name="widget_label">Emma AI Bar</string>
+    <string name="accessibility_service_label">Emma UI Agent</string>
+    <string name="notification_listener_label">Emma Message &amp; Notification Reader</string>
+    <string name="keyboard_service_label">Emma Keyboard</string>
+    <string name="spell_checker_label">Emma Spell Checker</string>
+    <string name="spell_checker_subtype_en">English (Emma)</string>
+    <string name="spell_checker_subtype_fr">Français (Emma)</string>
+    <string name="phone_app_name">Emma Phone</string>
+    <string name="messages_app_name">Emma Messages</string>
+    <string name="camera_app_name">Emma Camera</string>
+    <string name="files_app_name">Emma Files</string>
+    <string name="settings_app_name">Emma Settings</string>
+    <string name="control_center_label">Emma Control Center</string>
+    <string name="circle_search_label">Emma Circle to Search</string>
+    <string name="passkeys_app_name">Emma Passkeys</string>
+    <string name="autofill_service_label">Emma Passkeys &amp; Vault</string>
+    <string name="screen_saver_label">Emma Screen Saver</string>
+    <string name="search_app_name">Emma Search</string>
+    <string name="launcher_app_name">Emma Home</string>
+    <string name="search_with_emma">Search with Emma</string>
+    <string name="search_hint">Search web, apps, contacts, or ask Emma…</string>
+    <string name="search_widget_label">Emma Search Bar</string>
+    <string name="search_widget_description">Replace Google Search with Emma AI, Private Web, Apps, Contacts &amp; Voice search</string>
+    <string name="call_screening_service_label">Emma AI Call Screening</string>
+    <string name="accessibility_service_description">Lets Emma inspect the current screen and perform taps, typing, and scrolling inside apps when you ask her to complete a task for you. Always stops immediately when you tap Stop.</string>
+</resources>

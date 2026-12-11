@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 3 rounded grid dots + bottom-right search glass (All Apps & Emma Search) -->
+    <path
+        android:fillColor="#FFF5EB"
+        android:pathData="M6.5,4 A2.5,2.5 0 1,1 6.49,4 Z" />
+    <path
+        android:fillColor="#FFF5EB"
+        android:pathData="M14.5,4 A2.5,2.5 0 1,1 14.49,4 Z" />
+    <path
+        android:fillColor="#FFF5EB"
+        android:pathData="M6.5,12 A2.5,2.5 0 1,1 6.49,12 Z" />
+    <path
+        android:fillColor="#FFA54C"
+        android:pathData="M14.5,11.2 C12.68,11.2 11.2,12.68 11.2,14.5 C11.2,16.32 12.68,17.8 14.5,17.8 C15.26,17.8 15.96,17.54 16.52,17.1 L18.96,19.54 C19.35,19.93 19.98,19.93 20.37,19.54 C20.76,19.15 20.76,18.52 20.37,18.13 L17.93,15.69 C18.37,15.13 18.63,14.43 18.63,13.67 C18.63,12.3 17.2,11.2 14.5,11.2 Z M14.5,16.1 C13.62,16.1 12.9,15.38 12.9,14.5 C12.9,13.62 13.62,12.9 14.5,12.9 C15.38,12.9 16.1,13.62 16.1,14.5 C16.1,15.38 15.38,16.1 14.5,16.1 Z" />
+</vector>

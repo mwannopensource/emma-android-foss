@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="#38BDF8"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <!-- Folder tab + body -->
+    <path android:pathData="M29,40 C29,36.7 31.7,34 35,34 L46.5,34 C48.1,34 49.6,34.7 50.7,35.9 L54.2,40 L73,40 C76.3,40 79,42.7 79,46 L79,70 C79,73.3 76.3,76 73,76 L35,76 C31.7,76 29,73.3 29,70 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="79"
+                android:endY="76"
+                android:startX="29"
+                android:startY="34"
+                android:type="linear">
+                <item android:color="#7DD3FC" android:offset="0.0" />
+                <item android:color="#2DD4BF" android:offset="0.55" />
+                <item android:color="#0F766E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner folder accent bar -->
+    <path
+        android:fillColor="#140E0B"
+        android:fillAlpha="0.35"
+        android:pathData="M35,48 L73,48 C74.7,48 76,49.3 76,51 L76,69 C76,70.7 74.7,72 73,72 L35,72 C33.3,72 32,70.7 32,69 L32,51 C32,49.3 33.3,48 35,48 Z" />
+    <!-- Emma spark badge -->
+    <path
+        android:fillColor="#FFA54C"
+        android:pathData="M54,52.5 C54.7,56.3 57.7,59.3 61.5,60 C57.7,60.7 54.7,63.7 54,67.5 C53.3,63.7 50.3,60.7 46.5,60 C50.3,59.3 53.3,56.3 54,52.5 Z" />
+</vector>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="emma_camera" path="camera/" />
+    <cache-path name="emma_audio" path="audio/" />
+    <cache-path name="emma_updates" path="updates/" />
+    <cache-path name="emma_mms" path="mms/" />
+    <external-path name="emma_external_storage" path="." />
+</paths>

@@ -1,0 +1,35 @@
+Categories:
+  - AI Chat
+  - Launcher
+  - Keyboard & IME
+  - Phone & SMS
+  - System
+License: MIT
+AuthorName: Wannlabs
+AuthorWebSite: https://wannlabs.com
+WebSite: https://wannlabs.com
+SourceCode: https://github.com/mwannopensource/emma-android-foss
+IssueTracker: https://github.com/mwannopensource/emma-android-foss/issues
+Changelog: https://github.com/mwannopensource/emma-android-foss/releases
+
+AutoName: Emma by Wannlabs
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional Cloud AI, Live Voice, and Wannlabs account features connect to Wannlabs servers at build.wannlabs.com and sb.getopensign.com. Core phone tools (Launcher, Keyboard, Messages, Phone, Camera, Files, Passkeys, Recorder, Settings) work locally offline without an account.
+
+RepoType: git
+Repo: https://github.com/mwannopensource/emma-android-foss.git
+
+Builds:
+  - versionName: 1.17.0
+    versionCode: 28
+    commit: v1.17.0
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+CurrentVersion: 1.17.0
+CurrentVersionCode: 28

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle ember halo -->
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="#FF7A3D"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <!-- Chat bubble -->
+    <path android:pathData="M34,34 L70,34 C74.4,34 78,37.6 78,42 L78,60 C78,64.4 74.4,68 70,68 L48,68 L36,76 L36,68 L34,68 C29.6,68 26,64.4 26,60 L26,42 C26,37.6 29.6,34 34,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="78"
+                android:endY="74"
+                android:startX="26"
+                android:startY="34"
+                android:type="linear">
+                <item android:color="#FFE1B5" android:offset="0.0" />
+                <item android:color="#FFA54C" android:offset="0.45" />
+                <item android:color="#FF7A3D" android:offset="0.8" />
+                <item android:color="#E8513A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Emma AI spark inside bubble -->
+    <path
+        android:fillColor="#140E0B"
+        android:pathData="M52,41 C52.9,46.8 56.2,50.1 62,51 C56.2,51.9 52.9,55.2 52,61 C51.1,55.2 47.8,51.9 42,51 C47.8,50.1 51.1,46.8 52,41 Z" />
+</vector>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="#FF7A3D"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <!-- Camera body -->
+    <path android:pathData="M34,42 L41,42 L44.5,36.5 C45.4,35.2 46.8,34.5 48.3,34.5 L59.7,34.5 C61.2,34.5 62.6,35.2 63.5,36.5 L67,42 L74,42 C77.3,42 80,44.7 80,48 L80,69 C80,72.3 77.3,75 74,75 L34,75 C30.7,75 28,72.3 28,69 L28,48 C28,44.7 30.7,42 34,42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="80"
+                android:endY="75"
+                android:startX="28"
+                android:startY="35"
+                android:type="linear">
+                <item android:color="#FFE1B5" android:offset="0.0" />
+                <item android:color="#FFA54C" android:offset="0.45" />
+                <item android:color="#FF7A3D" android:offset="0.82" />
+                <item android:color="#E8513A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Lens ring -->
+    <path
+        android:fillColor="#140E0B"
+        android:pathData="M54,47 A11.5,11.5 0 1,1 53.99,47 Z" />
+    <path
+        android:fillColor="#2DD4BF"
+        android:pathData="M54,51.5 A7,7 0 1,1 53.99,51.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.85"
+        android:pathData="M51.5,54 A2,2 0 1,1 51.49,54 Z" />
+    <!-- Emma AI spark -->
+    <path
+        android:fillColor="#FFD29A"
+        android:pathData="M71.5,45.5 C71.9,47.4 73.1,48.6 75,49 C73.1,49.4 71.9,50.6 71.5,52.5 C71.1,50.6 69.9,49.4 68,49 C69.9,48.6 71.1,47.4 71.5,45.5 Z" />
+</vector>

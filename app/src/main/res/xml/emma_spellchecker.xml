@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spell-checker xmlns:android="http://schemas.android.com/apk/res/android"
+    android:label="@string/spell_checker_label"
+    android:settingsActivity="com.wannlabs.emma.MainActivity">
+    <subtype
+        android:label="@string/spell_checker_subtype_en"
+        android:subtypeLocale="en" />
+    <subtype
+        android:label="@string/spell_checker_subtype_fr"
+        android:subtypeLocale="fr" />
+</spell-checker>

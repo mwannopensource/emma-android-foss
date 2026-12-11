@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/search_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_search_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/search_widget_logo"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:contentDescription="Emma Search"
+        android:src="@drawable/ic_emma_tile"
+        android:tint="#FFA54C" />
+
+    <TextView
+        android:id="@+id/search_widget_query"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Search with Emma…"
+        android:textColor="#D8D0C8"
+        android:textSize="15sp" />
+
+    <ImageButton
+        android:id="@+id/search_widget_mic"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="4dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Voice search"
+        android:src="@drawable/ic_mic" />
+
+    <ImageButton
+        android:id="@+id/search_widget_lens"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="4dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Visual search"
+        android:src="@drawable/ic_camera_lens" />
+
+    <ImageButton
+        android:id="@+id/search_widget_ai"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/widget_orb_bg"
+        android:contentDescription="Ask Emma AI"
+        android:padding="7dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_emma_tile" />
+</LinearLayout>

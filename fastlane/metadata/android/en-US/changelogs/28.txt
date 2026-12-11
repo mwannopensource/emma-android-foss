@@ -1,0 +1,3 @@
+• Complete sideloadable Wannamia / Emma OS shell: custom Home Launcher, full-edge Control Center shade, top status bar, Recorder, and System & Security Hub (FBE AES-256 Vault, SIM/eSIM helper, VPN/DoT, E2E phone transfer).
+• Official Wannlabs 3D W adaptive launcher icons and dark Ember visual polish across system tools.
+• F-Droid compliance improvements: unsigned release builds without private keystores, verified Gradle wrapper SHA-256 checksum, and offline-first setup wizard skip option on stock Android and F-Droid builds.
