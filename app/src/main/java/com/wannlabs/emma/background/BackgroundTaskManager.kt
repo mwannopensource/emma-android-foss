@@ -131,13 +131,13 @@ class BackgroundTaskManager(
                     val sent = notificationInbox.replyDirect(context, notificationId, replyText)
                     if (sent.isSuccess) {
                         postResultNotification(
-                            title = "Emma replied to $sender (${eval.selectedOption?.label ?: "Adaptive"})",
+                            title = "Olvie replied to $sender (${eval.selectedOption?.label ?: "Adaptive"})",
                             body = replyText,
                             notificationId = ("auto_${sender}_$notificationId").hashCode()
                         )
                     } else {
                         postResultNotification(
-                            title = "Emma drafted reply for $sender",
+                            title = "Olvie drafted reply for $sender",
                             body = "$replyText\n(${eval.reason})",
                             notificationId = ("draft_$sender").hashCode()
                         )
@@ -145,7 +145,7 @@ class BackgroundTaskManager(
                 } else if (replyText.isNotBlank()) {
                     val holdNote = if (eval.riskFlags.isNotEmpty()) " [Held for review: ${eval.riskFlags.joinToString()}]" else ""
                     postResultNotification(
-                        title = "Emma suggested reply for $sender$holdNote",
+                        title = "Olvie suggested reply for $sender$holdNote",
                         body = replyText,
                         notificationId = ("draft_$sender").hashCode()
                     )
@@ -178,12 +178,12 @@ $phoneContext
 """.trimIndent()
 
         val resultText = chatClient.completeStateless(system, task.prompt, storage.getSelectedModel())
-            .getOrElse { e -> "Background task couldn't reach Emma: ${e.message}" }
+            .getOrElse { e -> "Background task couldn't reach Olvie: ${e.message}" }
             .trim()
             .ifBlank { "Task completed." }
 
         postResultNotification(
-            title = "Emma · ${task.label}",
+            title = "Olvie · ${task.label}",
             body = resultText,
             notificationId = task.id.hashCode()
         )

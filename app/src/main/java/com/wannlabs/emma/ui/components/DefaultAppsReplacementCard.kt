@@ -105,7 +105,7 @@ fun DefaultAppsReplacementCard(
         RoleReplacementRow(
             icon = Icons.Rounded.Home,
             title = "Home Launcher & Lock Screen (Replace Pixel Launcher)",
-            description = "Replaces Pixel Launcher with Emma Home (auto-signed-in Wannlabs Workspace, auto-updating Wannlabs apps, customizable grid/dock/clock) plus optional Emma Lock Screen.",
+            description = "Replaces Pixel Launcher with Olvie Home (auto-signed-in Wannlabs Workspace, auto-updating Wannlabs apps, customizable grid/dock/clock) plus optional Olvie Lock Screen.",
             active = roles.isDefaultLauncher,
             primaryLabel = if (roles.isDefaultLauncher) "Default Home ✓" else "Set Default Home",
             onPrimaryClick = { roleLauncher.launch(DefaultRoleHelper.createRequestHomeIntent(context)) },
@@ -125,8 +125,8 @@ fun DefaultAppsReplacementCard(
         val taskbarActive = taskbarCfg.enabled && roles.canDrawOverlays
         RoleReplacementRow(
             icon = Icons.Rounded.Dock,
-            title = "Emma Floating Taskbar (Replace Google Taskbar)",
-            description = "Floating bottom pill bar over any app with Emma All Apps & Search, Phone, Messages, Camera, Files, Wannlabs Mail & recents — auto-hides while typing so it never blocks your keyboard.",
+            title = "Olvie Floating Taskbar (Replace Google Taskbar)",
+            description = "Floating bottom pill bar over any app with Olvie All Apps & Search, Phone, Messages, Camera, Files, Wannlabs Mail & recents — auto-hides while typing so it never blocks your keyboard.",
             active = taskbarActive,
             primaryLabel = when {
                 !roles.canDrawOverlays -> "Allow Overlay"
@@ -160,7 +160,7 @@ fun DefaultAppsReplacementCard(
         // 1c. Replace Android Screen Saver (Emma Screen Saver + Swipe-to-Dismiss Notifications)
         RoleReplacementRow(
             icon = Icons.Rounded.NightlightRound,
-            title = "Emma Screen Saver (Charging & Bedside Ambient)",
+            title = "Olvie Screen Saver (Charging & Bedside Ambient)",
             description = "Customizable Android DreamService screen saver with OLED burn-in shift, Night Dim mode, photo slideshow, Wannlabs Calendar, and interactive swipe-to-dismiss notifications.",
             active = true,
             primaryLabel = "Set Screen Saver",
@@ -184,7 +184,7 @@ fun DefaultAppsReplacementCard(
         // 1d. Full Phone Settings App (Wi-Fi, Bluetooth, NFC, Sound, Display, Battery, Apps)
         RoleReplacementRow(
             icon = Icons.Rounded.Settings,
-            title = "Emma Phone Settings",
+            title = "Olvie Phone Settings",
             description = "Manage Wi-Fi, Bluetooth, NFC, sound volumes, brightness, display timeout, battery health, and storage.",
             active = true,
             primaryLabel = "Open Settings",
@@ -221,7 +221,7 @@ fun DefaultAppsReplacementCard(
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = "Phone Dialer & Emma AI Call Screening",
+                        text = "Phone Dialer & Olvie AI Call Screening",
                         color = EmmaColors.TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -232,7 +232,7 @@ fun DefaultAppsReplacementCard(
                     }
                 }
                 Text(
-                    text = "Replaces your Phone app with Emma Phone (T9 dialpad, recents, contacts, lock-screen in-call UI) and lets Emma screen incoming calls with live transcripts & spam blocking.",
+                    text = "Replaces your Phone app with Olvie Phone (T9 dialpad, recents, contacts, lock-screen in-call UI) and lets Olvie screen incoming calls with live transcripts & spam blocking.",
                     color = EmmaColors.TextSecondary,
                     fontSize = 12.5.sp,
                     lineHeight = 17.sp
@@ -296,7 +296,7 @@ fun DefaultAppsReplacementCard(
                 ) {
                     Icon(Icons.Rounded.Shield, null, tint = EmmaColors.Amber, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Open Emma Phone & Call Screening", color = EmmaColors.Amber, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Open Olvie Phone & Call Screening", color = EmmaColors.Amber, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -305,7 +305,7 @@ fun DefaultAppsReplacementCard(
         RoleReplacementRow(
             icon = Icons.AutoMirrored.Rounded.Message,
             title = "Messenger (Replace SMS & MMS)",
-            description = "Replaces Google Messages for SMS, Photo MMS, and Group MMS with inline notification replies, smishing alerts, and Emma style-matched smart replies.",
+            description = "Replaces Google Messages for SMS, Photo MMS, and Group MMS with inline notification replies, smishing alerts, and Olvie style-matched smart replies.",
             active = roles.isDefaultSmsApp,
             primaryLabel = if (roles.isDefaultSmsApp) "Default SMS ✓" else "Set Default SMS",
             onPrimaryClick = { roleLauncher.launch(DefaultRoleHelper.createRequestSmsIntent(context)) },
@@ -318,8 +318,8 @@ fun DefaultAppsReplacementCard(
         // 4. Replace Camera App (Emma Camera)
         RoleReplacementRow(
             icon = Icons.Rounded.CameraAlt,
-            title = "Emma Camera (Replace Camera App)",
-            description = "Full-resolution Photo, HD Video, live QR/Barcode Scanner & Ask Emma Vision AI. Handles system camera & lock-screen camera intents (saves to Pictures/Movies › Emma Camera).",
+            title = "Olvie Camera (Replace Camera App)",
+            description = "Full-resolution Photo, HD Video, live QR/Barcode Scanner & Ask Olvie Vision AI. Handles system camera & lock-screen camera intents (saves to Pictures/Movies › Olvie Camera).",
             active = true,
             primaryLabel = "Open Camera",
             onPrimaryClick = {
@@ -336,8 +336,8 @@ fun DefaultAppsReplacementCard(
         // 5. Replace Internal Files App (Emma Files)
         RoleReplacementRow(
             icon = Icons.Rounded.Folder,
-            title = "Emma Files (Replace Internal Files App)",
-            description = "Full internal storage browser (/storage/emulated/0), categories, search, copy/move/rename/delete, SHA-256 details, built-in photo & code viewers, Ask Emma AI & Wannlabs Drive.",
+            title = "Olvie Files (Replace Internal Files App)",
+            description = "Full internal storage browser (/storage/emulated/0), categories, search, copy/move/rename/delete, SHA-256 details, built-in photo & code viewers, Ask Olvie AI & Wannlabs Drive.",
             active = roles.hasAllFilesAccess,
             primaryLabel = if (roles.hasAllFilesAccess) "All Files Access ✓" else "Grant Storage Access",
             onPrimaryClick = {
@@ -363,7 +363,7 @@ fun DefaultAppsReplacementCard(
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = EmmaColors.Amber)
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = "Emma Search Bar (Replace Google Search)",
+                        text = "Olvie Search Bar (Replace Google Search)",
                         color = EmmaColors.TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -371,7 +371,7 @@ fun DefaultAppsReplacementCard(
                     )
                 }
                 Text(
-                    text = "Pin the Emma Search Bar widget to any launcher, or get it built into Emma Home. Searches Emma AI, Private Anti-Fingerprinting Web, Wannlabs Apps, installed apps & contacts.",
+                    text = "Pin the Olvie Search Bar widget to any launcher, or get it built into Olvie Home. Searches Olvie AI, Private Anti-Fingerprinting Web, Wannlabs Apps, installed apps & contacts.",
                     color = EmmaColors.TextSecondary,
                     fontSize = 12.5.sp,
                     lineHeight = 17.sp
@@ -383,7 +383,7 @@ fun DefaultAppsReplacementCard(
                             if (!ok) {
                                 Toast.makeText(
                                     context,
-                                    "Long-press your home screen → Widgets → Emma Search Bar to place it.",
+                                    "Long-press your home screen → Widgets → Olvie Search Bar to place it.",
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -407,7 +407,7 @@ fun DefaultAppsReplacementCard(
                 Text("Default Search Mode", color = EmmaColors.TextSecondary, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(
-                        EmmaSearchMode.EMMA_AI to "Emma AI",
+                        EmmaSearchMode.EMMA_AI to "Olvie AI",
                         EmmaSearchMode.PRIVATE_WEB to "Private Web",
                         EmmaSearchMode.DEVICE to "On Device"
                     ).forEach { (m, label) ->

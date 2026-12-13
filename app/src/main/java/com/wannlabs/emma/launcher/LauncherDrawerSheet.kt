@@ -224,7 +224,7 @@ fun LauncherAppDrawer(
         AlertDialog(
             onDismissRequest = { menuBuiltin = null },
             containerColor = EmmaColors.Surface,
-            title = { Text("Emma ${app.label}", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
+            title = { Text("Olvie ${app.label}", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
             text = { Text(app.subtitle, color = EmmaColors.TextSecondary, fontSize = 13.sp) },
             confirmButton = {
                 TextButton(onClick = {

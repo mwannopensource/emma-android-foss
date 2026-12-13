@@ -35,7 +35,7 @@ data class AccountSnapshot(
     val unlimited: Boolean = false,
     val outOfPoints: Boolean = false,
     val tools: List<String> = emptyList(),
-    val models: List<ModelOption> = listOf(ModelOption("wannlabs", "Emma (Wannlabs)"))
+    val models: List<ModelOption> = listOf(ModelOption("wannlabs", "Olvie (Wannlabs)"))
 )
 
 enum class MessageRole { USER, ASSISTANT, SYSTEM }
@@ -259,7 +259,7 @@ enum class CallScreeningVerdict {
 
 @Serializable
 data class ScreenedCallTranscriptEntry(
-    val speaker: String, // "Emma" or "Caller"
+    val speaker: String, // "Olvie" or "Caller"
     val text: String,
     val timestampMs: Long = System.currentTimeMillis()
 )

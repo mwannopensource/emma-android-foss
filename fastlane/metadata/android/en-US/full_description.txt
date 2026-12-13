@@ -1,4 +1,4 @@
-Emma by Wannlabs is a privacy-first, open-source Android AI assistant and complete sideloadable OS shell combining a Home Launcher, Pull-Down Control Center, Ambient Lock Screen, Split Foldable Keyboard, SMS & Rich MMS Messenger, Phone Dialer with AI Call Screening, Camera, File Manager, Passkeys & Password Vault, Voice/Screen Recorder, and System Security Hub — all with zero Google Play Services and zero ad trackers.
+Olvie by Wannlabs is a privacy-first, open-source Android AI assistant and complete sideloadable OS shell combining a Home Launcher, Pull-Down Control Center, Ambient Lock Screen, Split Foldable Keyboard, SMS & Rich MMS Messenger, Phone Dialer with AI Call Screening, Camera, File Manager, Passkeys & Password Vault, Voice/Screen Recorder, and System Security Hub — all with zero Google Play Services and zero ad trackers.
 
 Key Privacy Protections:
 • Zero Google Play Services, zero analytics SDKs, and zero advertising libraries.
@@ -8,7 +8,7 @@ Key Privacy Protections:
 • 1-tap complete writing data wipe (PIPEDA compliant) and strictly opt-in Android permissions.
 
 What's Included:
-• Sideloadable Emma OS Shell: Home Launcher, customizable Control Center quick-settings shade, Ambient Lock Screen, Circle to Search OCR, Recorder, and System & Security Hub (VPN/DoT, SIM/eSIM helper, encrypted phone transfer).
+• Sideloadable Olvie OS Shell: Home Launcher, customizable Control Center quick-settings shade, Ambient Lock Screen, Circle to Search OCR, Recorder, and System & Security Hub (VPN/DoT, SIM/eSIM helper, encrypted phone transfer).
 • Split Foldable Keyboard: Auto-switches to ergonomic split-thumb mode on unfolded foldables & tablets (580dp+) with superscript 1–0 hints, large tap targets, and animated Canvas letter pop-up tap effects.
-• Emma Phone & Messages: Default dialer with call screening, persisted SMS/MMS drafts and threads, Rich MMS (photos/videos/PDFs/Group MMS), spam alerts, and blocked numbers.
+• Olvie Phone & Messages: Default dialer with call screening, persisted SMS/MMS drafts and threads, Rich MMS (photos/videos/PDFs/Group MMS), spam alerts, and blocked numbers.
 • Offline-First Tools + Optional Cloud AI: Core phone tools (Launcher, Keyboard, Messages, Phone, Camera, Files, Passkeys, Recorder, Settings) work locally offline without creating an account. Optional Wannlabs Cloud AI, Live Voice, and cloud plans can be activated via Stripe or Crypto (NOWPayments).

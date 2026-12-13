@@ -133,7 +133,7 @@ fun OverlaySheetContent(
                     }
                     Spacer(Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Emma", color = EmmaColors.TextPrimary, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                        Text("Olvie", color = EmmaColors.TextPrimary, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
                         val sub = when {
                             voicePhase == VoicePhase.SPEAKING -> "Speaking…"
                             voicePhase == VoicePhase.LISTENING -> "Listening…"
@@ -217,7 +217,7 @@ fun OverlaySheetContent(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "Sign in to your Wannlabs account to use Emma ->",
+                            text = "Sign in to your Wannlabs account to use Olvie ->",
                             color = EmmaColors.OnAccent,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
@@ -283,7 +283,7 @@ fun OverlaySheetContent(
                     OutlinedTextField(
                         value = input,
                         onValueChange = { input = it },
-                        placeholder = { Text("Ask Emma…", color = EmmaColors.TextSecondary, fontSize = 14.sp) },
+                        placeholder = { Text("Ask Olvie…", color = EmmaColors.TextSecondary, fontSize = 14.sp) },
                         singleLine = true,
                         shape = RoundedCornerShape(22.dp),
                         colors = OutlinedTextFieldDefaults.colors(

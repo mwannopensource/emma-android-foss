@@ -248,7 +248,7 @@ object KeyboardLayouts {
                     modeSpecial = SpecialKey.MODE_SYMBOLS,
                     secondarySpecial = SpecialKey.EMOJI,
                     secondaryIcon = KeyIcon.EMOJI,
-                    spaceLabel = if (frenchMode) "Emma · FR" else "",
+                    spaceLabel = if (frenchMode) "Olvie · FR" else "",
                     enterLabel = enterLabel,
                     enterAction = enterAction,
                     splitMode = true
@@ -295,7 +295,7 @@ object KeyboardLayouts {
                     modeSpecial = SpecialKey.MODE_SYMBOLS,
                     secondarySpecial = SpecialKey.EMOJI,
                     secondaryIcon = KeyIcon.EMOJI,
-                    spaceLabel = if (frenchMode) "Emma · FR" else "Emma",
+                    spaceLabel = if (frenchMode) "Olvie · FR" else "Olvie",
                     enterLabel = enterLabel,
                     enterAction = enterAction,
                     splitMode = false
@@ -348,7 +348,7 @@ object KeyboardLayouts {
                 modeSpecial = SpecialKey.MODE_ALPHA,
                 secondarySpecial = SpecialKey.GLOBE,
                 secondaryIcon = KeyIcon.GLOBE,
-                spaceLabel = "Emma",
+                spaceLabel = "Olvie",
                 enterLabel = enterLabel,
                 enterAction = enterAction,
                 splitMode = false
@@ -400,7 +400,7 @@ object KeyboardLayouts {
                 modeSpecial = SpecialKey.MODE_ALPHA,
                 secondarySpecial = SpecialKey.GLOBE,
                 secondaryIcon = KeyIcon.GLOBE,
-                spaceLabel = "Emma",
+                spaceLabel = "Olvie",
                 enterLabel = enterLabel,
                 enterAction = enterAction,
                 splitMode = false
@@ -418,7 +418,7 @@ object KeyboardLayouts {
         listOf(
             KeySpec("ABC", "", weight = 1.6f, special = SpecialKey.MODE_ALPHA, isUtility = true),
             KeySpec("", "", weight = 1.0f, special = SpecialKey.GLOBE, icon = KeyIcon.GLOBE, isUtility = true),
-            KeySpec("Emma", " ", weight = 3.8f, special = SpecialKey.SPACE),
+            KeySpec("Olvie", " ", weight = 3.8f, special = SpecialKey.SPACE),
             KeySpec("", "", weight = 1.6f, special = SpecialKey.BACKSPACE, icon = KeyIcon.BACKSPACE, isUtility = true)
         )
     )

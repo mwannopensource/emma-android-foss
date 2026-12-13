@@ -58,7 +58,7 @@ class EmmaAutofillService : AutofillService() {
         var added = 0
         for (entry in matches.take(6)) {
             val presentation = RemoteViews(packageName, android.R.layout.simple_list_item_2).apply {
-                setTextViewText(android.R.id.text1, "${entry.title} (Emma Vault)")
+                setTextViewText(android.R.id.text1, "${entry.title} (Olvie Vault)")
                 setTextViewText(android.R.id.text2, entry.username.ifBlank { entry.domain })
             }
             @Suppress("DEPRECATION")

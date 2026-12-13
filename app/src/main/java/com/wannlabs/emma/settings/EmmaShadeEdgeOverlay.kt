@@ -174,7 +174,7 @@ class EmmaShadeEdgeOverlay(context: Context) {
         } else {
             stripHeightPx = dp(20)
             strip = FrameLayout(overlayContext).apply {
-                contentDescription = "Swipe down for Emma Control Center"
+                contentDescription = "Swipe down for Olvie Control Center"
             }
             val indicator = View(overlayContext).apply {
                 background = GradientDrawable().apply {

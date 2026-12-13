@@ -133,7 +133,7 @@ fun SubscriptionScreen(
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = EmmaColors.TextPrimary)
             }
             Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
-                Text("Subscribe to Emma", color = EmmaColors.TextPrimary, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Subscribe to Olvie", color = EmmaColors.TextPrimary, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
                 Text("Pay with Stripe Card or NOWPayments Crypto", color = EmmaColors.TextSecondary, fontSize = 11.5.sp)
             }
             if (signedIn) {

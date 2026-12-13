@@ -302,7 +302,7 @@ class WritingHabitLearner(private val storage: SecureStorage) {
                     AppChannelContext("slack", "professional", "Work Chat")
                 pkg.contains("linkedin") ->
                     AppChannelContext("linkedin", "professional", "LinkedIn")
-                else -> AppChannelContext("keyboard", "auto", "Emma Keyboard")
+                else -> AppChannelContext("keyboard", "auto", "Olvie Keyboard")
             }
         }
     }

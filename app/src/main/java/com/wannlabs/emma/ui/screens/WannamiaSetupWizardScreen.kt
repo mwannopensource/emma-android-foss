@@ -203,7 +203,7 @@ fun WannamiaSetupWizardScreen(
                         )
                         Text(
                             text = if (osInfo.isWannamiaOs)
-                                "Wannamia OS · Owned by you, powered by Emma AI."
+                                "Wannamia OS · Owned by you, powered by Olvie AI."
                             else
                                 "Turn any Android phone you own into a private Wannamia phone — completely free to start.",
                             color = EmmaColors.TextSecondary,
@@ -217,9 +217,9 @@ fun WannamiaSetupWizardScreen(
                         ) {
                             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 WizardBullet("Create your free Wannlabs account & reserve your @wannlabs.com email")
-                                WizardBullet("Get Wannamia Store (store.wannlabs.com) — Emma checks every app for security & functionality")
+                                WizardBullet("Get Wannamia Store (store.wannlabs.com) — Olvie checks every app for security & functionality")
                                 WizardBullet("Add third-party stores (F-Droid, indie stores, or your own) with zero gatekeepers")
-                                WizardBullet("Built-in Emma Home, Keyboard, Phone, Messages, Camera, Files & Control Center")
+                                WizardBullet("Built-in Olvie Home, Keyboard, Phone, Messages, Camera, Files & Control Center")
                             }
                         }
                         Surface(
@@ -310,7 +310,7 @@ fun WannamiaSetupWizardScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Sign up free to unlock Wannlabs Mail, Drive, Docs, Calendar, Emma AI, and synced Passkeys.",
+                        text = "Sign up free to unlock Wannlabs Mail, Drive, Docs, Calendar, Olvie AI, and synced Passkeys.",
                         color = EmmaColors.TextSecondary,
                         fontSize = 13.sp
                     )
@@ -478,7 +478,7 @@ fun WannamiaSetupWizardScreen(
                 2 -> {
                     Text("Wannamia Store & Wannlabs Suite", color = EmmaColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        text = "Install Wannamia Store to get Emma-reviewed apps from store.wannlabs.com and add any third-party app store.",
+                        text = "Install Wannamia Store to get Olvie-reviewed apps from store.wannlabs.com and add any third-party app store.",
                         color = EmmaColors.TextSecondary,
                         fontSize = 13.sp
                     )
@@ -534,7 +534,7 @@ fun WannamiaSetupWizardScreen(
                                 )
                             }
                             WizardBullet("Wannlabs Mail, Calendar, Drive, Docs, Sheets & Passkeys are built into your launcher")
-                            WizardBullet("Submit your own apps at store.wannlabs.com — Emma checks security & functionality")
+                            WizardBullet("Submit your own apps at store.wannlabs.com — Olvie checks security & functionality")
                         }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -564,15 +564,15 @@ fun WannamiaSetupWizardScreen(
                                 runCatching { context.startActivity(DefaultRoleHelper.createRequestHomeIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }
-                            RoleSetupRow("Emma Digital Assistant", roles.isDefaultAssistant) {
+                            RoleSetupRow("Olvie Digital Assistant", roles.isDefaultAssistant) {
                                 runCatching { context.startActivity(DefaultRoleHelper.createRequestAssistantIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }
-                            RoleSetupRow("Emma Phone (Dialer)", roles.isDefaultDialer) {
+                            RoleSetupRow("Olvie Phone (Dialer)", roles.isDefaultDialer) {
                                 runCatching { context.startActivity(DefaultRoleHelper.createRequestDialerIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }
-                            RoleSetupRow("Emma Messages (SMS/MMS)", roles.isDefaultSmsApp) {
+                            RoleSetupRow("Olvie Messages (SMS/MMS)", roles.isDefaultSmsApp) {
                                 runCatching { context.startActivity(DefaultRoleHelper.createRequestSmsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }
@@ -580,7 +580,7 @@ fun WannamiaSetupWizardScreen(
                                 runCatching { context.startActivity(DefaultRoleHelper.createRequestOverlayPermissionIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }
-                            RoleSetupRow("Emma AI Keyboard", false) {
+                            RoleSetupRow("Olvie AI Keyboard", false) {
                                 runCatching { context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 roleRefreshTick++
                             }

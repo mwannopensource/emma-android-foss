@@ -21,7 +21,7 @@ data class KeyboardUiSnapshot(
     val noAutoCapField: Boolean = false,
     val noAutoCorrectField: Boolean = false,
     val aiBarOpen: Boolean = false,
-    val channelContext: AppChannelContext = AppChannelContext("keyboard", "auto", "Emma Keyboard"),
+    val channelContext: AppChannelContext = AppChannelContext("keyboard", "auto", "Olvie Keyboard"),
     val latestIncoming: IncomingNotificationItem? = null,
     val suggestions: List<AdaptiveReplyOption> = emptyList(),
     val prediction: WordPrediction = WordPrediction(emptyList(), ""),

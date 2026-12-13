@@ -9,7 +9,7 @@ import kotlinx.coroutines.cancel
 
 /**
  * Official Android Screen Saver (DreamService) powered by Emma:
- * Selectable in Android Settings → Display → Screen Saver ("Emma Screen Saver").
+ * Selectable in Android Settings → Display → Screen Saver ("Olvie Screen Saver").
  * Supports interactive swipe-to-dismiss notifications, Clear All, OLED burn-in shift,
  * Night Dim mode, ambient photo slideshow, battery status, and Wannlabs Calendar glance.
  */

@@ -137,14 +137,14 @@ fun MessagesSettingsScreen(
                     Spacer(Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = if (isDefaultSms) "Emma Messages is Default SMS" else "Not set as Default SMS App",
+                            text = if (isDefaultSms) "Olvie Messages is Default SMS" else "Not set as Default SMS App",
                             color = EmmaColors.TextPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.5.sp
                         )
                         Text(
                             text = if (isDefaultSms) "Receives SMS & MMS directly in the background."
-                            else "Set Emma as default SMS to receive MMS, delete threads, and send inline replies reliably.",
+                            else "Set Olvie as default SMS to receive MMS, delete threads, and send inline replies reliably.",
                             color = EmmaColors.TextSecondary,
                             fontSize = 12.sp,
                             lineHeight = 16.sp
@@ -159,13 +159,13 @@ fun MessagesSettingsScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = EmmaColors.Orange, contentColor = EmmaColors.OnAccent),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Set Emma as Default SMS App", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
+                        Text("Set Olvie as Default SMS App", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
                     }
                 }
 
                 MsgToggleRow(
                     title = "Background message sync",
-                    subtitle = "Keeps SMS/MMS listener active so new texts update immediately even when Emma is minimized.",
+                    subtitle = "Keeps SMS/MMS listener active so new texts update immediately even when Olvie is minimized.",
                     checked = config.backgroundSyncEnabled,
                     onCheckedChange = { onUpdateConfig(config.copy(backgroundSyncEnabled = it)) }
                 )
@@ -237,7 +237,7 @@ fun MessagesSettingsScreen(
                     }
                 }
                 Text(
-                    text = "Android restricts Carrier Jibe RCS exclusively to Google Messages (Google does not expose a public RCS API to open-source SMS apps). To make sure texts from RCS contacts never get stuck on Google's servers, turn off RCS Chats in Google Messages or deregister your number — Emma automatically handles HD photos, videos, PDFs, group chats, and rich link previews over carrier MMS.",
+                    text = "Android restricts Carrier Jibe RCS exclusively to Google Messages (Google does not expose a public RCS API to open-source SMS apps). To make sure texts from RCS contacts never get stuck on Google's servers, turn off RCS Chats in Google Messages or deregister your number — Olvie automatically handles HD photos, videos, PDFs, group chats, and rich link previews over carrier MMS.",
                     color = EmmaColors.TextSecondary,
                     fontSize = 12.sp,
                     lineHeight = 17.sp
@@ -303,7 +303,7 @@ fun MessagesSettingsScreen(
             MsgSettingsSectionHeader("EMMA AI & SPAM SHIELD")
             MsgSettingsCard {
                 MsgToggleRow(
-                    title = "Emma Smart Replies",
+                    title = "Olvie Smart Replies",
                     subtitle = "Show 1-tap style-matched reply suggestions inside threads.",
                     checked = config.smartRepliesEnabled,
                     onCheckedChange = { onUpdateConfig(config.copy(smartRepliesEnabled = it)) }

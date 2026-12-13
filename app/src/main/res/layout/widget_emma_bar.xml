@@ -15,7 +15,7 @@
         android:id="@+id/widget_logo"
         android:layout_width="28dp"
         android:layout_height="28dp"
-        android:contentDescription="Emma"
+        android:contentDescription="Olvie"
         android:src="@drawable/ic_emma_tile"
         android:tint="#FFA54C" />
 
@@ -27,7 +27,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Ask Emma anything…"
+        android:text="Ask Olvie anything…"
         android:textColor="#D8D0C8"
         android:textSize="15sp" />
 

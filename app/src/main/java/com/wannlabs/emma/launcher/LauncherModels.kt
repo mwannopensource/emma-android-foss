@@ -87,9 +87,9 @@ object LauncherCatalog {
         BuiltinLauncherApp("builtin:files", "Files", "Internal storage & media manager", Icons.Rounded.Folder, Color(0xFF38BDF8)),
         BuiltinLauncherApp("builtin:settings", "Settings", "Wi-Fi, Bluetooth, NFC, Sound & Phone", Icons.Rounded.Settings, Color(0xFF94A3B8)),
         BuiltinLauncherApp("builtin:store", "Wannamia Store", "Open App Store, 3rd-party stores & OS OTA", Icons.Rounded.Storefront, Color(0xFFFF7A3D)),
-        BuiltinLauncherApp("builtin:phone", "Phone", "Dialer & Emma Call Screening", Icons.Rounded.Call, Color(0xFF34D399)),
+        BuiltinLauncherApp("builtin:phone", "Phone", "Dialer & Olvie Call Screening", Icons.Rounded.Call, Color(0xFF34D399)),
         BuiltinLauncherApp("builtin:messages", "Messages", "SMS, MMS & smart replies", Icons.AutoMirrored.Rounded.Message, Color(0xFF2DD4BF)),
-        BuiltinLauncherApp("builtin:emma", "Emma AI", "Chat, voice & assistant", Icons.Rounded.AutoAwesome, Color(0xFFFFA54C)),
+        BuiltinLauncherApp("builtin:emma", "Olvie AI", "Chat, voice & assistant", Icons.Rounded.AutoAwesome, Color(0xFFFFA54C)),
         BuiltinLauncherApp("builtin:search", "Search", "AI, Private Web & device search", Icons.Rounded.Search, Color(0xFFFBBF24)),
         BuiltinLauncherApp("builtin:browser", "Browser", "Private anti-fingerprinting browser", Icons.Rounded.Shield, Color(0xFF60A5FA))
     )
@@ -187,16 +187,16 @@ object LauncherCatalog {
     }
 
     val BUILTIN_DOCK_OPTIONS: List<Pair<String, String>> = listOf(
-        "builtin:phone" to "Emma Phone",
-        "builtin:messages" to "Emma Messages",
-        "builtin:emma" to "Emma AI",
-        "builtin:camera" to "Emma Camera",
-        "builtin:files" to "Emma Files",
-        "builtin:settings" to "Emma Settings",
+        "builtin:phone" to "Olvie Phone",
+        "builtin:messages" to "Olvie Messages",
+        "builtin:emma" to "Olvie AI",
+        "builtin:camera" to "Olvie Camera",
+        "builtin:files" to "Olvie Files",
+        "builtin:settings" to "Olvie Settings",
         "builtin:store" to "Wannamia Store",
         "builtin:browser" to "Private Browser",
         "builtin:apps" to "All Apps Drawer",
-        "builtin:search" to "Emma Search"
+        "builtin:search" to "Olvie Search"
     )
 
     fun findInstalledApp(apps: List<InstalledLauncherApp>, slotOrPinKey: String): InstalledLauncherApp? = when {

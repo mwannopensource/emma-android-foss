@@ -27,7 +27,7 @@ class RemoteDesktopClientTest {
             RemoteDesktopClient.formatDeviceName("Google", "Google Pixel 9 Pro")
         )
         assertEquals(
-            "Emma Android",
+            "Olvie Android",
             RemoteDesktopClient.formatDeviceName(null, "")
         )
     }

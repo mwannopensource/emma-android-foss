@@ -94,9 +94,9 @@ fun LiveVoiceScreen(
     val phaseLabel = when (phase) {
         VoicePhase.LISTENING -> "Listening…"
         VoicePhase.TRANSCRIBING -> "Understanding…"
-        VoicePhase.THINKING -> "Emma is thinking…"
+        VoicePhase.THINKING -> "Olvie is thinking…"
         VoicePhase.ACTING -> "Running action…"
-        VoicePhase.SPEAKING -> "Emma is speaking (tap wave to interrupt)"
+        VoicePhase.SPEAKING -> "Olvie is speaking (tap wave to interrupt)"
         VoicePhase.ERROR -> "Tap the wave to try again"
         VoicePhase.IDLE -> "Tap the wave to speak"
     }
@@ -127,7 +127,7 @@ fun LiveVoiceScreen(
                 border = BorderStroke(1.dp, EmmaColors.Border)
             ) {
                 Text(
-                    text = "Emma Live",
+                    text = "Olvie Live",
                     color = EmmaColors.Amber,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,

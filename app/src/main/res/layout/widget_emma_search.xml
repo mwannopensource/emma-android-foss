@@ -15,7 +15,7 @@
         android:id="@+id/search_widget_logo"
         android:layout_width="26dp"
         android:layout_height="26dp"
-        android:contentDescription="Emma Search"
+        android:contentDescription="Olvie Search"
         android:src="@drawable/ic_emma_tile"
         android:tint="#FFA54C" />
 
@@ -27,7 +27,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Search with Emma…"
+        android:text="Search with Olvie…"
         android:textColor="#D8D0C8"
         android:textSize="15sp" />
 
@@ -54,7 +54,7 @@
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:background="@drawable/widget_orb_bg"
-        android:contentDescription="Ask Emma AI"
+        android:contentDescription="Ask Olvie AI"
         android:padding="7dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_emma_tile" />

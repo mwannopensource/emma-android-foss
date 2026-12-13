@@ -97,7 +97,7 @@ fun RemoteModeDialog(
                     Spacer(Modifier.width(8.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Remote Mode (Desktop Emma)",
+                            text = "Remote Mode (Olvie Desktop)",
                             color = EmmaColors.TextPrimary,
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 17.sp
@@ -106,7 +106,7 @@ fun RemoteModeDialog(
                             text = if (state.remotePaired) {
                                 "Paired with ${state.remoteDesktopName}"
                             } else {
-                                "Connect to Standalone Emma Desktop on your Mac/PC"
+                                "Connect to Standalone Olvie Desktop on your Mac/PC"
                             },
                             color = if (state.remotePaired) EmmaColors.Teal else EmmaColors.TextSecondary,
                             fontSize = 12.sp
@@ -131,7 +131,7 @@ fun RemoteModeDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Route Emma to Desktop", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("Route Olvie to Desktop", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 Text(
                                     text = "Connected to ${state.remoteDesktopName}",
                                     color = EmmaColors.Teal,
@@ -287,9 +287,9 @@ fun RemoteModeDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = when {
-                                        state.remoteScanning -> "Searching Wi-Fi for Emma Desktop…"
+                                        state.remoteScanning -> "Searching Wi-Fi for Olvie Desktop…"
                                         state.discoveredDesktopName != null -> "Found ${state.discoveredDesktopName} on Wi-Fi"
-                                        else -> "Open Emma Desktop on your computer"
+                                        else -> "Open Olvie Desktop on your computer"
                                     },
                                     color = if (state.discoveredDesktopName != null) EmmaColors.Teal else EmmaColors.TextPrimary,
                                     fontSize = 13.sp,

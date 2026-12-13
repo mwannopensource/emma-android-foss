@@ -61,7 +61,7 @@ import com.wannlabs.emma.ui.theme.EmmaTheme
 import kotlinx.coroutines.launch
 
 /**
- * Full Default Phone & Dialer App ("Emma Phone") replacing the system Phone app.
+ * Full Default Phone & Dialer App ("Olvie Phone") replacing the system Phone app.
  * Handles tel: intents, T9 Keypad, Recents with Emma Call Screening transcripts,
  * Contacts, and Emma Call Guard settings.
  */
@@ -154,7 +154,7 @@ class EmmaDialerActivity : ComponentActivity() {
                                 Icon(Icons.Rounded.Shield, null, tint = EmmaColors.Amber, modifier = Modifier.size(22.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = "Emma Phone",
+                                    text = "Olvie Phone",
                                     color = EmmaColors.TextPrimary,
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -163,12 +163,12 @@ class EmmaDialerActivity : ComponentActivity() {
                                 IconButton(onClick = {
                                     startActivity(Intent(this@EmmaDialerActivity, EmmaMessagesActivity::class.java))
                                 }) {
-                                    Icon(Icons.AutoMirrored.Rounded.Message, "Emma Messages", tint = EmmaColors.Teal)
+                                    Icon(Icons.AutoMirrored.Rounded.Message, "Olvie Messages", tint = EmmaColors.Teal)
                                 }
                                 IconButton(onClick = {
                                     startActivity(Intent(this@EmmaDialerActivity, MainActivity::class.java))
                                 }) {
-                                    Icon(Icons.Rounded.AutoAwesome, "Emma AI", tint = EmmaColors.Amber)
+                                    Icon(Icons.Rounded.AutoAwesome, "Olvie AI", tint = EmmaColors.Amber)
                                 }
                             }
 
@@ -204,7 +204,7 @@ class EmmaDialerActivity : ComponentActivity() {
                                         .padding(horizontal = 14.dp, vertical = 4.dp)
                                 ) {
                                     Text(
-                                        text = "Tap to set Emma Phone as your Default Phone app →",
+                                        text = "Tap to set Olvie Phone as your Default Phone app →",
                                         color = EmmaColors.Amber,
                                         fontSize = 12.5.sp,
                                         fontWeight = FontWeight.SemiBold,
@@ -306,7 +306,7 @@ class EmmaDialerActivity : ComponentActivity() {
                                 onSetMode = screeningStore::setMode,
                                 onSaveGreeting = {
                                     screeningStore.setGreeting(it)
-                                    Toast.makeText(this@EmmaDialerActivity, "Saved Emma screening greeting.", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(this@EmmaDialerActivity, "Saved Olvie screening greeting.", Toast.LENGTH_SHORT).show()
                                 },
                                 onAddBlocked = {
                                     screeningStore.blockNumber(it)

@@ -114,7 +114,7 @@ private enum class InboxFilter(val label: String) {
 }
 
 /**
- * Full Default SMS & MMS Messenger App ("Emma Messages") with persisted conversation & draft state,
+ * Full Default SMS & MMS Messenger App ("Olvie Messages") with persisted conversation & draft state,
  * live background SMS/MMS ContentObserver sync, dedicated Settings + RCS status screen,
  * inbox filters (All/Unread/Groups/Archived), Pin/Mute/Archive/Block thread actions,
  * multi-attachment Photo/Video/PDF/File/Location MMS, and Emma AI Smart Replies.
@@ -652,7 +652,7 @@ class EmmaMessagesActivity : ComponentActivity() {
                                         "- ${it.displayTitle} (${it.unreadCount} unread): ${it.snippet}"
                                     }
                                     val summary = container.chatClient.completeStateless(
-                                        systemPrompt = "You are Emma, Wannlabs' SMS assistant. Summarize these recent/unread texts concisely in 2-4 bullet points.",
+                                        systemPrompt = "You are Olvie, Wannlabs' SMS assistant. Summarize these recent/unread texts concisely in 2-4 bullet points.",
                                         userPrompt = digest.ifBlank { "No recent texts." },
                                         model = storage.getSelectedModel()
                                     ).getOrElse { "Unable to summarize right now: ${it.message}" }
@@ -889,7 +889,7 @@ private fun MessagesInboxScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Emma Messages",
+                        text = "Olvie Messages",
                         color = EmmaColors.TextPrimary,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -909,7 +909,7 @@ private fun MessagesInboxScreen(
                     Icon(Icons.Rounded.AutoAwesome, "Summarize Unread", tint = EmmaColors.Amber)
                 }
                 IconButton(onClick = onOpenPhone) {
-                    Icon(Icons.Rounded.Call, "Emma Phone", tint = EmmaColors.Teal)
+                    Icon(Icons.Rounded.Call, "Olvie Phone", tint = EmmaColors.Teal)
                 }
                 IconButton(onClick = onOpenSettings) {
                     Icon(Icons.Rounded.Settings, "Messages Settings", tint = EmmaColors.TextPrimary)
@@ -925,7 +925,7 @@ private fun MessagesInboxScreen(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                 ) {
                     Text(
-                        text = "Tap to set Emma Messages as Default SMS/MMS for background delivery →",
+                        text = "Tap to set Olvie Messages as Default SMS/MMS for background delivery →",
                         color = EmmaColors.Amber,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -1002,7 +1002,7 @@ private fun MessagesInboxScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Emma Inbox Summary", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 12.5.sp, modifier = Modifier.weight(1f))
+                            Text("Olvie Inbox Summary", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 12.5.sp, modifier = Modifier.weight(1f))
                             if (!summarizing) {
                                 IconButton(onClick = onDismissSummary, modifier = Modifier.size(24.dp)) {
                                     Icon(Icons.Rounded.Close, "Close", tint = EmmaColors.TextSecondary, modifier = Modifier.size(15.dp))

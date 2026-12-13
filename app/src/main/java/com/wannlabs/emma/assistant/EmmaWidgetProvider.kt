@@ -10,7 +10,7 @@ import com.wannlabs.emma.MainActivity
 import com.wannlabs.emma.R
 
 /**
- * Home Screen Widget ("Emma AI Bar") with 1-tap text overlay, mic input, and Live Voice orb.
+ * Home Screen Widget ("Olvie AI Bar") with 1-tap text overlay, mic input, and Live Voice orb.
  */
 class EmmaWidgetProvider : AppWidgetProvider() {
 

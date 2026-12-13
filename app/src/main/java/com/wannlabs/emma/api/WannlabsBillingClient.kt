@@ -67,7 +67,7 @@ object WannlabsBillingHelper {
             monthlyUsd = 19,
             yearlyUsd = 190,
             pointsPerMonth = 300,
-            features = listOf("300 AI points / month", "Emma Voice & Chat", "All Wannlabs apps SSO")
+            features = listOf("300 AI points / month", "Olvie Voice & Chat", "All Wannlabs apps SSO")
         ),
         BillingPlanInfo(
             id = "pro",
@@ -76,7 +76,7 @@ object WannlabsBillingHelper {
             monthlyUsd = 49,
             yearlyUsd = 490,
             pointsPerMonth = 800,
-            features = listOf("800 AI points / month", "Priority fast AI lane", "Emma Desktop Remote")
+            features = listOf("800 AI points / month", "Priority fast AI lane", "Olvie Desktop Remote")
         ),
         BillingPlanInfo(
             id = "everything",
@@ -86,7 +86,7 @@ object WannlabsBillingHelper {
             yearlyUsd = 590,
             pointsPerMonth = 1000,
             badge = "Best Value",
-            features = listOf("1,000 AI points / month", "All 18 Wannlabs apps", "Priority Emma Voice + OCR")
+            features = listOf("1,000 AI points / month", "All 18 Wannlabs apps", "Priority Olvie Voice + OCR")
         ),
         BillingPlanInfo(
             id = "business",
@@ -171,12 +171,12 @@ object WannlabsBillingHelper {
                 BillingPlanInfo(
                     id = id,
                     name = name,
-                    tagline = item.optString("tagline").ifBlank { fb?.tagline ?: "Wannlabs Emma subscription" },
+                    tagline = item.optString("tagline").ifBlank { fb?.tagline ?: "Wannlabs Olvie subscription" },
                     monthlyUsd = monthly,
                     yearlyUsd = yearly,
                     pointsPerMonth = pts,
                     badge = fb?.badge,
-                    features = fb?.features ?: listOf("$pts AI points / month", "Emma Voice & Chat", "All Wannlabs apps")
+                    features = fb?.features ?: listOf("$pts AI points / month", "Olvie Voice & Chat", "All Wannlabs apps")
                 )
             )
         }

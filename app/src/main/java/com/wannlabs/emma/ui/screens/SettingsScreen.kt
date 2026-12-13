@@ -142,7 +142,7 @@ fun SettingsScreen(
             }
             Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
                 Text(
-                    text = "Emma Settings",
+                    text = "Olvie Settings",
                     color = EmmaColors.TextPrimary,
                     fontSize = 19.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -289,7 +289,7 @@ fun SettingsScreen(
                             )
                             ToggleRow(
                                 title = "Speak answers in Overlay",
-                                subtitle = "Read Emma's response aloud when summoned over another app.",
+                                subtitle = "Read Olvie's response aloud when summoned over another app.",
                                 checked = state.speakOverlayReplies,
                                 onCheckedChange = onSetSpeakOverlay
                             )
@@ -305,11 +305,11 @@ fun SettingsScreen(
                     SectionHeader("DESKTOP REMOTE")
                     SetupCard(
                         icon = Icons.Rounded.QrCodeScanner,
-                        title = "Emma Desktop Remote",
+                        title = "Olvie Desktop Remote",
                         description = if (state.remotePaired) {
                             "Paired with ${state.remoteDesktopName}. Manage Remote Mode or scan a new QR code."
                         } else {
-                            "Scan the QR code in Emma Desktop to control your computer over 5G or Wi-Fi."
+                            "Scan the QR code in Olvie Desktop to control your computer over 5G or Wi-Fi."
                         },
                         badgeText = if (state.remotePaired) "Manage Connection" else "Scan QR Code",
                         active = state.remotePaired,
@@ -394,7 +394,7 @@ fun SettingsScreen(
                                 subtitle = if (state.backgroundServiceRunning) {
                                     "Active · Keeps scheduled briefings and background SMS updates reliable."
                                 } else {
-                                    "Enable to keep Emma active for routines and background messaging."
+                                    "Enable to keep Olvie active for routines and background messaging."
                                 },
                                 checked = state.backgroundModeEnabled,
                                 onCheckedChange = onSetBackgroundMode
@@ -417,7 +417,7 @@ fun SettingsScreen(
 
                             if (state.scheduledTasks.isEmpty()) {
                                 Text(
-                                    text = "Tip: Ask Emma \"Every morning at 8am summarize my texts and calendar\".",
+                                    text = "Tip: Ask Olvie \"Every morning at 8am summarize my texts and calendar\".",
                                     color = EmmaColors.TextSecondary,
                                     fontSize = 12.sp,
                                     lineHeight = 17.sp
@@ -480,7 +480,7 @@ fun SettingsScreen(
                             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Safe Mode Active", color = EmmaColors.Danger, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                                 Text(
-                                    text = "Emma paused floating overlays after a previous crash to protect your screen.",
+                                    text = "Olvie paused floating overlays after a previous crash to protect your screen.",
                                     color = EmmaColors.TextSecondary,
                                     fontSize = 12.5.sp
                                 )
@@ -538,7 +538,7 @@ fun SettingsScreen(
                     SetupCard(
                         icon = Icons.Rounded.Security,
                         title = "SMS, Contacts, Phone, Mic & GPS",
-                        description = "Core permissions so Emma Messages, Phone, and Voice Assistant work seamlessly.",
+                        description = "Core permissions so Olvie Messages, Phone, and Voice Assistant work seamlessly.",
                         badgeText = if (hasCorePermissions) "Granted" else "Grant Permissions",
                         active = hasCorePermissions,
                         onClick = onRequestPermissions
@@ -546,7 +546,7 @@ fun SettingsScreen(
                     SetupCard(
                         icon = Icons.Rounded.NotificationsActive,
                         title = "Notification Access",
-                        description = "Lets Emma read incoming messages and display alerts on Control Center.",
+                        description = "Lets Olvie read incoming messages and display alerts on Control Center.",
                         badgeText = if (state.notificationListenerConnected) "Active" else "Enable Access",
                         active = state.notificationListenerConnected,
                         onClick = { runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } }
@@ -573,7 +573,7 @@ fun SettingsScreen(
                     SetupCard(
                         icon = Icons.Rounded.Assistant,
                         title = "Default Digital Assistant",
-                        description = "Long-press power button or corner swipe to summon Emma over any app.",
+                        description = "Long-press power button or corner swipe to summon Olvie over any app.",
                         badgeText = "Open System Setting",
                         active = false,
                         onClick = {
@@ -584,7 +584,7 @@ fun SettingsScreen(
                     SetupCard(
                         icon = Icons.Rounded.AccessibilityNew,
                         title = "UI Agent Accessibility (Optional)",
-                        description = "Optional permission so Emma can inspect screens and tap inside apps with a live Stop button.",
+                        description = "Optional permission so Olvie can inspect screens and tap inside apps with a live Stop button.",
                         badgeText = if (state.accessibilityConnected) "Active" else "Enable",
                         active = state.accessibilityConnected,
                         onClick = { runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } }

@@ -70,12 +70,12 @@ object EmmaIntroSlides {
         IntroSlideSpec(
             id = "suite",
             badge = "SLIDE 1 OF 4 · WHAT EMMA DOES",
-            title = "Meet Emma — Your Private Android Suite",
+            title = "Meet Olvie — Your Private Android Suite",
             subtitle = "One clean, fast open-source app that replaces bloated stock tools with AI superpowers.",
             bullets = listOf(
                 "Private AI Voice & Chat Assistant ready across your phone",
                 "Split Foldable Keyboard built for Pixel Fold & phones with letter pop-ups",
-                "Emma Messages, Phone Dialer, Home Launcher, Files & Control Center"
+                "Olvie Messages, Phone Dialer, Home Launcher, Files & Control Center"
             ),
             accentColorHex = 0xFFFF7A3D
         ),
@@ -151,7 +151,7 @@ fun OnboardingIntroScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Emma by Wannlabs",
+                    text = "Olvie by Wannlabs",
                     color = EmmaColors.TextPrimary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,

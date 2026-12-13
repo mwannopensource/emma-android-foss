@@ -124,32 +124,32 @@ class EmmaApp : Application() {
         val nm = getSystemService(NotificationManager::class.java) ?: return
         val statusChannel = NotificationChannel(
             EmmaConfig.NOTIFICATION_CHANNEL_AGENT,
-            "Emma Background Service",
+            "Olvie Background Service",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Keeps Emma active in the background for quick voice/assistant tasks"
+            description = "Keeps Olvie active in the background for quick voice/assistant tasks"
             setShowBadge(false)
         }
         val resultsChannel = NotificationChannel(
             EmmaConfig.NOTIFICATION_CHANNEL_RESULTS,
-            "Emma Task Results & Alerts",
+            "Olvie Task Results & Alerts",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Deliveries from Emma background tasks, summaries, and watched texts"
+            description = "Deliveries from Olvie background tasks, summaries, and watched texts"
         }
         val callsChannel = NotificationChannel(
             EmmaConfig.NOTIFICATION_CHANNEL_CALLS,
-            "Emma Phone Incoming & Active Calls",
+            "Olvie Phone Incoming & Active Calls",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Incoming call heads-up, lock-screen call UI, and Emma Call Screening"
+            description = "Incoming call heads-up, lock-screen call UI, and Olvie Call Screening"
             setSound(null, null)
             enableVibration(false)
             setShowBadge(false)
         }
         val messagesChannel = NotificationChannel(
             EmmaConfig.NOTIFICATION_CHANNEL_MESSAGES,
-            "Emma Messages (SMS & MMS)",
+            "Olvie Messages (SMS & MMS)",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = "Incoming SMS and MMS texts with inline direct reply"

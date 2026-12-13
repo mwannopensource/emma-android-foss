@@ -66,7 +66,7 @@ class EmmaChatClient(
             val tArr = obj.optJSONArray("tools") ?: JSONArray()
             for (i in 0 until tArr.length()) tools.add(tArr.optString(i))
 
-            val models = mutableListOf(ModelOption("wannlabs", "Emma (Wannlabs)", "wannlabs", false))
+            val models = mutableListOf(ModelOption("wannlabs", "Olvie (Wannlabs)", "wannlabs", false))
             val picker = obj.optJSONObject("picker")
             val opts = picker?.optJSONArray("options") ?: JSONArray()
             for (i in 0 until opts.length()) {
@@ -220,7 +220,7 @@ class EmmaChatClient(
     ) = withContext(Dispatchers.IO) {
         val token = auth.getValidAccessToken()
         if (token.isNullOrBlank()) {
-            onEvent(StreamEvent.Error("Please sign in to talk to Emma."))
+            onEvent(StreamEvent.Error("Please sign in to talk to Olvie."))
             return@withContext
         }
 
@@ -402,7 +402,7 @@ class EmmaChatClient(
                 if (!res.isSuccessful || res.body == null) {
                     val raw = res.body?.string().orEmpty()
                     val msg = runCatching { JSONObject(raw).optString("error") }.getOrNull()
-                        ?.ifBlank { null } ?: "Emma couldn't respond (HTTP ${res.code})."
+                        ?.ifBlank { null } ?: "Olvie couldn't respond (HTTP ${res.code})."
                     onEvent(StreamEvent.Error(msg))
                     return
                 }
@@ -442,7 +442,7 @@ class EmmaChatClient(
     private fun dispatchEvent(event: String, data: JSONObject, onEvent: (StreamEvent) -> Unit) {
         when (event) {
             "thinking" -> onEvent(StreamEvent.Thinking)
-            "waking" -> onEvent(StreamEvent.Waking(data.optString("text", "Waking up Emma…")))
+            "waking" -> onEvent(StreamEvent.Waking(data.optString("text", "Waking up Olvie…")))
             "notice" -> onEvent(StreamEvent.Notice(data.optString("text")))
             "step" -> onEvent(StreamEvent.Step(data.optString("text")))
             "delta" -> onEvent(StreamEvent.Delta(data.optString("text")))

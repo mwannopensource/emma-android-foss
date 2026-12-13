@@ -151,7 +151,7 @@ class EmmaPasskeysActivity : ComponentActivity() {
     private fun promptDeviceUnlock() {
         val km = getSystemService(KeyguardManager::class.java)
         val intent = km?.createConfirmDeviceCredentialIntent(
-            "Unlock Emma Passkeys & Vault",
+            "Unlock Olvie Passkeys & Vault",
             "Verify your fingerprint, face, or PIN to access saved passkeys and passwords."
         )
         if (intent != null) {
@@ -234,7 +234,7 @@ class EmmaPasskeysActivity : ComponentActivity() {
                     override fun onError(error: GetCredentialException) {
                         Toast.makeText(
                             this@EmmaPasskeysActivity,
-                            error.message ?: "No passkey found for wannlabs.com yet — add Google & Emma providers in Passwords & Passkeys settings.",
+                            error.message ?: "No passkey found for wannlabs.com yet — add Google & Olvie providers in Passwords & Passkeys settings.",
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -257,7 +257,7 @@ private fun VaultLockGate(onUnlock: () -> Unit, onClose: () -> Unit) {
         ) {
             Icon(Icons.Rounded.Fingerprint, null, tint = EmmaColors.Amber, modifier = Modifier.size(64.dp))
             Spacer(Modifier.height(14.dp))
-            Text("Emma Passkeys & Vault", color = EmmaColors.TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Olvie Passkeys & Vault", color = EmmaColors.TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(6.dp))
             Text("Protected with Android Keystore AES-256-GCM + device biometrics.", color = EmmaColors.TextSecondary, fontSize = 13.sp)
             Spacer(Modifier.height(22.dp))
@@ -368,7 +368,7 @@ private fun EmmaPasskeysScreen(
                 Icon(Icons.Rounded.Key, null, tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Emma Passkeys & Vault", color = EmmaColors.TextPrimary, fontSize = 17.5.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("Olvie Passkeys & Vault", color = EmmaColors.TextPrimary, fontSize = 17.5.sp, fontWeight = FontWeight.ExtraBold)
                     Text("${passkeys.size} passkeys · ${passwords.size} logins", color = EmmaColors.TextSecondary, fontSize = 11.sp)
                 }
                 IconButton(onClick = { if (tab == 0) showAddPasskey = true else showAddPassword = true }) {
@@ -435,10 +435,10 @@ private fun EmmaPasskeysScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Rounded.Shield, null, tint = EmmaColors.Teal, modifier = Modifier.size(18.dp))
                                         Spacer(Modifier.width(8.dp))
-                                        Text("Use Your Google Passkeys Alongside Emma", color = EmmaColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                        Text("Use Your Google Passkeys Alongside Olvie", color = EmmaColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                     }
                                     Text(
-                                        "Android 14+ lets Google Password Manager and Emma Vault stay active side-by-side so all your existing Google Passkeys keep working everywhere while you store new logins & hardware EC-256 passkeys in Emma.",
+                                        "Android 14+ lets Google Password Manager and Olvie Vault stay active side-by-side so all your existing Google Passkeys keep working everywhere while you store new logins & hardware EC-256 passkeys in Olvie.",
                                         color = EmmaColors.TextSecondary,
                                         fontSize = 12.sp,
                                         lineHeight = 17.sp
@@ -474,14 +474,14 @@ private fun EmmaPasskeysScreen(
                                     Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                         Icon(Icons.Rounded.Fingerprint, null, tint = EmmaColors.Amber, modifier = Modifier.size(34.dp))
                                         Spacer(Modifier.height(8.dp))
-                                        Text("No Emma hardware passkeys yet", color = EmmaColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                        Text("No Olvie hardware passkeys yet", color = EmmaColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                         Text("Create a hardware-backed EC P-256 passkey or transfer accounts from Google.", color = EmmaColors.TextSecondary, fontSize = 12.sp)
                                         Spacer(Modifier.height(10.dp))
                                         Button(
                                             onClick = { showAddPasskey = true },
                                             colors = ButtonDefaults.buttonColors(containerColor = EmmaColors.Orange, contentColor = EmmaColors.OnAccent)
                                         ) {
-                                            Text("Create Emma Passkey", fontWeight = FontWeight.Bold)
+                                            Text("Create Olvie Passkey", fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
@@ -528,7 +528,7 @@ private fun EmmaPasskeysScreen(
                                     Spacer(Modifier.width(10.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            if (isEmmaAutofillEnabled) "Emma Autofill Active" else "Enable Emma System Autofill",
+                                            if (isEmmaAutofillEnabled) "Olvie Autofill Active" else "Enable Olvie System Autofill",
                                             color = EmmaColors.TextPrimary,
                                             fontSize = 13.5.sp,
                                             fontWeight = FontWeight.Bold
@@ -647,7 +647,7 @@ private fun EmmaPasskeysScreen(
                                 Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text("Step 1 · Import Google Passwords (Instant)", color = EmmaColors.Amber, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                     Text(
-                                        "1. Tap 'Open Google Passwords' below → Settings (gear) → Export passwords (.csv).\n2. Tap 'Import Google CSV into Emma' to encrypt all your logins locally with Android Keystore AES-256-GCM.",
+                                        "1. Tap 'Open Google Passwords' below → Settings (gear) → Export passwords (.csv).\n2. Tap 'Import Google CSV into Olvie' to encrypt all your logins locally with Android Keystore AES-256-GCM.",
                                         color = EmmaColors.TextSecondary,
                                         fontSize = 12.sp,
                                         lineHeight = 18.sp
@@ -686,7 +686,7 @@ private fun EmmaPasskeysScreen(
                                 Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text("Step 2 · Use & Transfer Google Passkeys", color = EmmaColors.Teal, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                     Text(
-                                        "Google Password Manager encrypts existing passkey private keys inside Google Play Services and does not export raw passkey files yet (until FIDO CXP rollout). Emma handles this two ways:\n\n• Keep Google Password Manager enabled alongside Emma in Android's Passwords & Passkeys settings — your existing Google Passkeys work seamlessly right through Emma & Android!\n• Re-register passkeys on key accounts below whenever you want hardware-backed keys managed directly on this device.",
+                                        "Google Password Manager encrypts existing passkey private keys inside Google Play Services and does not export raw passkey files yet (until FIDO CXP rollout). Olvie handles this two ways:\n\n• Keep Google Password Manager enabled alongside Olvie in Android's Passwords & Passkeys settings — your existing Google Passkeys work seamlessly right through Olvie & Android!\n• Re-register passkeys on key accounts below whenever you want hardware-backed keys managed directly on this device.",
                                         color = EmmaColors.TextSecondary,
                                         fontSize = 12.sp,
                                         lineHeight = 18.sp
@@ -728,7 +728,7 @@ private fun EmmaPasskeysScreen(
         AlertDialog(
             onDismissRequest = { showAddPassword = false },
             containerColor = EmmaColors.Surface,
-            title = { Text("Save Login to Emma Vault", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
+            title = { Text("Save Login to Olvie Vault", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Site / App Name") }, singleLine = true)
@@ -770,7 +770,7 @@ private fun EmmaPasskeysScreen(
         AlertDialog(
             onDismissRequest = { showAddPasskey = false },
             containerColor = EmmaColors.Surface,
-            title = { Text("Create Emma Hardware Passkey", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
+            title = { Text("Create Olvie Hardware Passkey", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Generates an AndroidKeyStore EC P-256 (ES256) hardware keypair bound to this phone.", color = EmmaColors.TextSecondary, fontSize = 12.sp)

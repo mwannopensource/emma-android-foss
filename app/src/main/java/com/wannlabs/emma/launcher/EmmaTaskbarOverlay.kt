@@ -144,7 +144,7 @@ class EmmaTaskbarOverlay(
     private fun buildCollapsedHandle(): View {
         val hitBox = FrameLayout(context).apply {
             setPadding(dp(18), dp(8), dp(18), dp(6))
-            contentDescription = "Expand Emma Taskbar"
+            contentDescription = "Expand Olvie Taskbar"
         }
         val pill = View(context).apply {
             background = GradientDrawable().apply {
@@ -236,7 +236,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.parseColor("#26FFFFFF"),
                 strokeColor = Color.parseColor("#44FFA54C"),
                 iconPaddingDp = 8,
-                contentDesc = "Emma All Apps & Search",
+                contentDesc = "Olvie All Apps & Search",
                 onClick = {
                     collapseAfterLaunchIfNeeded()
                     TaskbarSlotLauncher.openAllAppsDrawer(context)
@@ -282,7 +282,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.parseColor("#26FFFFFF"),
                 strokeColor = Color.parseColor("#442DD4BF"),
                 iconPaddingDp = 9,
-                contentDesc = "Emma Control Center & Circle Search",
+                contentDesc = "Olvie Control Center & Circle Search",
                 onClick = {
                     collapseAfterLaunchIfNeeded()
                     runCatching {
@@ -312,7 +312,7 @@ class EmmaTaskbarOverlay(
             textSize = 15f
             setTextColor(Color.parseColor("#B8ACA2"))
             gravity = Gravity.CENTER
-            contentDescription = "Hide Emma Taskbar"
+            contentDescription = "Hide Olvie Taskbar"
             setOnClickListener {
                 expanded = false
                 rebuildOverlayView()
@@ -351,7 +351,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#5534D399"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma Phone",
+                contentDesc = "Olvie Phone",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -360,7 +360,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#552DD4BF"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma Messages",
+                contentDesc = "Olvie Messages",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -369,7 +369,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#55FF7A3D"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma Camera",
+                contentDesc = "Olvie Camera",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -378,7 +378,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#5538BDF8"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma Files",
+                contentDesc = "Olvie Files",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -387,7 +387,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#5594A3B8"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma Settings",
+                contentDesc = "Olvie Settings",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -405,7 +405,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.TRANSPARENT,
                 strokeColor = Color.parseColor("#88FFA54C"),
                 iconPaddingDp = 0,
-                contentDesc = "Emma AI",
+                contentDesc = "Olvie AI",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )
@@ -414,7 +414,7 @@ class EmmaTaskbarOverlay(
                 bgColor = Color.parseColor("#2A211B"),
                 strokeColor = Color.parseColor("#66FBBF24"),
                 iconPaddingDp = 9,
-                contentDesc = "Emma Search",
+                contentDesc = "Olvie Search",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )

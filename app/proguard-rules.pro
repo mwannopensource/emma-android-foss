@@ -57,3 +57,8 @@
 -dontwarn com.google.errorprone.annotations.**
 -dontwarn javax.crypto.**
 -dontwarn com.google.crypto.tink.**
+
+# Jetpack XR Projected (Android XR Glasses AIDL & capability bindings)
+-keep class androidx.xr.projected.** { *; }
+-dontwarn androidx.xr.projected.**
+-dontwarn androidx.xr.runtime.**

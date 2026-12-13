@@ -576,7 +576,7 @@ private fun EmmaControlCenterScreen(
                         ShadeTileData(
                             icon = Icons.Rounded.CameraAlt,
                             title = "Screenshot",
-                            subtitle = "Capture & save (Emma)",
+                            subtitle = "Capture & save (Olvie)",
                             active = false,
                             accent = EmmaColors.Teal,
                             onClick = onTakeScreenshot
@@ -717,7 +717,7 @@ private fun EmmaControlCenterScreen(
                                 Spacer(Modifier.width(10.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text("Deactivate Native Android Drop-Down Shade", color = EmmaColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                    Text("Tap to enable 'Emma UI Agent' in Accessibility so pulling down always opens Emma instead of Android's shade (and enables global Circle to Search OCR).", color = EmmaColors.TextSecondary, fontSize = 11.5.sp)
+                                    Text("Tap to enable 'Olvie UI Agent' in Accessibility so pulling down always opens Olvie instead of Android's shade (and enables global Circle to Search OCR).", color = EmmaColors.TextSecondary, fontSize = 11.5.sp)
                                 }
                             }
                         }
@@ -741,7 +741,7 @@ private fun EmmaControlCenterScreen(
                                 Icon(Icons.Rounded.NotificationsActive, null, tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(10.dp))
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("Enable Live Notifications in Emma Shade", color = EmmaColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                    Text("Enable Live Notifications in Olvie Shade", color = EmmaColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                     Text("Tap to grant Notification Access so all app alerts & swipe-to-dismiss appear here.", color = EmmaColors.TextSecondary, fontSize = 11.5.sp)
                                 }
                             }
@@ -795,7 +795,7 @@ private fun EmmaControlCenterScreen(
                                 val next = shadeCfg.copy(mutedPackages = (shadeCfg.mutedPackages + item.packageName).distinct())
                                 shadeCfg = next
                                 container.storage.setControlCenterConfig(next)
-                                Toast.makeText(context, "Muted ${item.appName} in Emma Shade", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Muted ${item.appName} in Olvie Shade", Toast.LENGTH_SHORT).show()
                             },
                             onReply = if (item.canDirectReply) {
                                 { replyingTo = item; replyDraft = "" }
@@ -903,7 +903,7 @@ private fun EmmaControlCenterScreen(
                         modifier = Modifier.size(38.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Rounded.CameraAlt, "Emma Camera", tint = EmmaColors.TextPrimary, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.CameraAlt, "Olvie Camera", tint = EmmaColors.TextPrimary, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -916,7 +916,7 @@ private fun EmmaControlCenterScreen(
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Settings, "Emma Settings", tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Settings, "Olvie Settings", tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                     }
                 }
             }

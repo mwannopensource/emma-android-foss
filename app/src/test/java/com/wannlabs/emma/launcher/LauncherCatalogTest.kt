@@ -43,7 +43,7 @@ class LauncherCatalogTest {
 
     @Test
     fun resolvesDockLabelsAccentThemesAndIconShapes() {
-        assertEquals("Emma Phone", LauncherCatalog.labelForDockSlot("builtin:phone"))
+        assertEquals("Olvie Phone", LauncherCatalog.labelForDockSlot("builtin:phone"))
         assertEquals("Mail", LauncherCatalog.labelForDockSlot("wl:mail"))
         assertEquals(
             "Spotify",

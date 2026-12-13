@@ -26,8 +26,8 @@ if [ -n "${EMMA_KEYSTORE_PASSWORD:-}" ] && [ ! -f "$KEYSTORE" ]; then
     -dname "${EMMA_CERT_DNAME:-CN=Wannlabs Emma, OU=Mobile, O=Wannlabs, C=CA}"
 fi
 
-VERSION_NAME="1.17.0"
-VERSION_CODE=28
+VERSION_NAME="1.19.0"
+VERSION_CODE=30
 
 echo "Running unit tests (directDebug & fdroidDebug)..."
 ./gradlew testDirectDebugUnitTest testFdroidDebugUnitTest --no-daemon
@@ -55,21 +55,21 @@ if [ ! -f "$FDROID_SRC" ]; then
 fi
 
 mkdir -p "$ROOT/releases"
-APK_DEST="$ROOT/releases/Emma-Android-${VERSION_NAME}.apk"
-FDROID_DEST="$ROOT/releases/Emma-Android-${VERSION_NAME}-fdroid.apk"
+APK_DEST="$ROOT/releases/Wannlabs-Olvie-${VERSION_NAME}.apk"
+FDROID_DEST="$ROOT/releases/Wannlabs-Olvie-${VERSION_NAME}-fdroid.apk"
 cp "$DIRECT_SRC" "$APK_DEST"
-cp "$DIRECT_SRC" "$ROOT/releases/Emma-Android-latest.apk"
+cp "$DIRECT_SRC" "$ROOT/releases/Wannlabs-Olvie.apk"
 cp "$FDROID_SRC" "$FDROID_DEST"
-cp "$FDROID_SRC" "$ROOT/releases/Emma-Android-fdroid-latest.apk"
+cp "$FDROID_SRC" "$ROOT/releases/Wannlabs-Olvie-fdroid.apk"
 
 SHA256="$(shasum -a 256 "$APK_DEST" | awk '{print $1}')"
 cat > "$ROOT/releases/emma-android-update.json" <<EOF
 {
   "versionCode": ${VERSION_CODE},
   "versionName": "${VERSION_NAME}",
-  "apkUrl": "https://wannlabs.com/downloads/Wannlabs-Emma-${VERSION_NAME}.apk",
+  "apkUrl": "https://wannlabs.com/downloads/Wannlabs-Olvie-${VERSION_NAME}.apk",
   "sha256": "${SHA256}",
-  "notes": "Major stability & crash fix release for Android 15/16 & Pixel Fold, 4-slide Intro & Privacy Tour, Pixel Fold unfolded split keyboard with bigger keys & animated letter pop-up tap effects, redesigned 4-tab Settings UI, overhauled Emma Messages (persisted drafts/threads, background SMS/MMS sync, Messages Settings & RCS status), native Stripe & NOWPayments Crypto subscriptions, and F-Droid build flavor."
+  "notes": "Rebranded Emma to Olvie across the full Android suite plus Olvie AR Platform for Android XR Glasses & Phone Simulator: Power Scouter (live power level scanner + Over-9000 overload visor), MonsterDex AR (creature/item/card scanner + catchable Dex collection), Olvie Live Vision, Live OCR & Translate spatial pins, installable starter lenses (T.A.C.S., A.E.G.I.S., Card Forge, NutriScan), AI Custom Lens Builder, IMU head-tilt parallax, optical waveguide simulator, and real Jetpack XR Projected eyewear support."
 }
 EOF
 

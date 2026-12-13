@@ -658,6 +658,53 @@
         </activity>
 
         <!-- ============================================================= -->
+        <!-- EMMA AR PLATFORM (Phone AR Simulator + Android XR Glasses)    -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".ar.EmmaArActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_ar"
+            android:label="@string/ar_glasses_app_name"
+            android:launchMode="singleTop"
+            android:roundIcon="@mipmap/ic_launcher_ar"
+            android:taskAffinity="com.wannlabs.emma.ar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="ar"
+                    android:scheme="emma" />
+                <data
+                    android:host="ar"
+                    android:scheme="olvie" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android XR Projected Eyewear Entrypoint (Display & AI Glasses) -->
+        <activity
+            android:name=".ar.EmmaProjectedGlassesActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_ar"
+            android:label="@string/ar_projected_label"
+            android:launchMode="singleTop"
+            android:requiredDisplayCategory="android.hardware.display.category.XR_PROJECTED"
+            android:roundIcon="@mipmap/ic_launcher_ar"
+            android:taskAffinity="com.wannlabs.emma.xrprojected"
+            tools:targetApi="36">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.XR_PROJECTED_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================================= -->
         <!-- EMMA FILES (Replaces Internal Android File Manager)           -->
         <!-- ============================================================= -->
         <activity

@@ -108,7 +108,7 @@ object NativeShadeInterceptor {
  * Opt-in Accessibility Service that powers Emma's Agentic UI Control:
  * - Reads live screen hierarchy (indexed UI tree)
  * - Performs clicks, text input, swipes/scrolls, Back/Home
- * - Displays an always-accessible floating "Emma Working · Stop" overlay pill while running
+ * - Displays an always-accessible floating "Olvie Working · Stop" overlay pill while running
  */
 class EmmaAccessibilityService : AccessibilityService() {
 

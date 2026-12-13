@@ -223,7 +223,7 @@ class AppUpdater(
     suspend fun installVerifiedApk(
         context: Context,
         apkFile: File,
-        appLabel: String = "Emma",
+        appLabel: String = "Olvie",
         targetPackageName: String? = null,
         promptUnknownSourcesSettings: Boolean = true
     ): UpdateInstallResult = withContext(Dispatchers.IO) {
@@ -310,7 +310,7 @@ class AppUpdater(
         context: Context,
         release: AppUpdateRelease,
         appKey: String = "emma",
-        appLabel: String = "Emma",
+        appLabel: String = "Olvie",
         targetPackageName: String? = context.packageName,
         promptUnknownSourcesSettings: Boolean = true,
         onProgress: (Float) -> Unit
@@ -338,7 +338,7 @@ class AppUpdater(
         const val DEFAULT_AUTO_CHECK_INTERVAL_MS = 15L * 60L * 1000L
 
         val MANAGED_WANNLABS_APPS: List<ManagedWannlabsApp> = listOf(
-            ManagedWannlabsApp("emma", "Emma", "com.wannlabs.emma", DEFAULT_MANIFEST_URL),
+            ManagedWannlabsApp("emma", "Olvie", "com.wannlabs.emma", DEFAULT_MANIFEST_URL),
             ManagedWannlabsApp("mail", "Wannlabs Mail", EmmaConfig.WANNLABS_MAIL_PACKAGE, MAIL_MANIFEST_URL),
             ManagedWannlabsApp("calendar", "Wannlabs Calendar", EmmaConfig.WANNLABS_CALENDAR_PACKAGE, CALENDAR_MANIFEST_URL)
         )

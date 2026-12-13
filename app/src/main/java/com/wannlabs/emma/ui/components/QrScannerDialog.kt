@@ -193,7 +193,7 @@ fun QrScannerDialog(
                                                 }
                                             } else {
                                                 mainHandler.post {
-                                                    invalidQrHint = "Not an Emma Desktop QR code"
+                                                    invalidQrHint = "Not an Olvie Desktop QR code"
                                                 }
                                             }
                                         }
@@ -333,7 +333,7 @@ fun QrScannerDialog(
                     border = BorderStroke(1.dp, EmmaColors.BorderSubtle)
                 ) {
                     Text(
-                        text = "On your computer, open Emma Desktop → Settings → Phone & Remote and aim at the QR code.",
+                        text = "On your computer, open Olvie Desktop → Settings → Phone & Remote and aim at the QR code.",
                         color = EmmaColors.TextPrimary,
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -434,7 +434,7 @@ private fun CameraPermissionFallback(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Allow Emma to use your camera to scan the pairing QR code on Emma Desktop.",
+                text = "Allow Olvie to use your camera to scan the pairing QR code on Olvie Desktop.",
                 color = EmmaColors.TextSecondary,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center

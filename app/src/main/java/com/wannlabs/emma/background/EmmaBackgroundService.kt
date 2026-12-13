@@ -256,13 +256,13 @@ class EmmaBackgroundService : Service() {
 
         return NotificationCompat.Builder(this, EmmaConfig.NOTIFICATION_CHANNEL_AGENT)
             .setSmallIcon(R.drawable.ic_emma_tile)
-            .setContentTitle("Emma Assistant")
+            .setContentTitle("Olvie Assistant")
             .setContentText(statusLine)
             .setOngoing(true)
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(askPi)
-            .addAction(R.drawable.ic_emma_tile, "Ask Emma", askPi)
+            .addAction(R.drawable.ic_emma_tile, "Ask Olvie", askPi)
             .addAction(R.drawable.ic_mic, "Live Voice", livePi)
             .build()
     }

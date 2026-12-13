@@ -142,7 +142,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 /**
- * Full System Camera Replacement ("Emma Camera"):
+ * Full System Camera Replacement ("Olvie Camera"):
  * - Photo capture to MediaStore (Pictures/Emma Camera) or caller's EXTRA_OUTPUT URI
  * - Video recording with audio + pause/resume to MediaStore (Movies/Emma Camera)
  * - Live QR & Barcode scanner (ZXing)
@@ -204,7 +204,7 @@ class EmmaCameraActivity : ComponentActivity() {
                     onAskEmmaWithImage = { fileUri, fileName ->
                         ScreenContextHolder.setSharedPayload(
                             SharedPayload(
-                                text = "Look at this photo I just took with Emma Camera:",
+                                text = "Look at this photo I just took with Olvie Camera:",
                                 uri = fileUri,
                                 mimeType = "image/jpeg",
                                 fileName = fileName
@@ -523,7 +523,7 @@ private fun EmmaCameraScreen(
             put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
             put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Emma Camera")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Olvie Camera")
             }
         }
         val outputOptions = ImageCapture.OutputFileOptions.Builder(
@@ -536,7 +536,7 @@ private fun EmmaCameraScreen(
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
                 isCapturing = false
                 lastCapturedUri = output.savedUri
-                statusBanner = "Saved to Pictures/Emma Camera"
+                statusBanner = "Saved to Pictures/Olvie Camera"
             }
 
             override fun onError(exception: ImageCaptureException) {
@@ -562,7 +562,7 @@ private fun EmmaCameraScreen(
             put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
             put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/Emma Camera")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/Olvie Camera")
             }
         }
         val mediaStoreOut = MediaStoreOutputOptions.Builder(
@@ -593,7 +593,7 @@ private fun EmmaCameraScreen(
                         if (intentKind == CameraIntentKind.EXTERNAL_VIDEO_CAPTURE) {
                             onReturnExternalVideo(savedUri)
                         } else {
-                            statusBanner = "Video saved to Movies/Emma Camera"
+                            statusBanner = "Video saved to Movies/Olvie Camera"
                         }
                     } else {
                         statusBanner = "Video recording stopped (${event.error})"
@@ -649,10 +649,10 @@ private fun EmmaCameraScreen(
             ) {
                 Icon(Icons.Rounded.CameraAlt, null, tint = EmmaColors.Amber, modifier = Modifier.size(52.dp))
                 Spacer(Modifier.height(14.dp))
-                Text("Emma Camera needs Camera permission", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text("Olvie Camera needs Camera permission", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Allow Camera & Microphone access so Emma Camera can take full-resolution photos, record HD video, scan QR codes, and answer visual AI questions.",
+                    "Allow Camera & Microphone access so Olvie Camera can take full-resolution photos, record HD video, scan QR codes, and answer visual AI questions.",
                     color = EmmaColors.TextSecondary,
                     fontSize = 13.5.sp
                 )
@@ -965,7 +965,7 @@ private fun EmmaCameraScreen(
                         ) {
                             Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Emma", color = EmmaColors.Amber, fontSize = 12.sp)
+                            Text("Olvie", color = EmmaColors.Amber, fontSize = 12.sp)
                         }
                     }
                 }
@@ -1083,7 +1083,7 @@ private fun EmmaCameraScreen(
                                     modifier = Modifier.fillMaxSize()
                                 )
                             } else {
-                                Icon(Icons.Rounded.Folder, "Emma Files", tint = Color.White, modifier = Modifier.size(22.dp))
+                                Icon(Icons.Rounded.Folder, "Olvie Files", tint = Color.White, modifier = Modifier.size(22.dp))
                             }
                         }
                     }
@@ -1129,7 +1129,7 @@ private fun EmmaCameraScreen(
                                 modifier = Modifier.fillMaxSize().clip(CircleShape).background(EmmaColors.Teal),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Rounded.AutoAwesome, "Snap for Emma AI", tint = EmmaColors.OnAccent, modifier = Modifier.size(28.dp))
+                                Icon(Icons.Rounded.AutoAwesome, "Snap for Olvie AI", tint = EmmaColors.OnAccent, modifier = Modifier.size(28.dp))
                             }
                         }
                         mode == CameraCaptureMode.QR_SCAN -> {

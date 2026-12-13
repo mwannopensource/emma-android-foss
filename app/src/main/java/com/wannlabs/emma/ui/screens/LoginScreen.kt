@@ -110,7 +110,7 @@ fun LoginScreen(
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                text = "Emma by Wannlabs",
+                text = "Olvie by Wannlabs",
                 color = EmmaColors.TextPrimary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.ExtraBold
@@ -263,7 +263,7 @@ fun LoginScreen(
 
             // Offline guarantee & quick phone tools + 1-tap Switch Keyboard (never locked out if signed out!)
             Text(
-                text = "Emma Keyboard, Phone, Messages, Camera, Files & Settings always work offline — even when signed out.",
+                text = "Olvie Keyboard, Phone, Messages, Camera, Files & Settings always work offline — even when signed out.",
                 color = EmmaColors.TextSecondary,
                 fontSize = 11.5.sp,
                 textAlign = TextAlign.Center,
@@ -288,6 +288,7 @@ fun LoginScreen(
                     }
                 }
                 listOf(
+                    "ar" to "AR Glasses",
                     "messages" to "Messages",
                     "phone" to "Phone",
                     "settings" to "Settings",

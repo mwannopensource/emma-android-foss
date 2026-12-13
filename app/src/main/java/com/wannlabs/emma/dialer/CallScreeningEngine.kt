@@ -119,7 +119,7 @@ object CallScreeningEngine {
                 action = ScreeningAction.BLOCK_REJECT,
                 riskScore = 100,
                 verdict = CallScreeningVerdict.BLOCKED,
-                reason = "Blocked by your Emma Call Guard list"
+                reason = "Blocked by your Olvie Call Guard list"
             )
         }
 
@@ -217,7 +217,7 @@ object CallScreeningEngine {
                         action = ScreeningAction.SILENCE_AND_AUTO_SCREEN,
                         riskScore = risk,
                         verdict = preVerdict,
-                        reason = "Unknown caller — Emma AI screening automatically",
+                        reason = "Unknown caller — Olvie AI screening automatically",
                         shouldAutoAnswerScreen = true
                     )
                     else -> CallScreeningDecision(
@@ -242,7 +242,7 @@ object CallScreeningEngine {
                         action = ScreeningAction.SILENCE_AND_AUTO_SCREEN,
                         riskScore = risk,
                         verdict = preVerdict,
-                        reason = "Emma AI auto-screening call",
+                        reason = "Olvie AI auto-screening call",
                         shouldAutoAnswerScreen = true
                     )
                 }

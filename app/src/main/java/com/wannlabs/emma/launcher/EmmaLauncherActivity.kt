@@ -128,7 +128,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Fully Customizable Android Home Screen & App Launcher ("Emma Home") replacing Pixel Launcher (ROLE_HOME).
+ * Fully Customizable Android Home Screen & App Launcher ("Olvie Home") replacing Pixel Launcher (ROLE_HOME).
  * Features:
  * - Zero-relogin Wannlabs SSO into all 18 Wannlabs apps (shared with Emma's active session)
  * - Live Customization Studio (grid columns, icon size/shape, labels, wallpaper dim, accent theme,
@@ -651,7 +651,7 @@ class EmmaLauncherActivity : ComponentActivity() {
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text("Emma Safe Mode Active", color = EmmaColors.Amber, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                                        Text("Olvie Safe Mode Active", color = EmmaColors.Amber, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                                         Text("Overlays paused to prevent black screen. Tap Restore when ready.", color = EmmaColors.TextPrimary, fontSize = 11.sp)
                                     }
                                     Surface(
@@ -1010,7 +1010,7 @@ private fun EmmaHomeSearchPill(
         ) {
             Image(
                 painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_wannlabs_logo),
-                contentDescription = "Wannlabs Emma",
+                contentDescription = "Wannlabs Olvie",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(22.dp)
@@ -1018,7 +1018,7 @@ private fun EmmaHomeSearchPill(
             )
             Spacer(Modifier.width(10.dp))
             Text(
-                text = "Search with Emma…",
+                text = "Search with Olvie…",
                 color = EmmaColors.TextSecondary,
                 fontSize = 14.5.sp,
                 modifier = Modifier.weight(1f)
@@ -1286,7 +1286,7 @@ private fun LauncherWannlabsWorkspacePage(
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(
-                    text = "Auto-signed in with Emma SSO · Long-press to pin to Home",
+                    text = "Auto-signed in with Olvie SSO · Long-press to pin to Home",
                     color = EmmaColors.TextSecondary,
                     fontSize = 12.sp
                 )
@@ -1383,14 +1383,14 @@ private fun CustomizableDockSlot(
             ) {
                 Image(
                     painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_wannlabs_logo),
-                    contentDescription = "Emma AI",
+                    contentDescription = "Olvie AI",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
             }
             if (showLabel) {
                 Spacer(Modifier.height(3.dp))
-                Text("Emma", color = accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text("Olvie", color = accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
         return

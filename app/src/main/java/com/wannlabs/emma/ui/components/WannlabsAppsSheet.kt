@@ -80,7 +80,7 @@ fun WannlabsAppsDialog(
                             fontWeight = FontWeight.ExtraBold
                         )
                         Text(
-                            text = "Open any app or tap Create to have Emma build it",
+                            text = "Open any app or tap Create to have Olvie build it",
                             color = EmmaColors.TextSecondary,
                             fontSize = 12.sp
                         )
@@ -152,7 +152,7 @@ fun WannlabsAppsDialog(
                             Icon(Icons.Rounded.CameraAlt, null, tint = EmmaColors.Amber, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(7.dp))
                             Column {
-                                Text("Emma Camera", color = EmmaColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                                Text("Olvie Camera", color = EmmaColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                                 Text("Photo, Video, QR", color = EmmaColors.Amber, fontSize = 10.5.sp)
                             }
                         }
@@ -171,7 +171,7 @@ fun WannlabsAppsDialog(
                             Icon(Icons.Rounded.Folder, null, tint = EmmaColors.Teal, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(7.dp))
                             Column {
-                                Text("Emma Files", color = EmmaColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                                Text("Olvie Files", color = EmmaColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                                 Text("Device Explorer", color = EmmaColors.Teal, fontSize = 10.5.sp)
                             }
                         }

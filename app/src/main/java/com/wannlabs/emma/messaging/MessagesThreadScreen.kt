@@ -372,7 +372,7 @@ fun MessagesThreadScreen(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text("Emma drafting in your style…", color = EmmaColors.Amber, fontSize = 12.sp)
+                                Text("Olvie drafting in your style…", color = EmmaColors.Amber, fontSize = 12.sp)
                             }
                         }
                     }
@@ -486,7 +486,7 @@ fun MessagesThreadScreen(
                     }
                 }
                 IconButton(onClick = onAskEmmaReplies) {
-                    Icon(Icons.Rounded.AutoAwesome, "Emma Smart Replies", tint = EmmaColors.Amber)
+                    Icon(Icons.Rounded.AutoAwesome, "Olvie Smart Replies", tint = EmmaColors.Amber)
                 }
                 OutlinedTextField(
                     value = draftText,

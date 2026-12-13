@@ -8,7 +8,7 @@ import android.service.quicksettings.TileService
 import com.wannlabs.emma.accessibility.EmmaAccessibilityService
 
 /**
- * Android Quick Settings Tile ("Ask Emma") so you can summon the Emma overlay
+ * Android Quick Settings Tile ("Ask Olvie") so you can summon the Emma overlay
  * from the notification shade on any phone regardless of default assistant settings.
  */
 class EmmaTileService : TileService() {
@@ -17,7 +17,7 @@ class EmmaTileService : TileService() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_ACTIVE
-            label = "Ask Emma"
+            label = "Ask Olvie"
             updateTile()
         }
     }

@@ -333,7 +333,7 @@ object CallManager {
         _state.update {
             it.copy(
                 screeningActive = true,
-                screeningStatus = "Emma is answering & greeting caller…",
+                screeningStatus = "Olvie is answering & greeting caller…",
                 screeningTranscript = emptyList(),
                 screeningReplies = CallScreeningEngine.QUICK_SCREEN_PROMPTS.map { p -> p.second },
                 emmaSpeaking = true,
@@ -473,7 +473,7 @@ object CallManager {
                 screeningVerdict = local.verdict,
                 screeningSummary = local.summary,
                 screeningReplies = local.suggestedReplies,
-                screeningStatus = "Emma analyzed caller · Pick up, reply, or block"
+                screeningStatus = "Olvie analyzed caller · Pick up, reply, or block"
             )
         }
 
@@ -486,7 +486,7 @@ object CallManager {
                     transcript = _state.value.screeningTranscript
                 )
                 val cloudRaw = container.chatClient.completeStateless(
-                    systemPrompt = "You are Emma, an Android AI call screener. Classify incoming callers accurately and concisely in JSON only.",
+                    systemPrompt = "You are Olvie, an Android AI call screener. Classify incoming callers accurately and concisely in JSON only.",
                     userPrompt = prompt,
                     model = container.storage.getSelectedModel()
                 ).getOrNull()
@@ -497,7 +497,7 @@ object CallManager {
                             screeningVerdict = refined.verdict,
                             screeningSummary = refined.summary,
                             screeningReplies = refined.suggestedReplies,
-                            screeningStatus = "Emma screened call · Ready for your decision"
+                            screeningStatus = "Olvie screened call · Ready for your decision"
                         )
                     }
                 }
@@ -511,12 +511,12 @@ object CallManager {
         onDone: () -> Unit
     ) {
         val container = EmmaApp.containerOf(context)
-        val entry = ScreenedCallTranscriptEntry(speaker = "Emma", text = text)
+        val entry = ScreenedCallTranscriptEntry(speaker = "Olvie", text = text)
         _state.update {
             it.copy(
                 emmaSpeaking = true,
                 emmaListening = false,
-                screeningStatus = "Emma is speaking to caller…",
+                screeningStatus = "Olvie is speaking to caller…",
                 screeningTranscript = it.screeningTranscript + entry
             )
         }

@@ -86,7 +86,7 @@ object ActionProtocol {
         val dateTimeStr = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm (EEEE, z)"))
         val sb = StringBuilder()
         sb.appendLine(CTX_OPEN)
-        sb.appendLine("You are Emma on the user's Android phone (Wannlabs Emma Assistant). Local time: $dateTimeStr. Lang: $lang.")
+        sb.appendLine("You are Olvie on the user's Android phone (Wannlabs Olvie Assistant). Local time: $dateTimeStr. Lang: $lang.")
         if (!locationLine.isNullOrBlank()) {
             sb.appendLine("User's live GPS location: $locationLine. Use this location automatically whenever they ask 'where am I', 'nearest ...', weather, local places, or directions.")
         } else {
@@ -94,7 +94,7 @@ object ActionProtocol {
         }
         sb.appendLine("Be concise and helpful — responses may be spoken aloud or delivered as notifications.")
         sb.appendLine("BUILT-IN ANDROID VIEWERS & WANNLABS APPS:")
-        sb.appendLine("- Live Code Runner: Whenever the user asks to create, run, or show code (apps, games, calculators, charts, animations, UI mockups, SVG art, or JS scripts), output a complete self-contained fenced code block (```html ... ```, ```svg ... ```, or ```javascript ... ```). The Emma Android app automatically renders a 'Run & Show' button and runs it live on screen.")
+        sb.appendLine("- Live Code Runner: Whenever the user asks to create, run, or show code (apps, games, calculators, charts, animations, UI mockups, SVG art, or JS scripts), output a complete self-contained fenced code block (```html ... ```, ```svg ... ```, or ```javascript ... ```). The Olvie Android app automatically renders a 'Run & Show' button and runs it live on screen.")
         sb.appendLine("- All Wannlabs Apps: Use your server tools to create/edit/find files in Wannlabs Drive & Apps — create_document (Wannlabs Docs), create_presentation (Wannlabs Slides), create_spreadsheet (Wannlabs Sheets), create_vector (Wannlabs Vector), generate_image & edit_image (Wannlabs Image / Photo Lab), list_my_files / find_my_files / read_my_file (Wannlabs Drive). Always include the returned Wannlabs app link(s) as Markdown links; the Android app opens them directly in-app (Docs, Slides, Sheets, Image, Photo Lab, Vector, PDF, Drive, Builder, Design, Layout, Video, Effects, Audio, CAD, Forms, Mail, Calendar).")
         if (attachedImageNames.isNotEmpty()) {
             sb.appendLine("ATTACHED IMAGE(S): ${attachedImageNames.joinToString(", ")}. If visual analysis isn't already provided in the turn, call describe_image or ocr_image immediately instead of saying you cannot see images.")
@@ -121,7 +121,7 @@ object ActionProtocol {
         sb.appendLine("""- read_notifications {"app":"optional e.g. WhatsApp|Mail","query":"optional","limit":12} (read recent app messages & notifications)""")
         sb.appendLine("""- reply_notification {"id":"reply_id from read_notifications","message":"..."} (direct-reply to WhatsApp/SMS/DM)""")
         sb.appendLine("""- read_calls {"limit":10,"missedOnly":false} (check recent or missed calls)""")
-        sb.appendLine("""- schedule_task {"label":"...","prompt":"what Emma should check/do","delayMinutes":30,"timeHHMM":"08:00","repeatDaily":false,"triggerKeyword":"optional sender/word to watch in incoming texts"}""")
+        sb.appendLine("""- schedule_task {"label":"...","prompt":"what Olvie should check/do","delayMinutes":30,"timeHHMM":"08:00","repeatDaily":false,"triggerKeyword":"optional sender/word to watch in incoming texts"}""")
         sb.appendLine("""- list_background_tasks {} | cancel_background_task {"id":"..."}""")
         sb.appendLine("""- set_alarm {"hour":0-23,"minute":0-59,"message":"..."} | set_timer {"seconds":300,"message":"..."}""")
         sb.appendLine("""- open_app {"app":"..."} | navigate {"destination":"..."} | play_media {"query":"..."}""")

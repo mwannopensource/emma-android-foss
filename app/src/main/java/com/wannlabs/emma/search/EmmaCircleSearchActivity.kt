@@ -111,7 +111,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Full-screen "Emma Circle to Search & Copy" overlay replacing Google's Circle to Search.
+ * Full-screen "Olvie Circle to Search & Copy" overlay replacing Google's Circle to Search.
  * Triggered by:
  * - Touch & hold bottom navigation pill / Home button (Default Digital Assistant gesture)
  * - 1-tap "Circle Search" button inside Emma Control Center or Floating Taskbar
@@ -133,7 +133,7 @@ class EmmaCircleSearchActivity : ComponentActivity() {
                     container = container,
                     onCopyText = { text ->
                         val cm = getSystemService(ClipboardManager::class.java)
-                        cm?.setPrimaryClip(ClipData.newPlainText("Emma Screen Copy", text))
+                        cm?.setPrimaryClip(ClipData.newPlainText("Olvie Screen Copy", text))
                         Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show()
                     },
                     onOpenWebSearch = { q ->
@@ -312,12 +312,12 @@ private fun CircleSearchScreen(
     fun askEmmaOnSelection(promptPrefix: String) {
         if (aiLoading) return
         if (!container.authRepository.isSignedIn()) {
-            aiAnswer = "Sign in to Emma to analyze images and screen selections with Emma Vision AI."
+            aiAnswer = "Sign in to Olvie to analyze images and screen selections with Olvie Vision AI."
             return
         }
         aiLoading = true
         aiAnswer = ""
-        aiStatus = "Uploading selection to Emma Vision…"
+        aiStatus = "Uploading selection to Olvie Vision…"
         scope.launch {
             try {
                 val attachments = mutableListOf<String>()
@@ -332,11 +332,11 @@ private fun CircleSearchScreen(
                     up.getOrNull()?.ref?.takeIf { it.isNotBlank() }?.let { attachments.add(it) }
                 }
 
-                aiStatus = "Emma is analyzing…"
+                aiStatus = "Olvie is analyzing…"
                 val convId = container.storage.getActiveConversationId()
                     ?: container.chatClient.createConversation().getOrNull()?.id
                 if (convId.isNullOrBlank()) {
-                    aiAnswer = "Could not connect to Emma chat right now."
+                    aiAnswer = "Could not connect to Olvie chat right now."
                     aiLoading = false
                     return@launch
                 }
@@ -366,7 +366,7 @@ private fun CircleSearchScreen(
                     }
                 }
             } catch (t: Throwable) {
-                aiAnswer = t.message ?: "Emma analysis failed."
+                aiAnswer = t.message ?: "Olvie analysis failed."
             } finally {
                 aiLoading = false
                 aiStatus = ""
@@ -605,7 +605,7 @@ private fun CircleSearchScreen(
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Enable Full-Screen Capture for Circle & OCR", color = EmmaColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "Grant Emma Digital Assistant or Accessibility once so holding down on ANY app captures the screen for Circle to Search & OCR copy.",
+                            "Grant Olvie Digital Assistant or Accessibility once so holding down on ANY app captures the screen for Circle to Search & OCR copy.",
                             color = EmmaColors.TextSecondary,
                             fontSize = 11.5.sp
                         )
@@ -661,7 +661,7 @@ private fun CircleSearchScreen(
                         }
 
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            CircleActionPill(Icons.Rounded.AutoAwesome, "Ask Emma Vision", EmmaColors.Orange) {
+                            CircleActionPill(Icons.Rounded.AutoAwesome, "Ask Olvie Vision", EmmaColors.Orange) {
                                 askEmmaOnSelection("Identify, explain, and give useful details about this circled part of my screen.")
                             }
                             if (selectedText.isNotBlank()) {
@@ -691,7 +691,7 @@ private fun CircleSearchScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 CircularProgressIndicator(color = EmmaColors.Amber, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text(aiStatus.ifBlank { "Emma is analyzing…" }, color = EmmaColors.TextSecondary, fontSize = 12.sp)
+                                Text(aiStatus.ifBlank { "Olvie is analyzing…" }, color = EmmaColors.TextSecondary, fontSize = 12.sp)
                             }
                         }
 
@@ -706,7 +706,7 @@ private fun CircleSearchScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(14.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Emma Vision", color = EmmaColors.Amber, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                        Text("Olvie Vision", color = EmmaColors.Amber, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                                         Text(
                                             "Copy",
                                             color = EmmaColors.Teal,
@@ -739,7 +739,7 @@ private fun CircleSearchScreen(
                     Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = if (mode == "circle") "Circle anything above, or tap to ask Emma…" else "Tap any highlighted text to copy, or ask Emma…",
+                        text = if (mode == "circle") "Circle anything above, or tap to ask Olvie…" else "Tap any highlighted text to copy, or ask Olvie…",
                         color = EmmaColors.TextSecondary,
                         fontSize = 13.sp,
                         maxLines = 1,
@@ -747,7 +747,7 @@ private fun CircleSearchScreen(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { onOpenAssistantVoice(true) }, modifier = Modifier.size(36.dp)) {
-                        Icon(Icons.Rounded.Mic, "Voice Ask Emma", tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Mic, "Voice Ask Olvie", tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                     }
                 }
             }

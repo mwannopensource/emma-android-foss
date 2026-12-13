@@ -49,7 +49,7 @@ class UiAgentController(
     fun startTask(goal: String, startApp: String? = null, model: String? = null, onFinished: (String) -> Unit = {}) {
         val service = EmmaAccessibilityService.instance
         if (service == null) {
-            onFinished("Enable Emma UI Agent in Android Accessibility settings first.")
+            onFinished("Enable Olvie UI Agent in Android Accessibility settings first.")
             return
         }
 
@@ -63,7 +63,7 @@ class UiAgentController(
                 statusText = "Starting: $goal",
                 log = listOf("Goal: $goal")
             )
-            service.showStopOverlay("Emma: Starting…") { stopTask() }
+            service.showStopOverlay("Olvie: Starting…") { stopTask() }
 
             try {
                 if (!startApp.isNullOrBlank()) {
@@ -78,7 +78,7 @@ class UiAgentController(
                         ?: error("Accessibility service disconnected.")
 
                     _state.update { it.copy(stepNumber = step, statusText = "Reading screen (step $step)…") }
-                    liveService.updateStopOverlay("Emma · Step $step/$MAX_STEPS")
+                    liveService.updateStopOverlay("Olvie · Step $step/$MAX_STEPS")
 
                     val screen = liveService.captureLiveScreenContext()
                     val prompt = buildStepPrompt(goal, screen.appLabel, screen.uiNodes, history)
@@ -111,7 +111,7 @@ class UiAgentController(
                         }
                         val deferred = CompletableDeferred<Boolean>()
                         pendingDecision = deferred
-                        liveService.updateStopOverlay("Emma: Waiting for OK")
+                        liveService.updateStopOverlay("Olvie: Waiting for OK")
                         _state.update {
                             it.copy(
                                 statusText = "Waiting for your approval…",
@@ -139,11 +139,11 @@ class UiAgentController(
                     val stepSummary = executeUiStep(liveService, planned)
                     history.add("Step $step: $stepSummary")
                     appendLog(stepSummary)
-                    liveService.updateStopOverlay("Emma: ${stepSummary.take(28)}")
+                    liveService.updateStopOverlay("Olvie: ${stepSummary.take(28)}")
                     delay(1100)
                 }
 
-                onFinished("Reached $MAX_STEPS steps. Tap Emma again if you want me to keep going.")
+                onFinished("Reached $MAX_STEPS steps. Tap Olvie again if you want me to keep going.")
             } catch (_: CancellationException) {
                 appendLog("Stopped by user.")
                 onFinished("Stopped UI task.")

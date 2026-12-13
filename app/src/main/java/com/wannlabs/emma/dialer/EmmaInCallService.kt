@@ -81,7 +81,7 @@ class EmmaInCallService : InCallService() {
             .setContentTitle(callerName)
             .setContentText(
                 if (isIncoming) "Incoming call${if (number.isNotBlank() && number != callerName) " · $number" else ""}"
-                else "Ongoing call with Emma Phone"
+                else "Ongoing call with Olvie Phone"
             )
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
@@ -115,7 +115,7 @@ class EmmaInCallService : InCallService() {
             )
 
             builder
-                .addAction(R.drawable.ic_emma_tile, "Screen (Emma)", screenPi)
+                .addAction(R.drawable.ic_emma_tile, "Screen (Olvie)", screenPi)
                 .addAction(android.R.drawable.ic_menu_call, "Answer", answerPi)
                 .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Decline", declinePi)
         } else {

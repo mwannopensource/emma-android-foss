@@ -92,7 +92,7 @@ data class EmmaUiState(
     val remoteModeEnabled: Boolean = false,
     val remotePaired: Boolean = false,
     val remoteDesktopUrl: String = "",
-    val remoteDesktopName: String = "Desktop Emma",
+    val remoteDesktopName: String = "Olvie Desktop",
     val remoteConnecting: Boolean = false,
     val remoteScanning: Boolean = false,
     val discoveredDesktopName: String? = null,
@@ -387,7 +387,7 @@ class EmmaViewModel(
                 (storage.getControlCenterConfig().enabled && storage.getControlCenterConfig().edgeSwipeEnabled) ||
                 storage.getLockScreenConfig().enabled
             if (keepLocalOsService) {
-                EmmaBackgroundService.ensureRunning(appContext, "Offline phone mode · Emma Keyboard & OS active")
+                EmmaBackgroundService.ensureRunning(appContext, "Offline phone mode · Olvie Keyboard & OS active")
             } else {
                 EmmaBackgroundService.stop(appContext)
             }
@@ -732,7 +732,7 @@ class EmmaViewModel(
                                 appendLine("Summarize this clearly and answer the user's question directly. If they can reply to a message or take a next step, briefly offer it.")
                             }
                             val synthesized = chat.completeStateless(
-                                systemPrompt = "You are Emma, Wannlabs' Android AI assistant. Summarize live phone messages/notifications/calls clearly and concisely.",
+                                systemPrompt = "You are Olvie, Wannlabs' Android AI assistant. Summarize live phone messages/notifications/calls clearly and concisely.",
                                 userPrompt = synthPrompt,
                                 model = _state.value.selectedModel
                             ).getOrNull()?.trim()
@@ -776,7 +776,7 @@ class EmmaViewModel(
             // If user switched to another app while Emma was working, notify them with the answer!
             if (!EmmaApp.isAppInForeground && finalSummaryForSpeechOrNotif.isNotBlank()) {
                 bgTasks.postResultNotification(
-                    title = "Emma finished your task",
+                    title = "Olvie finished your task",
                     body = finalSummaryForSpeechOrNotif
                 )
             }
@@ -862,9 +862,9 @@ class EmmaViewModel(
 
     fun startUiAgentTask(goal: String, startApp: String? = null) {
         uiAgent.startTask(goal, startApp, _state.value.selectedModel) { summary ->
-            appendSystemMessage("Emma UI Agent: $summary")
+            appendSystemMessage("Olvie UI Agent: $summary")
             if (!EmmaApp.isAppInForeground) {
-                bgTasks.postResultNotification("Emma UI Agent finished", summary)
+                bgTasks.postResultNotification("Olvie UI Agent finished", summary)
             }
         }
     }
@@ -1039,7 +1039,7 @@ class EmmaViewModel(
             _state.update { it.copy(remoteScanning = false, remoteConnecting = true, remoteError = null) }
             remoteDesktop.pairWithCandidates(candidateUrls, code).fold(
                 onSuccess = { res ->
-                    val cleanName = res.machineName.removeSuffix(".local").ifBlank { fallbackName ?: "Emma Desktop" }
+                    val cleanName = res.machineName.removeSuffix(".local").ifBlank { fallbackName ?: "Olvie Desktop" }
                     _state.update {
                         it.copy(
                             remoteConnecting = false,
@@ -1080,7 +1080,7 @@ class EmmaViewModel(
                 remotePaired = false,
                 remoteModeEnabled = false,
                 remoteDesktopUrl = "",
-                remoteDesktopName = "Desktop Emma",
+                remoteDesktopName = "Olvie Desktop",
                 remoteError = null
             )
         }
@@ -1089,7 +1089,7 @@ class EmmaViewModel(
                 remoteDesktop.notifyUnpair(prevUrl, prevToken)
             }
         }
-        showToast("Disconnected from Desktop Emma.")
+        showToast("Disconnected from Olvie Desktop.")
     }
 
     fun runRemoteDesktopCommand(command: String) {
@@ -1125,7 +1125,7 @@ class EmmaViewModel(
 
     fun setWritingLearningEnabled(enabled: Boolean) {
         writingLearner.setLearningEnabled(enabled)
-        _state.update { it.copy(toastMessage = if (enabled) "Emma writing-habit learning ON" else "Emma writing-habit learning paused") }
+        _state.update { it.copy(toastMessage = if (enabled) "Olvie writing-habit learning ON" else "Olvie writing-habit learning paused") }
     }
 
     fun setWritingDefaultRegister(register: String) {

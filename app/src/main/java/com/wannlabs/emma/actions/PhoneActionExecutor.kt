@@ -215,7 +215,7 @@ class PhoneActionExecutor(
     private fun setAlarm(args: Map<String, String>): DeviceActionResult {
         val hour = (args["hour"]?.toIntOrNull() ?: 7).coerceIn(0, 23)
         val minute = (args["minute"]?.toIntOrNull() ?: 0).coerceIn(0, 59)
-        val message = args["message"].orEmpty().ifBlank { "Emma Alarm" }
+        val message = args["message"].orEmpty().ifBlank { "Olvie Alarm" }
         val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
             putExtra(AlarmClock.EXTRA_HOUR, hour)
             putExtra(AlarmClock.EXTRA_MINUTES, minute)
@@ -230,7 +230,7 @@ class PhoneActionExecutor(
 
     private fun setTimer(args: Map<String, String>): DeviceActionResult {
         val seconds = (args["seconds"]?.toIntOrNull() ?: 60).coerceIn(1, 86_400)
-        val message = args["message"].orEmpty().ifBlank { "Emma Timer" }
+        val message = args["message"].orEmpty().ifBlank { "Olvie Timer" }
         val intent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
             putExtra(AlarmClock.EXTRA_LENGTH, seconds)
             putExtra(AlarmClock.EXTRA_MESSAGE, message)

@@ -45,7 +45,7 @@ class SmsDeliverReceiver : BroadcastReceiver() {
                     IncomingNotificationItem(
                         id = "sms_${senderRaw}_$timestamp",
                         packageName = appCtx.packageName,
-                        appName = "Emma Messages",
+                        appName = "Olvie Messages",
                         sender = senderName,
                         text = fullBody.take(500),
                         timestampMs = timestamp,

@@ -16,7 +16,7 @@ enum class CameraCaptureMode(val label: String) {
     PHOTO("Photo"),
     VIDEO("Video"),
     QR_SCAN("QR / Scan"),
-    ASK_EMMA("Ask Emma")
+    ASK_EMMA("Ask Olvie")
 }
 
 enum class CameraFlashSetting(val label: String) {

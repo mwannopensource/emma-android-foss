@@ -49,6 +49,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.ViewInAr
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -79,6 +80,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wannlabs.emma.ar.EmmaArActivity
 import com.wannlabs.emma.camera.EmmaCameraActivity
 import com.wannlabs.emma.core.VoicePhase
 import com.wannlabs.emma.dialer.EmmaDialerActivity
@@ -187,7 +189,7 @@ fun ChatScreen(
                         EmmaSparkBadge(size = 34.dp)
                         Spacer(Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Emma", fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
+                            Text("Olvie", fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
                             Text(
                                 text = state.user?.email.orEmpty(),
                                 color = EmmaColors.TextSecondary,
@@ -268,6 +270,9 @@ fun ChatScreen(
                     HorizontalDivider(color = EmmaColors.BorderSubtle)
                     Spacer(Modifier.height(10.dp))
                     val quickApps = listOf(
+                        Triple("Olvie AR", Icons.Rounded.ViewInAr) {
+                            context.startActivity(Intent(context, EmmaArActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        },
                         Triple("Phone", Icons.Rounded.Call) {
                             context.startActivity(Intent(context, EmmaDialerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         },
@@ -420,7 +425,7 @@ fun ChatScreen(
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 val activeModelLabel = state.account.models
-                                    .firstOrNull { it.id == state.selectedModel }?.label ?: "Emma"
+                                    .firstOrNull { it.id == state.selectedModel }?.label ?: "Olvie"
                                 Text(
                                     text = activeModelLabel,
                                     color = EmmaColors.TextPrimary,
@@ -448,10 +453,20 @@ fun ChatScreen(
 
                     Spacer(Modifier.weight(1f))
 
+                    IconButton(onClick = {
+                        context.startActivity(Intent(context, EmmaArActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }) {
+                        Icon(
+                            Icons.Rounded.ViewInAr,
+                            contentDescription = "Olvie AR Glasses Mode",
+                            tint = EmmaColors.Teal
+                        )
+                    }
+
                     IconButton(onClick = { remoteDialogOpen = true }) {
                         Icon(
                             Icons.Rounded.Computer,
-                            contentDescription = "Remote Desktop Emma",
+                            contentDescription = "Remote Olvie Desktop",
                             tint = if (state.remoteModeEnabled) EmmaColors.Teal else EmmaColors.TextSecondary
                         )
                     }
@@ -612,7 +627,7 @@ fun ChatScreen(
                             onValueChange = { input = it },
                             placeholder = {
                                 Text(
-                                    if (voicePhase == VoicePhase.LISTENING) "Listening…" else "Ask Emma or tell her what to do…",
+                                    if (voicePhase == VoicePhase.LISTENING) "Listening…" else "Ask Olvie or tell her what to do…",
                                     color = EmmaColors.TextSecondary,
                                     fontSize = 14.sp
                                 )
@@ -775,7 +790,7 @@ private fun EmptyHomeState(
         EmmaMiniWaveform(active = true, phase = VoicePhase.SPEAKING, size = 68.dp)
         Spacer(Modifier.height(14.dp))
         Text(
-            text = "Hi $userName, I'm Emma",
+            text = "Hi $userName, I'm Olvie",
             color = EmmaColors.TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.ExtraBold
@@ -819,7 +834,7 @@ private fun EmptyHomeState(
                 onClick = onOpenSettings
             ) {
                 Text(
-                    text = "Set Emma as Default Assistant & enable UI Agent ->",
+                    text = "Set Olvie as Default Assistant & enable UI Agent ->",
                     color = EmmaColors.Teal,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,

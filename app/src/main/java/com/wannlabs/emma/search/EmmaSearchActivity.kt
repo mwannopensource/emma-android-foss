@@ -109,8 +109,8 @@ data class SearchableAppItem(
 )
 
 /**
- * Full Google Search replacement ("Emma Search"):
- * - Handles ACTION_WEB_SEARCH, ACTION_SEARCH, GLOBAL_SEARCH, PROCESS_TEXT ("Search with Emma"),
+ * Full Google Search replacement ("Olvie Search"):
+ * - Handles ACTION_WEB_SEARCH, ACTION_SEARCH, GLOBAL_SEARCH, PROCESS_TEXT ("Search with Olvie"),
  *   and home-screen Emma Search Bar / Emma Home Launcher search taps.
  * - Combines Emma AI Answers, Anti-Fingerprinting Private Web Search (DuckDuckGo/Brave/Startpage/Google),
  *   Wannlabs Apps, Installed Android Apps, Contacts, Instant Math, and Visual Search.
@@ -168,7 +168,7 @@ class EmmaSearchActivity : ComponentActivity() {
                     storage.setRecentSearches(updated)
                 }
 
-                fun openPrivateWeb(rawQuery: String, title: String = "Emma Private Search") {
+                fun openPrivateWeb(rawQuery: String, title: String = "Olvie Private Search") {
                     val url = EmmaSearchEngine.buildWebSearchUrl(rawQuery, webEngine)
                     saveRecent(rawQuery, EmmaSearchMode.PRIVATE_WEB)
                     browserState = title to url
@@ -179,18 +179,18 @@ class EmmaSearchActivity : ComponentActivity() {
                     if (clean.isBlank() || aiLoading) return
                     saveRecent(clean, EmmaSearchMode.EMMA_AI)
                     if (!container.authRepository.isSignedIn()) {
-                        aiAnswer = "Sign in to Emma to get instant AI answers — or tap Private Web below to search with ${webEngine.label}."
+                        aiAnswer = "Sign in to Olvie to get instant AI answers — or tap Private Web below to search with ${webEngine.label}."
                         return
                     }
                     aiLoading = true
                     aiAnswer = null
                     scope.launch {
                         val res = container.chatClient.completeStateless(
-                            systemPrompt = "You are Emma Search, Wannlabs' instant Android search assistant. Give a direct, accurate, concise answer (2-5 sentences or crisp bullets).",
+                            systemPrompt = "You are Olvie Search, Wannlabs' instant Android search assistant. Give a direct, accurate, concise answer (2-5 sentences or crisp bullets).",
                             userPrompt = clean,
                             model = storage.getSelectedModel()
                         )
-                        aiAnswer = res.getOrElse { "Couldn't reach Emma AI: ${it.message}" }
+                        aiAnswer = res.getOrElse { "Couldn't reach Olvie AI: ${it.message}" }
                         aiLoading = false
                     }
                 }
@@ -528,7 +528,7 @@ private fun EmmaSearchScreen(
                 onValueChange = onQueryChange,
                 placeholder = {
                     Text(
-                        if (voiceListening) "Listening…" else "Search web, apps, contacts, or ask Emma…",
+                        if (voiceListening) "Listening…" else "Search web, apps, contacts, or ask Olvie…",
                         color = EmmaColors.TextSecondary,
                         fontSize = 14.sp,
                         maxLines = 1,
@@ -582,7 +582,7 @@ private fun EmmaSearchScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             listOf(
-                Triple(EmmaSearchMode.EMMA_AI, "Emma AI", Icons.Rounded.AutoAwesome),
+                Triple(EmmaSearchMode.EMMA_AI, "Olvie AI", Icons.Rounded.AutoAwesome),
                 Triple(EmmaSearchMode.PRIVATE_WEB, "Private Web", Icons.Rounded.Shield),
                 Triple(EmmaSearchMode.DEVICE, "On Device", Icons.Rounded.Search)
             ).forEach { (m, label, icon) ->
@@ -676,7 +676,7 @@ private fun EmmaSearchScreen(
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Open ${quickIntent.hostLabel}", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
-                                Text("Opens in Emma Anti-Fingerprinting Browser", color = EmmaColors.Teal, fontSize = 11.5.sp)
+                                Text("Opens in Olvie Anti-Fingerprinting Browser", color = EmmaColors.Teal, fontSize = 11.5.sp)
                             }
                         }
                     }
@@ -721,7 +721,7 @@ private fun EmmaSearchScreen(
                             ) {
                                 Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Ask Emma AI", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                                Text("Ask Olvie AI", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                             }
                         }
                         Surface(
@@ -757,7 +757,7 @@ private fun EmmaSearchScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Emma Answer", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 13.5.sp, modifier = Modifier.weight(1f))
+                                Text("Olvie Answer", color = EmmaColors.Amber, fontWeight = FontWeight.Bold, fontSize = 13.5.sp, modifier = Modifier.weight(1f))
                                 if (aiLoading) {
                                     CircularProgressIndicator(modifier = Modifier.size(16.dp), color = EmmaColors.Amber, strokeWidth = 2.dp)
                                 }
@@ -771,7 +771,7 @@ private fun EmmaSearchScreen(
                             if (!aiLoading) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(
-                                        text = "Continue in Emma Chat →",
+                                        text = "Continue in Olvie Chat →",
                                         color = EmmaColors.Amber,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -815,7 +815,7 @@ private fun EmmaSearchScreen(
                                     Icon(app.icon, null, tint = app.accent, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(7.dp))
                                     Column {
-                                        Text("Emma ${app.label}", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                        Text("Olvie ${app.label}", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                         Text(app.subtitle, color = EmmaColors.TextSecondary, fontSize = 10.5.sp, maxLines = 1)
                                     }
                                 }

@@ -259,7 +259,7 @@ fun DialerRecentsTab(
             modifier = Modifier.padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("ALL" to "All", "MISSED" to "Missed", "SCREENED" to "Emma Screened").forEach { (key, label) ->
+            listOf("ALL" to "All", "MISSED" to "Missed", "SCREENED" to "Olvie Screened").forEach { (key, label) ->
                 val selected = filter == key
                 Surface(
                     shape = RoundedCornerShape(999.dp),
@@ -286,7 +286,7 @@ fun DialerRecentsTab(
                 if (screenedRecords.isEmpty()) {
                     item {
                         Text(
-                            text = "No calls screened by Emma yet. Tap 'Screen Call with Emma AI' when an incoming call rings, or turn on Auto-Screen in the Screening tab.",
+                            text = "No calls screened by Olvie yet. Tap 'Screen Call with Olvie AI' when an incoming call rings, or turn on Auto-Screen in the Screening tab.",
                             color = EmmaColors.TextSecondary,
                             fontSize = 13.sp,
                             modifier = Modifier.padding(16.dp)
@@ -361,7 +361,7 @@ fun DialerRecentsTab(
                                     )
                                     if (screened != null) {
                                         Text(
-                                            text = "Emma Screened: ${screened.summary.take(65)}",
+                                            text = "Olvie Screened: ${screened.summary.take(65)}",
                                             color = EmmaColors.Teal,
                                             fontSize = 11.5.sp,
                                             maxLines = 1,
@@ -383,7 +383,7 @@ fun DialerRecentsTab(
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Column(modifier = Modifier.padding(10.dp)) {
-                                            Text("Emma Screening Transcript", color = EmmaColors.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            Text("Olvie Screening Transcript", color = EmmaColors.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                             screened.transcript.take(6).forEach { line ->
                                                 Text(
                                                     text = "${line.speaker}: ${line.text}",
@@ -571,7 +571,7 @@ fun DialerScreeningTab(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber)
                     Spacer(Modifier.width(8.dp))
-                    Text("Emma Phone & Call Guard Roles", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text("Olvie Phone & Call Guard Roles", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
@@ -608,12 +608,12 @@ fun DialerScreeningTab(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Emma Call Screening Mode", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text("Olvie Call Screening Mode", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 val modes = listOf(
-                    Triple(CallScreeningMode.SPAM_ONLY, "Auto-Block Spam + Manual Screen Button", "Blocks high-risk/spoofed spam automatically; tap 'Screen with Emma' on any ringing call."),
-                    Triple(CallScreeningMode.AUTO_SCREEN_UNKNOWN, "Auto-Screen Unknown Callers", "Emma automatically answers unknown numbers, asks who's calling, and shows live transcript."),
-                    Triple(CallScreeningMode.AUTO_SCREEN_ALL, "Auto-Screen All Calls (Except VIP)", "Emma screens every call first before you decide whether to pick up."),
-                    Triple(CallScreeningMode.OFF, "Manual Screening Only", "Never auto-block or auto-answer; 'Screen with Emma' button stays available on incoming calls.")
+                    Triple(CallScreeningMode.SPAM_ONLY, "Auto-Block Spam + Manual Screen Button", "Blocks high-risk/spoofed spam automatically; tap 'Screen with Olvie' on any ringing call."),
+                    Triple(CallScreeningMode.AUTO_SCREEN_UNKNOWN, "Auto-Screen Unknown Callers", "Olvie automatically answers unknown numbers, asks who's calling, and shows live transcript."),
+                    Triple(CallScreeningMode.AUTO_SCREEN_ALL, "Auto-Screen All Calls (Except VIP)", "Olvie screens every call first before you decide whether to pick up."),
+                    Triple(CallScreeningMode.OFF, "Manual Screening Only", "Never auto-block or auto-answer; 'Screen with Olvie' button stays available on incoming calls.")
                 )
                 modes.forEach { (m, title, desc) ->
                     val selected = mode == m
@@ -641,7 +641,7 @@ fun DialerScreeningTab(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Emma Screening Greeting", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text("Olvie Screening Greeting", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 OutlinedTextField(
                     value = greetingDraft,
                     onValueChange = { greetingDraft = it },

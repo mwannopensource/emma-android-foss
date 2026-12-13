@@ -9,7 +9,7 @@ import android.widget.RemoteViews
 import com.wannlabs.emma.R
 
 /**
- * Home Screen Search Bar Widget ("Emma Search Bar") — drop-in replacement for the Google Search bar.
+ * Home Screen Search Bar Widget ("Olvie Search Bar") — drop-in replacement for the Google Search bar.
  * Provides 1-tap text search, Voice Search, Visual/Camera Search, and Emma AI mode.
  */
 class EmmaSearchWidgetProvider : AppWidgetProvider() {

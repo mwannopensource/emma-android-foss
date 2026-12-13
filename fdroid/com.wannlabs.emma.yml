@@ -12,7 +12,7 @@ SourceCode: https://github.com/mwannopensource/emma-android-foss
 IssueTracker: https://github.com/mwannopensource/emma-android-foss/issues
 Changelog: https://github.com/mwannopensource/emma-android-foss/releases
 
-AutoName: Emma by Wannlabs
+AutoName: Olvie by Wannlabs
 
 AntiFeatures:
   NonFreeNet:
@@ -22,14 +22,14 @@ RepoType: git
 Repo: https://github.com/mwannopensource/emma-android-foss.git
 
 Builds:
-  - versionName: 1.17.0
-    versionCode: 28
-    commit: v1.17.0
+  - versionName: 1.19.0
+    versionCode: 30
+    commit: v1.19.0
     subdir: app
     gradle:
       - fdroid
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[\d.]+$
-CurrentVersion: 1.17.0
-CurrentVersionCode: 28
+CurrentVersion: 1.19.0
+CurrentVersionCode: 30

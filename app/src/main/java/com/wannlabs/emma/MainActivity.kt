@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
     ) { results ->
         val denied = results.filterValues { !it }.keys
         if (denied.isEmpty()) {
-            Toast.makeText(this, "All Emma permissions granted.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "All Olvie permissions granted.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -184,10 +184,10 @@ class MainActivity : ComponentActivity() {
                         openRemoteDialogSignal.value += 1
                         viewModel.pairFromQr(qr)
                     } else {
-                        val label = qr.machineName ?: "Emma Desktop"
+                        val label = qr.machineName ?: "Olvie Desktop"
                         Toast.makeText(
                             this@MainActivity,
-                            "Sign in to Emma to finish connecting to $label.",
+                            "Sign in to Olvie to finish connecting to $label.",
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -267,6 +267,7 @@ class MainActivity : ComponentActivity() {
                                     "passkeys" -> com.wannlabs.emma.passkeys.EmmaPasskeysActivity::class.java
                                     "phone" -> com.wannlabs.emma.dialer.EmmaDialerActivity::class.java
                                     "camera" -> com.wannlabs.emma.camera.EmmaCameraActivity::class.java
+                                    "ar" -> com.wannlabs.emma.ar.EmmaArActivity::class.java
                                     "files" -> com.wannlabs.emma.files.EmmaFilesActivity::class.java
                                     else -> null
                                 }
@@ -407,7 +408,7 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                             ) {
                                 Text(
-                                    text = "Emma v${pendingRel.versionName} ready",
+                                    text = "Olvie v${pendingRel.versionName} ready",
                                     color = EmmaColors.TextPrimary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -479,7 +480,7 @@ class MainActivity : ComponentActivity() {
             if (parsed != null) {
                 pendingQrPair.value = parsed
             } else {
-                Toast.makeText(this, "Invalid Emma Desktop pairing QR code.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Invalid Olvie Desktop pairing QR code.", Toast.LENGTH_SHORT).show()
             }
         }
         if (intent.getBooleanExtra(EXTRA_OPEN_LIVE_VOICE, false) || data?.host == "live") {

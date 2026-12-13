@@ -112,7 +112,7 @@ class SecureStorage(context: Context) {
     fun getRemoteDesktopToken(): String? = prefs.getString(KEY_REMOTE_TOKEN, null)
     fun setRemoteDesktopToken(token: String?) = prefs.edit().putString(KEY_REMOTE_TOKEN, token).apply()
 
-    fun getRemoteDesktopName(): String = prefs.getString(KEY_REMOTE_NAME, "Desktop Emma") ?: "Desktop Emma"
+    fun getRemoteDesktopName(): String = prefs.getString(KEY_REMOTE_NAME, "Olvie Desktop") ?: "Olvie Desktop"
     fun setRemoteDesktopName(name: String?) = prefs.edit().putString(KEY_REMOTE_NAME, name).apply()
 
     fun isRemoteModeEnabled(): Boolean = prefs.getBoolean(KEY_REMOTE_ENABLED, false)
@@ -194,9 +194,9 @@ class SecureStorage(context: Context) {
         if (!custom.isNullOrBlank()) return custom
         val firstName = getUser()?.name?.trim()?.substringBefore(" ")?.takeIf { it.isNotBlank() }
         return if (firstName != null) {
-            "Hi, this is Emma, $firstName's AI assistant. Who's calling and what is this regarding?"
+            "Hi, this is Olvie, $firstName's AI assistant. Who's calling and what is this regarding?"
         } else {
-            "Hi, this is Emma, an AI call screening assistant. May I ask who's calling and why?"
+            "Hi, this is Olvie, an AI call screening assistant. May I ask who's calling and why?"
         }
     }
 
@@ -426,6 +426,25 @@ class SecureStorage(context: Context) {
         prefs.edit().putString(KEY_AUTO_PROMPTED_UPDATES, json.encodeToString(updated)).apply()
     }
 
+    // --- Emma AR Platform storage (loosely coupled JSON blobs so AR can be extracted cleanly) ---
+    fun getArConversationId(): String? = prefs.getString(KEY_AR_CONV_ID, null)
+    fun setArConversationId(id: String?) = prefs.edit().putString(KEY_AR_CONV_ID, id).apply()
+
+    fun getArCustomLensesJson(): String? = prefs.getString(KEY_AR_CUSTOM_LENSES, null)
+    fun setArCustomLensesJson(rawJson: String) = prefs.edit().putString(KEY_AR_CUSTOM_LENSES, rawJson).apply()
+
+    fun getArPokedexJson(): String? = prefs.getString(KEY_AR_POKEDEX, null)
+    fun setArPokedexJson(rawJson: String) = prefs.edit().putString(KEY_AR_POKEDEX, rawJson).apply()
+
+    fun getArActiveLensId(): String = prefs.getString(KEY_AR_ACTIVE_LENS, "scouter") ?: "scouter"
+    fun setArActiveLensId(id: String) = prefs.edit().putString(KEY_AR_ACTIVE_LENS, id).apply()
+
+    fun getArOpticsMode(): String = prefs.getString(KEY_AR_OPTICS_MODE, "FULL_COLOR_OLED") ?: "FULL_COLOR_OLED"
+    fun setArOpticsMode(mode: String) = prefs.edit().putString(KEY_AR_OPTICS_MODE, mode).apply()
+
+    fun isArGlassesSimEnabled(): Boolean = prefs.getBoolean(KEY_AR_GLASSES_SIM, true)
+    fun setArGlassesSimEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_AR_GLASSES_SIM, enabled).apply()
+
     fun clearRemoteDesktop() {
         prefs.edit()
             .remove(KEY_REMOTE_URL)
@@ -495,5 +514,11 @@ class SecureStorage(context: Context) {
         private const val KEY_LAST_MSG_THREAD_ID = "last_messages_thread_id_v1"
         private const val KEY_LAST_AUTO_UPDATE_CHECK_MS = "last_auto_update_check_ms_v1"
         private const val KEY_AUTO_PROMPTED_UPDATES = "auto_prompted_updates_v1"
+        private const val KEY_AR_CONV_ID = "ar_vision_conv_id_v1"
+        private const val KEY_AR_CUSTOM_LENSES = "ar_custom_lenses_v1"
+        private const val KEY_AR_POKEDEX = "ar_pokedex_collection_v1"
+        private const val KEY_AR_ACTIVE_LENS = "ar_active_lens_id_v1"
+        private const val KEY_AR_OPTICS_MODE = "ar_optics_mode_v1"
+        private const val KEY_AR_GLASSES_SIM = "ar_glasses_sim_enabled_v1"
     }
 }

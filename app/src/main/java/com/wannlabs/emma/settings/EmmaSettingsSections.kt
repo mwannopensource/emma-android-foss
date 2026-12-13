@@ -401,7 +401,7 @@ fun SoundAndDisplayCards(
             Column(modifier = Modifier.weight(1f)) {
                 Text("Do Not Disturb", color = EmmaColors.TextPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (snap.dndPolicyGranted) "Silence interruptions directly from Emma" else "Tap toggle once to allow DND control",
+                    if (snap.dndPolicyGranted) "Silence interruptions directly from Olvie" else "Tap toggle once to allow DND control",
                     color = EmmaColors.TextSecondary,
                     fontSize = 11.5.sp
                 )
@@ -433,7 +433,7 @@ fun SoundAndDisplayCards(
             ) {
                 Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Grant 'Modify system settings' once so Emma can adjust brightness, timeout & rotation directly.",
+                        "Grant 'Modify system settings' once so Olvie can adjust brightness, timeout & rotation directly.",
                         color = EmmaColors.TextPrimary,
                         fontSize = 11.5.sp,
                         modifier = Modifier.weight(1f)
@@ -505,7 +505,7 @@ fun SoundAndDisplayCards(
 
         SettingsActionRow(
             icon = Icons.Rounded.Brightness6,
-            title = "Emma Screen Saver & Lock Screen",
+            title = "Olvie Screen Saver & Lock Screen",
             subtitle = "Customize OLED saver, Night Dim & swipe-to-dismiss notifications",
             tint = EmmaColors.Teal,
             onClick = onOpenLockScreenCustomize
@@ -513,7 +513,7 @@ fun SoundAndDisplayCards(
         SettingsActionRow(
             icon = Icons.Rounded.PhoneAndroid,
             title = "Android Screen Saver Settings",
-            subtitle = "Select Emma Screen Saver for charging & dock mode",
+            subtitle = "Select Olvie Screen Saver for charging & dock mode",
             tint = EmmaColors.Amber,
             onClick = onOpenScreenSaver
         )
@@ -598,7 +598,7 @@ fun BatteryStorageSystemCards(
 
         SettingsActionRow(
             icon = Icons.Rounded.Folder,
-            title = "Manage Files in Emma Files",
+            title = "Manage Files in Olvie Files",
             subtitle = "Full internal storage explorer, categories & Wannlabs Drive",
             tint = Color(0xFF38BDF8),
             onClick = onOpenEmmaFiles

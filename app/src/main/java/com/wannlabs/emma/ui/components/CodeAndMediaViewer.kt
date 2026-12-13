@@ -267,7 +267,7 @@ fun CodeRunnerDialog(
                     Icon(Icons.Rounded.Code, contentDescription = null, tint = EmmaColors.Amber)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Emma Code Runner · ${codeBlock.language.uppercase()}",
+                        text = "Olvie Code Runner · ${codeBlock.language.uppercase()}",
                         color = EmmaColors.TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -517,6 +517,6 @@ private fun TabPill(label: String, selected: Boolean, onClick: () -> Unit) {
 
 private fun copyToClipboard(context: Context, text: String) {
     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    cm.setPrimaryClip(ClipData.newPlainText("Emma Code", text))
+    cm.setPrimaryClip(ClipData.newPlainText("Olvie Code", text))
     Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
 }

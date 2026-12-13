@@ -92,10 +92,10 @@ fun EmmaKeyboardAndHabitsSection(
                 Icon(Icons.Rounded.Keyboard, contentDescription = null, tint = EmmaColors.Orange, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Emma Keyboard", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text("Olvie Keyboard", color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(
                         text = if (keyboardEnabled) "Enabled · Supports Pixel Fold split layout & animated key pop-ups."
-                        else "Enable Emma Keyboard for unfolded split layout, bigger keys, letter pop-ups & Privacy Shield.",
+                        else "Enable Olvie Keyboard for unfolded split layout, bigger keys, letter pop-ups & Privacy Shield.",
                         color = EmmaColors.TextSecondary,
                         fontSize = 12.sp,
                         lineHeight = 16.sp
@@ -198,7 +198,7 @@ fun EmmaKeyboardAndHabitsSection(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Set Emma as System Spell Checker",
+                    text = "Set Olvie as System Spell Checker",
                     color = EmmaColors.Amber,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,

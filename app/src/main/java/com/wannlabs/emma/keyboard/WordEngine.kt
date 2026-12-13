@@ -724,7 +724,7 @@ class WordEngine {
             "need" to listOf("to", "some", "help"),
             "no" to listOf("problem", "worries", "way"),
             "for" to listOf("sure", "the", "you"),
-            "be" to listOf("there", "right", "Emma"),
+            "be" to listOf("there", "right", "Olvie"),
             "spell" to listOf("checker", "check", "it"),
             "je" to listOf("suis", "vais", "peux"),
             "merci" to listOf("beaucoup", "pour", "bien"),
@@ -734,7 +734,7 @@ class WordEngine {
         private val FALLBACK_WORDS = listOf(
             "the", "be", "to", "of", "and", "a", "in", "that", "have", "I",
             "should", "also", "icons", "suck", "sucks", "spell", "checker", "keyboard",
-            "Emma", "Wannlabs", "Superstore", "Calgary", "thanks", "hello", "good"
+            "Olvie", "Wannlabs", "Superstore", "Calgary", "thanks", "hello", "good"
         )
 
         fun tokenize(text: String): List<String> =

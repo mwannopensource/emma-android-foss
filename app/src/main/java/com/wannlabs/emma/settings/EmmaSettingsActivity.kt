@@ -89,7 +89,7 @@ import com.wannlabs.emma.ui.theme.EmmaTheme
 import kotlinx.coroutines.delay
 
 /**
- * Full Phone Settings & Hardware Control Center powered by Emma ("Emma Settings"):
+ * Full Phone Settings & Hardware Control Center powered by Emma ("Olvie Settings"):
  * Unified searchable hub managing Wi-Fi, Bluetooth, NFC, Mobile/VPN, Sound/Volumes/DND,
  * Display/Brightness/Timeout/Auto-Rotate, Battery, Storage, Apps, Emma OS Replacements,
  * Screen Saver, Floating Taskbar, OTA App Updates, Security, and About Phone.
@@ -219,7 +219,7 @@ private fun EmmaSettingsScreen(
                 Icon(Icons.Rounded.Settings, null, tint = EmmaColors.Amber, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Emma Settings", color = EmmaColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("Olvie Settings", color = EmmaColors.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
                     Text("Full Phone Control Center", color = EmmaColors.TextSecondary, fontSize = 11.sp)
                 }
                 IconButton(onClick = { localTick += 1 }) {
@@ -401,7 +401,7 @@ private fun EmmaSettingsScreen(
 
                 if (PhoneSettingsCategory.EMMA in visibleCategories) {
                     item {
-                        SettingsSectionCard("Emma OS Hub", EmmaColors.Orange) {
+                        SettingsSectionCard("Olvie OS Hub", EmmaColors.Orange) {
                             if (com.wannlabs.emma.BuildConfig.ENABLE_SELF_UPDATE) {
                                 AppUpdateCard()
                             }
@@ -413,10 +413,10 @@ private fun EmmaSettingsScreen(
                                 listOf(
                                     Triple("Home & Taskbar", Icons.Rounded.Home, onOpenLauncherCustomize),
                                     Triple("Screen Saver", Icons.Rounded.Dock, onPreviewScreenSaver),
-                                    Triple("Emma Files", Icons.Rounded.Folder, onOpenEmmaFiles),
-                                    Triple("Emma Camera", Icons.Rounded.CameraAlt, onOpenEmmaCamera),
+                                    Triple("Olvie Files", Icons.Rounded.Folder, onOpenEmmaFiles),
+                                    Triple("Olvie Camera", Icons.Rounded.CameraAlt, onOpenEmmaCamera),
                                     Triple("Recorder", Icons.Rounded.Mic, { WannamiaRecorderActivity.launch(context) }),
-                                    Triple("Emma AI & Plans", Icons.Rounded.AutoAwesome, onOpenEmmaMain)
+                                    Triple("Olvie AI & Plans", Icons.Rounded.AutoAwesome, onOpenEmmaMain)
                                 ).forEach { (label, icon, onClick) ->
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
@@ -437,7 +437,7 @@ private fun EmmaSettingsScreen(
                             }
                             SettingsActionRow(
                                 icon = Icons.Rounded.Tune,
-                                title = "Emma Control Center & Pull-Down Shade",
+                                title = "Olvie Control Center & Pull-Down Shade",
                                 subtitle = "Quick Settings tiles, live notifications, brightness & swipe-down handle",
                                 tint = Color(0xFF38BDF8),
                                 onClick = {
@@ -448,7 +448,7 @@ private fun EmmaSettingsScreen(
                             )
                             SettingsActionRow(
                                 icon = Icons.Rounded.Key,
-                                title = "Emma Passkeys & Google Vault Transfer",
+                                title = "Olvie Passkeys & Google Vault Transfer",
                                 subtitle = "Use Google Passkeys side-by-side, import Google CSV, 2FA & Autofill",
                                 tint = EmmaColors.Amber,
                                 onClick = {
@@ -459,8 +459,8 @@ private fun EmmaSettingsScreen(
                             )
                             SettingsActionRow(
                                 icon = Icons.Rounded.Search,
-                                title = "Emma Circle to Search & Copy",
-                                subtitle = "Touch & hold bottom nav pill (or tap here) to circle, copy or ask Emma",
+                                title = "Olvie Circle to Search & Copy",
+                                subtitle = "Touch & hold bottom nav pill (or tap here) to circle, copy or ask Olvie",
                                 tint = EmmaColors.Orange,
                                 onClick = { EmmaCircleSearchActivity.launchFromLiveScreen(context) }
                             )
@@ -488,11 +488,11 @@ private fun EmmaSettingsScreen(
                                         Toast.makeText(context, "Safe Mode cleared — overlays restored.", Toast.LENGTH_SHORT).show()
                                     } else if (lastCrash != null) {
                                         val cm = context.getSystemService(android.content.ClipboardManager::class.java)
-                                        cm?.setPrimaryClip(android.content.ClipData.newPlainText("Emma Crash Log", "${lastCrash.summary}\n\n${lastCrash.stackTrace}"))
+                                        cm?.setPrimaryClip(android.content.ClipData.newPlainText("Olvie Crash Log", "${lastCrash.summary}\n\n${lastCrash.stackTrace}"))
                                         EmmaCrashGuard.clearCrashReport(context)
                                         Toast.makeText(context, "Crash details copied & log cleared.", Toast.LENGTH_LONG).show()
                                     } else {
-                                        Toast.makeText(context, "No crashes recorded — Emma OS is running cleanly.", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "No crashes recorded — Olvie OS is running cleanly.", Toast.LENGTH_SHORT).show()
                                     }
                                     localTick += 1
                                 }
@@ -504,13 +504,13 @@ private fun EmmaSettingsScreen(
                 if (PhoneSettingsCategory.SYSTEM in visibleCategories) {
                     item {
                         SettingsSectionCard("System Shortcuts", EmmaColors.TextSecondary) {
-                            SettingsActionRow(Icons.Rounded.Language, "Languages & Emma Keyboard", "System languages, input methods & spell checker", EmmaColors.Amber) {
+                            SettingsActionRow(Icons.Rounded.Language, "Languages & Olvie Keyboard", "System languages, input methods & spell checker", EmmaColors.Amber) {
                                 repo.openSystemScreen(Settings.ACTION_INPUT_METHOD_SETTINGS)
                             }
                             SettingsActionRow(Icons.Rounded.Schedule, "Date & Time", "Time zone & automatic network clock", Color(0xFF38BDF8)) {
                                 repo.openSystemScreen(Settings.ACTION_DATE_SETTINGS)
                             }
-                            SettingsActionRow(Icons.Rounded.AccessibilityNew, "Accessibility & Emma UI Agent", "Screen reader, display size & Emma automation", EmmaColors.Teal) {
+                            SettingsActionRow(Icons.Rounded.AccessibilityNew, "Accessibility & Olvie UI Agent", "Screen reader, display size & Olvie automation", EmmaColors.Teal) {
                                 repo.openSystemScreen(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                             }
                             SettingsActionRow(Icons.Rounded.Settings, "Android System Settings (Advanced)", "Open full underlying Android settings", EmmaColors.TextSecondary) {

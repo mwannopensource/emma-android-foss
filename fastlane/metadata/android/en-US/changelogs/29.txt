@@ -1,0 +1,6 @@
+- NEW: Olvie AR Mini-App Platform ("Olvie AR" launcher + Android XR Projected eyewear support)
+- Power Scouter lens: real-time Ki energy meter, Olvie Vision power level scans, and Over-9000 visor overload alert
+- MonsterDex AR lens: scan objects, pets, or cards into elemental types & HP/ATK/DEF/SPD stats and catch them to your MonsterDex
+- Olvie Live Vision ("See what I see" hands-free Q&A) & Live OCR/Translate spatial callout pins
+- Declarative Custom Lens SDK + Lens Store (T.A.C.S., A.E.G.I.S., Card Forge, NutriScan) & Olvie AI Lens Builder
+- Phone Glasses Simulator with FOV frame, waveguide optics modes, IMU head-tilt parallax & virtual temple controls

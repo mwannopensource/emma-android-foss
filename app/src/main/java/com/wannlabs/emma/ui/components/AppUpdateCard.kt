@@ -160,7 +160,7 @@ fun AppUpdateCard() {
                                         statusText = "Installer opened — tap Update to finish."
                                     }
                                     UpdateInstallResult.NeedsUnknownSourcesPermission -> {
-                                        statusText = "Allow 'Install unknown apps' for Emma once, then tap Update again."
+                                        statusText = "Allow 'Install unknown apps' for Olvie once, then tap Update again."
                                     }
                                     is UpdateInstallResult.Error -> {
                                         statusText = res.message

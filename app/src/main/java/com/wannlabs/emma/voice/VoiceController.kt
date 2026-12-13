@@ -86,7 +86,7 @@ class VoiceController(
         onError: (String) -> Unit
     ) {
         if (!hasAudioPermission()) {
-            onError("Microphone permission is needed to talk to Emma.")
+            onError("Microphone permission is needed to talk to Olvie.")
             return
         }
         stopSpeaking()

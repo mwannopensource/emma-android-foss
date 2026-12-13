@@ -120,7 +120,7 @@ object EmmaScreenshotManager {
                 mainHandler.post {
                     Toast.makeText(
                         appCtx,
-                        "Enable 'Emma UI Agent' in Accessibility once so double-tap screenshots work over every app.",
+                        "Enable 'Olvie UI Agent' in Accessibility once so double-tap screenshots work over every app.",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -210,7 +210,7 @@ object EmmaScreenshotManager {
         val context = com.wannlabs.emma.core.OverlayWindowHelper.createOverlayContext(baseContext)
         val wm = com.wannlabs.emma.core.OverlayWindowHelper.windowManagerOf(context)
         if (wm == null || !Settings.canDrawOverlays(context)) {
-            Toast.makeText(baseContext, "Screenshot saved by Emma", Toast.LENGTH_SHORT).show()
+            Toast.makeText(baseContext, "Screenshot saved by Olvie", Toast.LENGTH_SHORT).show()
             return
         }
         dismissPreview(wm)
@@ -258,7 +258,7 @@ object EmmaScreenshotManager {
             orientation = LinearLayout.VERTICAL
         }
         val title = TextView(context).apply {
-            text = "Screenshot saved · Emma"
+            text = "Screenshot saved · Olvie"
             textSize = 13f
             setTextColor(Color.parseColor("#F5F2EE"))
             setTypeface(null, android.graphics.Typeface.BOLD)

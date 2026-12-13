@@ -12,8 +12,8 @@ android {
         applicationId = "com.wannlabs.emma"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "1.17.0"
+        versionCode = 30
+        versionName = "1.19.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -132,6 +132,9 @@ dependencies {
     implementation("androidx.camera:camera-video:$cameraXVersion")
     implementation("androidx.camera:camera-view:$cameraXVersion")
     implementation("com.google.zxing:core:3.5.3")
+
+    // Jetpack XR Projected (Apache 2.0, minSdk 24) for Android XR AI & Display Glasses
+    implementation("androidx.xr.projected:projected:1.0.0-alpha15")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")

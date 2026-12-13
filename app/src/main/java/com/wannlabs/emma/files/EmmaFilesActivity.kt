@@ -137,7 +137,7 @@ private data class FileClipboard(
 )
 
 /**
- * Full Internal Storage File Manager Replacement ("Emma Files"):
+ * Full Internal Storage File Manager Replacement ("Olvie Files"):
  * - Storage dashboard + All Files Access onboarding + MediaStore categories
  * - Full /storage/emulated/0 directory tree with breadcrumbs, sort, search & hidden files
  * - Multi-select batch Copy / Move / Delete / Share + New Folder + Rename + SHA-256 Details
@@ -475,7 +475,7 @@ private fun EmmaFilesScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = when (screenMode) {
-                                FilesScreenMode.HOME -> if (isPickMode) "Choose File · Emma Files" else "Emma Files"
+                                FilesScreenMode.HOME -> if (isPickMode) "Choose File · Olvie Files" else "Olvie Files"
                                 FilesScreenMode.DIRECTORY -> currentDir.name.ifBlank { "Internal Storage" }
                                 FilesScreenMode.CATEGORY -> activeCategory?.label ?: "Files"
                                 FilesScreenMode.SEARCH -> "Search Storage"
@@ -915,7 +915,7 @@ private fun EmmaFilesScreen(
                     }
                     Text(entry.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     IconButton(onClick = { onAskEmma(entry) }) {
-                        Icon(Icons.Rounded.AutoAwesome, "Ask Emma", tint = EmmaColors.Amber)
+                        Icon(Icons.Rounded.AutoAwesome, "Ask Olvie", tint = EmmaColors.Amber)
                     }
                     IconButton(onClick = { shareEntries(listOf(entry)) }) {
                         Icon(Icons.Rounded.Share, "Share", tint = Color.White)
@@ -941,7 +941,7 @@ private fun EmmaFilesScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(entry.name, color = EmmaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                         IconButton(onClick = { onAskEmma(entry) }) {
-                            Icon(Icons.Rounded.AutoAwesome, "Ask Emma", tint = EmmaColors.Amber)
+                            Icon(Icons.Rounded.AutoAwesome, "Ask Olvie", tint = EmmaColors.Amber)
                         }
                         IconButton(onClick = { textPreviewTarget = null }) {
                             Icon(Icons.Rounded.Close, "Close", tint = EmmaColors.TextSecondary)
@@ -1095,8 +1095,8 @@ private fun EmmaFilesHomeDashboard(
                 QuickFolderRow(Icons.Rounded.Download, "Downloads", "Saved downloads & APKs", Color(0xFF38BDF8)) {
                     onOpenDirectory(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS))
                 }
-                QuickFolderRow(Icons.Rounded.CameraAlt, "Emma Camera & DCIM", "Photos and videos", EmmaColors.Amber) {
-                    val emmaPics = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Emma Camera")
+                QuickFolderRow(Icons.Rounded.CameraAlt, "Olvie Camera & DCIM", "Photos and videos", EmmaColors.Amber) {
+                    val emmaPics = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Olvie Camera")
                     onOpenDirectory(if (emmaPics.exists()) emmaPics else Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM))
                 }
                 QuickFolderRow(Icons.Rounded.Description, "Documents", "PDFs, notes & spreadsheets", Color(0xFF60A5FA)) {
@@ -1113,7 +1113,7 @@ private fun EmmaFilesHomeDashboard(
                 ) {
                     Icon(Icons.Rounded.CameraAlt, null, tint = EmmaColors.Amber, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Open Emma Camera", color = EmmaColors.TextPrimary, fontWeight = FontWeight.SemiBold)
+                    Text("Open Olvie Camera", color = EmmaColors.TextPrimary, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1238,7 +1238,7 @@ private fun FileEntryRow(
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     if (!entry.isDirectory) {
                         DropdownMenuItem(
-                            text = { Text("Ask Emma AI") },
+                            text = { Text("Ask Olvie AI") },
                             leadingIcon = { Icon(Icons.Rounded.AutoAwesome, null, tint = EmmaColors.Amber) },
                             onClick = { menuOpen = false; onAskEmma() }
                         )

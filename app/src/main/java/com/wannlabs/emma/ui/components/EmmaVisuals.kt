@@ -84,7 +84,7 @@ fun EmmaSparkBadge(size: Dp = 36.dp) {
     ) {
         Icon(
             imageVector = Icons.Rounded.AutoAwesome,
-            contentDescription = "Emma",
+            contentDescription = "Olvie",
             tint = EmmaColors.OnAccent,
             modifier = Modifier.size(size * 0.56f)
         )
@@ -205,7 +205,7 @@ fun UiAgentBanner(state: UiAgentState, onStop: () -> Unit) {
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Emma UI Agent · Step ${state.stepNumber}/${state.maxSteps}",
+                    text = "Olvie UI Agent · Step ${state.stepNumber}/${state.maxSteps}",
                     color = EmmaColors.Teal,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp

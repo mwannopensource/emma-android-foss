@@ -657,7 +657,7 @@ class EmmaInputMethodService : InputMethodService(), EmmaKeyboardCallbacks {
         val lang = container.storage.getLanguage()
 
         activeGenJob?.cancel()
-        controller.setLoading(true, "Emma drafting…")
+        controller.setLoading(true, "Olvie drafting…")
         renderNow()
 
         activeGenJob = imeScope.launch {
@@ -674,7 +674,7 @@ class EmmaInputMethodService : InputMethodService(), EmmaKeyboardCallbacks {
                 language = lang
             )
             val summary = if (!container.authRepository.isSignedIn() && !bundle.fromCloud) {
-                "Offline replies (sign in to Emma for cloud AI)"
+                "Offline replies (sign in to Olvie for cloud AI)"
             } else {
                 bundle.habitSummary
             }

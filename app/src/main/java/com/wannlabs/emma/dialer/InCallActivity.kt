@@ -247,7 +247,7 @@ private fun InCallScreen(state: ActiveCallUiState) {
                 }
 
                 if (state.stage == EmmaCallStage.RINGING) {
-                    // Prominent "Screen with Emma" Hero Button
+                    // Prominent "Screen with Olvie" Hero Button
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = EmmaColors.Orange.copy(alpha = 0.22f),
@@ -268,7 +268,7 @@ private fun InCallScreen(state: ActiveCallUiState) {
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                text = "Screen Call with Emma AI",
+                                text = "Screen Call with Olvie AI",
                                 color = EmmaColors.TextPrimary,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold
@@ -425,7 +425,7 @@ private fun LiveCallScreeningPane(
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Emma Screening · ${state.displayName}",
+                        text = "Olvie Screening · ${state.displayName}",
                         color = EmmaColors.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -449,7 +449,7 @@ private fun LiveCallScreeningPane(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Emma Summary: ${state.screeningSummary}",
+                    text = "Olvie Summary: ${state.screeningSummary}",
                     color = EmmaColors.Peach,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
@@ -468,7 +468,7 @@ private fun LiveCallScreeningPane(
             modifier = Modifier.weight(1f)
         ) {
             items(state.screeningTranscript) { entry ->
-                val isEmma = entry.speaker.equals("Emma", ignoreCase = true)
+                val isEmma = entry.speaker.equals("Olvie", ignoreCase = true)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = if (isEmma) Arrangement.End else Arrangement.Start
@@ -554,7 +554,7 @@ private fun LiveCallScreeningPane(
             OutlinedTextField(
                 value = customReply,
                 onValueChange = { customReply = it },
-                placeholder = { Text("Type for Emma to speak…", fontSize = 13.sp, color = EmmaColors.TextSecondary) },
+                placeholder = { Text("Type for Olvie to speak…", fontSize = 13.sp, color = EmmaColors.TextSecondary) },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -643,7 +643,7 @@ private fun CallerTrustBadge(stirVerification: String, riskScore: Int, reason: S
             EmmaColors.SurfaceElevated,
             EmmaColors.TextSecondary,
             Icons.Rounded.Shield,
-            reason.ifBlank { "Emma Call Guard ready" }
+            reason.ifBlank { "Olvie Call Guard ready" }
         )
     }
 

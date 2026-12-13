@@ -113,7 +113,7 @@ fun LauncherCustomizeSheet(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.Tune, null, tint = EmmaColors.Amber)
                     Spacer(Modifier.width(8.dp))
-                    Text("Customize Emma Home & Lock", color = EmmaColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                    Text("Customize Olvie Home & Lock", color = EmmaColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Rounded.Close, "Close", tint = EmmaColors.TextSecondary)
                     }
@@ -190,7 +190,7 @@ fun LauncherCustomizeSheet(
                                 onSelect = { onUpdateLauncher(launcherConfig.copy(clockStyle = it)) }
                             )
 
-                            CustomSectionLabel("Emma Search Bar Position")
+                            CustomSectionLabel("Olvie Search Bar Position")
                             ChoicePillRow(
                                 options = listOf("bottom" to "Bottom", "top" to "Top", "hidden" to "Hidden"),
                                 selected = launcherConfig.searchBarPosition,
@@ -305,7 +305,7 @@ fun LauncherCustomizeSheet(
 
                         2 -> {
                             val hasOverlayPerm = DefaultRoleHelper.canDrawOverlays(context)
-                            CustomSwitch("Enable Emma Floating Taskbar", taskbarConfig.enabled) { enable ->
+                            CustomSwitch("Enable Olvie Floating Taskbar", taskbarConfig.enabled) { enable ->
                                 if (enable && !DefaultRoleHelper.canDrawOverlays(context)) {
                                     runCatching {
                                         context.startActivity(DefaultRoleHelper.createRequestOverlayPermissionIntent(context))
@@ -315,9 +315,9 @@ fun LauncherCustomizeSheet(
                             }
                             Text(
                                 text = if (hasOverlayPerm) {
-                                    "Floats over all apps with Emma All Apps, Phone, Messages, Camera, Files, Wannlabs Mail & recents. Tap or swipe up the bottom pill handle to expand."
+                                    "Floats over all apps with Olvie All Apps, Phone, Messages, Camera, Files, Wannlabs Mail & recents. Tap or swipe up the bottom pill handle to expand."
                                 } else {
-                                    "Grant 'Display over other apps' permission once so Emma Floating Taskbar can replace Google's bottom taskbar over any app."
+                                    "Grant 'Display over other apps' permission once so Olvie Floating Taskbar can replace Google's bottom taskbar over any app."
                                 },
                                 color = EmmaColors.TextSecondary,
                                 fontSize = 11.5.sp,
@@ -345,13 +345,13 @@ fun LauncherCustomizeSheet(
                                 onSelect = { onUpdateTaskbar(taskbarConfig.copy(autoCollapseSeconds = it.toIntOrNull() ?: 5)) }
                             )
 
-                            CustomSwitch("Auto-hide while Emma Keyboard is open", taskbarConfig.hideWhenKeyboardOpen) {
+                            CustomSwitch("Auto-hide while Olvie Keyboard is open", taskbarConfig.hideWhenKeyboardOpen) {
                                 onUpdateTaskbar(taskbarConfig.copy(hideWhenKeyboardOpen = it))
                             }
-                            CustomSwitch("Hide on Emma Home Screen (avoid double dock)", taskbarConfig.hideOnHomeScreen) {
+                            CustomSwitch("Hide on Olvie Home Screen (avoid double dock)", taskbarConfig.hideOnHomeScreen) {
                                 onUpdateTaskbar(taskbarConfig.copy(hideOnHomeScreen = it))
                             }
-                            CustomSwitch("Show Emma All Apps & Search button", taskbarConfig.showAllAppsButton) {
+                            CustomSwitch("Show Olvie All Apps & Search button", taskbarConfig.showAllAppsButton) {
                                 onUpdateTaskbar(taskbarConfig.copy(showAllAppsButton = it))
                             }
                             CustomSwitch("Show dynamic Recent Apps section", taskbarConfig.showRecentApps) {
@@ -361,8 +361,8 @@ fun LauncherCustomizeSheet(
                                 onUpdateTaskbar(taskbarConfig.copy(showControlCenterButton = it))
                             }
 
-                            CustomSectionLabel("Emma Pull-Down Shade & Control Center")
-                            CustomSwitch("Enable Emma Control Center (swipe down on Home & top edge)", controlCenterConfig.enabled) {
+                            CustomSectionLabel("Olvie Pull-Down Shade & Control Center")
+                            CustomSwitch("Enable Olvie Control Center (swipe down on Home & top edge)", controlCenterConfig.enabled) {
                                 onUpdateControlCenter(controlCenterConfig.copy(enabled = it))
                             }
                             CustomSwitch("Swipe down from top edge over ANY app", controlCenterConfig.edgeSwipeEnabled) { enable ->
@@ -385,7 +385,7 @@ fun LauncherCustomizeSheet(
                                 }
                             }
                             Text(
-                                text = "When Emma UI Agent is enabled in Accessibility, pulling down Android's native notification shade immediately dismisses it and opens Emma Control Center instead.",
+                                text = "When Olvie UI Agent is enabled in Accessibility, pulling down Android's native notification shade immediately dismisses it and opens Olvie Control Center instead.",
                                 color = EmmaColors.TextSecondary,
                                 fontSize = 11.sp,
                                 lineHeight = 15.5.sp
@@ -417,7 +417,7 @@ fun LauncherCustomizeSheet(
                                 border = BorderStroke(1.dp, EmmaColors.Teal.copy(alpha = 0.6f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text("Open Emma Control Center Shade Now", color = EmmaColors.Teal, fontWeight = FontWeight.Bold)
+                                Text("Open Olvie Control Center Shade Now", color = EmmaColors.Teal, fontWeight = FontWeight.Bold)
                             }
 
                             CustomSectionLabel("Taskbar App Slots (Tap to swap)")
@@ -448,7 +448,7 @@ fun LauncherCustomizeSheet(
                             }
 
                             Text(
-                                text = "Pixel Fold tip: Long-press empty space on Google's taskbar pill and toggle 'Always show taskbar' off so Emma Taskbar is your only floating bar.",
+                                text = "Pixel Fold tip: Long-press empty space on Google's taskbar pill and toggle 'Always show taskbar' off so Olvie Taskbar is your only floating bar.",
                                 color = EmmaColors.Teal,
                                 fontSize = 11.sp,
                                 lineHeight = 15.5.sp
@@ -456,11 +456,11 @@ fun LauncherCustomizeSheet(
                         }
 
                         3 -> {
-                            CustomSwitch("Enable Emma Ambient Lock Screen", lockConfig.enabled) {
+                            CustomSwitch("Enable Olvie Ambient Lock Screen", lockConfig.enabled) {
                                 onUpdateLock(lockConfig.copy(enabled = it))
                             }
                             Text(
-                                text = "Displays Emma's customizable clock, Wannlabs Calendar, swipe-to-dismiss notifications, and flashlight/camera shortcuts over your Pixel lock screen while keeping your fingerprint/PIN security untouched.",
+                                text = "Displays Olvie's customizable clock, Wannlabs Calendar, swipe-to-dismiss notifications, and flashlight/camera shortcuts over your Pixel lock screen while keeping your fingerprint/PIN security untouched.",
                                 color = EmmaColors.TextSecondary,
                                 fontSize = 11.5.sp,
                                 lineHeight = 16.sp
@@ -474,7 +474,7 @@ fun LauncherCustomizeSheet(
                             ) {
                                 Icon(Icons.Rounded.Lock, null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Preview Emma Lock Screen", fontWeight = FontWeight.Bold)
+                                Text("Preview Olvie Lock Screen", fontWeight = FontWeight.Bold)
                             }
 
                             CustomSectionLabel("Lock Clock Style")
@@ -501,14 +501,14 @@ fun LauncherCustomizeSheet(
 
                             CustomSectionLabel("Bottom-Left Shortcut")
                             ChoicePillRow(
-                                options = listOf("flashlight" to "Flashlight", "emma" to "Ask Emma", "phone" to "Phone", "none" to "None"),
+                                options = listOf("flashlight" to "Flashlight", "emma" to "Ask Olvie", "phone" to "Phone", "none" to "None"),
                                 selected = lockConfig.leftQuickAction,
                                 onSelect = { onUpdateLock(lockConfig.copy(leftQuickAction = it)) }
                             )
 
                             CustomSectionLabel("Bottom-Right Shortcut")
                             ChoicePillRow(
-                                options = listOf("camera" to "Camera", "emma" to "Ask Emma", "messages" to "Messages", "none" to "None"),
+                                options = listOf("camera" to "Camera", "emma" to "Ask Olvie", "messages" to "Messages", "none" to "None"),
                                 selected = lockConfig.rightQuickAction,
                                 onSelect = { onUpdateLock(lockConfig.copy(rightQuickAction = it)) }
                             )

@@ -21,7 +21,7 @@ import com.wannlabs.emma.ui.theme.EmmaTheme
 /**
  * Translucent floating bottom-sheet Digital Assistant overlay summoned by:
  * - Power button long-press / corner swipe (Default Digital Assistant)
- * - Quick Settings Tile ("Ask Emma")
+ * - Quick Settings Tile ("Ask Olvie")
  * - Home Screen Widget
  * - ACTION_ASSIST / ACTION_VOICE_COMMAND
  */

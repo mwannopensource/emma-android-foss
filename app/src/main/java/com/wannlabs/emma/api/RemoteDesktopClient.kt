@@ -79,7 +79,7 @@ class RemoteDesktopClient(
                     if (!remote.optBoolean("enabled", false)) return@use null
                     val url = remote.optString("url").trim()
                     if (!url.startsWith("https://")) return@use null
-                    val name = remote.optString("name").ifBlank { "Emma Desktop" }
+                    val name = remote.optString("name").ifBlank { "Olvie Desktop" }
                     DiscoveredDesktop(name = name, url = url, autoPair = true)
                 }
             }.getOrNull()
@@ -111,7 +111,7 @@ class RemoteDesktopClient(
                     if (json.optString("type") != "EMMA_DESKTOP_HERE") return@use null
                     val host = reply.address.hostAddress ?: return@use null
                     val port = json.optInt("port", 4747)
-                    val name = json.optString("name").ifBlank { "Emma Desktop" }
+                    val name = json.optString("name").ifBlank { "Olvie Desktop" }
                     val autoPair = json.optBoolean("autoPair", false)
                     DiscoveredDesktop(name = name, url = "http://$host:$port", autoPair = autoPair)
                 }
@@ -143,7 +143,7 @@ class RemoteDesktopClient(
                         error(obj.optString("error").ifBlank { "Auto-connect failed (HTTP ${res.code})" })
                     }
                     val token = obj.optString("token").ifBlank { error("No token returned.") }
-                    val machineName = obj.optString("machineName").ifBlank { "Emma Desktop" }
+                    val machineName = obj.optString("machineName").ifBlank { "Olvie Desktop" }
                     val workspace = obj.optString("workspacePath")
                     storage.setRemoteDesktopUrl(baseUrl)
                     storage.setRemoteDesktopToken(token)
@@ -175,11 +175,11 @@ class RemoteDesktopClient(
             runCatching {
                 val urls = normalizeCandidateUrls(candidateUrls)
                 if (urls.isEmpty()) {
-                    error("Enter a valid Desktop Emma address (e.g. http://192.168.1.42:4747).")
+                    error("Enter a valid Olvie Desktop address (e.g. http://192.168.1.42:4747).")
                 }
                 val cleanCode = code.filter { it.isDigit() }
                 if (cleanCode.length != 6) {
-                    error("Enter the 6-digit pairing code shown in Emma Desktop.")
+                    error("Enter the 6-digit pairing code shown in Olvie Desktop.")
                 }
 
                 val body = buildManualPairBody(
@@ -189,7 +189,7 @@ class RemoteDesktopClient(
                     previousToken = storage.getRemoteDesktopToken()
                 )
 
-                var lastError = "Couldn't reach Emma Desktop."
+                var lastError = "Couldn't reach Olvie Desktop."
                 for (baseUrl in urls) {
                     val attempt = tryPairEndpoint(baseUrl, body)
                     if (attempt.result != null) {
@@ -234,12 +234,12 @@ class RemoteDesktopClient(
                 }
                 val machineName = obj.optString("machineName")
                     .removeSuffix(".local")
-                    .ifBlank { "Desktop Emma" }
+                    .ifBlank { "Olvie Desktop" }
                 val workspace = obj.optString("workspacePath")
                 PairAttempt(result = RemotePairResult(token, machineName, workspace))
             }
         } catch (e: Exception) {
-            PairAttempt(errorMessage = "Couldn't reach Emma Desktop: ${e.message ?: "network error"}")
+            PairAttempt(errorMessage = "Couldn't reach Olvie Desktop: ${e.message ?: "network error"}")
         }
     }
 
@@ -260,8 +260,8 @@ class RemoteDesktopClient(
 
     suspend fun runCommand(command: String): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
-            val baseUrl = storage.getRemoteDesktopUrl()?.ifBlank { null } ?: error("Not paired with Desktop Emma.")
-            val token = storage.getRemoteDesktopToken()?.ifBlank { null } ?: error("Not paired with Desktop Emma.")
+            val baseUrl = storage.getRemoteDesktopUrl()?.ifBlank { null } ?: error("Not paired with Olvie Desktop.")
+            val token = storage.getRemoteDesktopToken()?.ifBlank { null } ?: error("Not paired with Olvie Desktop.")
             val req = Request.Builder()
                 .url("$baseUrl/api/remote/exec")
                 .header("Authorization", "Bearer $token")
@@ -292,7 +292,7 @@ class RemoteDesktopClient(
         val baseUrl = storage.getRemoteDesktopUrl()?.ifBlank { null }
         val token = storage.getRemoteDesktopToken()?.ifBlank { null }
         if (baseUrl == null || token == null) {
-            onEvent(RemoteChatEvent.Error("Not paired with Desktop Emma. Tap the Desktop icon to pair."))
+            onEvent(RemoteChatEvent.Error("Not paired with Olvie Desktop. Tap the Desktop icon to pair."))
             return@withContext
         }
 
@@ -315,7 +315,7 @@ class RemoteDesktopClient(
                 if (!res.isSuccessful || res.body == null) {
                     val raw = res.body?.string().orEmpty()
                     val msg = runCatching { JSONObject(raw).optString("error") }.getOrNull()?.ifBlank { null }
-                        ?: "Desktop Emma unreachable (HTTP ${res.code})."
+                        ?: "Olvie Desktop unreachable (HTTP ${res.code})."
                     onEvent(RemoteChatEvent.Error(msg))
                     return@withContext
                 }
@@ -350,7 +350,7 @@ class RemoteDesktopClient(
                 }
             }
         } catch (e: Exception) {
-            onEvent(RemoteChatEvent.Error("Couldn't reach Desktop Emma: ${e.message}"))
+            onEvent(RemoteChatEvent.Error("Couldn't reach Olvie Desktop: ${e.message}"))
         }
     }
 
@@ -378,14 +378,14 @@ class RemoteDesktopClient(
         fun formatDeviceName(manufacturer: String?, model: String?): String {
             val cleanModel = model?.trim().orEmpty()
             val cleanMfg = manufacturer?.trim().orEmpty()
-            if (cleanModel.isBlank() && cleanMfg.isBlank()) return "Emma Android"
+            if (cleanModel.isBlank() && cleanMfg.isBlank()) return "Olvie Android"
             val combined = when {
                 cleanModel.isBlank() -> cleanMfg
                 cleanMfg.isBlank() -> cleanModel
                 cleanModel.startsWith(cleanMfg, ignoreCase = true) -> cleanModel
                 else -> "${cleanMfg.replaceFirstChar { it.uppercase() }} $cleanModel"
             }
-            return combined.replace(Regex("\\s+"), " ").trim().take(60).ifBlank { "Emma Android" }
+            return combined.replace(Regex("\\s+"), " ").trim().take(60).ifBlank { "Olvie Android" }
         }
 
         fun defaultDeviceName(): String = formatDeviceName(Build.MANUFACTURER, Build.MODEL)

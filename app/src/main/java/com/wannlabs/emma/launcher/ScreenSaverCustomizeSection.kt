@@ -40,7 +40,7 @@ import com.wannlabs.emma.ui.theme.EmmaColors
 
 /**
  * Full Screen Saver customization panel inside Launcher Customize Studio:
- * configures Android's DreamService ("Emma Screen Saver") plus swipe-to-dismiss notifications,
+ * configures Android's DreamService ("Olvie Screen Saver") plus swipe-to-dismiss notifications,
  * OLED burn-in shift, Night Dim mode, photo slideshow, and Calendar/Battery widgets.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -53,7 +53,7 @@ fun ScreenSaverCustomizeSection(
     val context = LocalContext.current
 
     Text(
-        text = "Select 'Emma Screen Saver' in Android Display → Screen Saver so it runs automatically while charging or docked, with live swipe-to-dismiss notifications and OLED burn-in protection.",
+        text = "Select 'Olvie Screen Saver' in Android Display → Screen Saver so it runs automatically while charging or docked, with live swipe-to-dismiss notifications and OLED burn-in protection.",
         color = EmmaColors.TextSecondary,
         fontSize = 11.5.sp,
         lineHeight = 16.sp

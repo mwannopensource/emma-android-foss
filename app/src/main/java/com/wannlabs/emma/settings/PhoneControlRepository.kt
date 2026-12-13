@@ -100,7 +100,7 @@ enum class PhoneSettingsCategory(val key: String, val label: String, val keyword
     SOUND("sound", "Sound, Volume & DND", "sound volume ring media alarm call vibrate silent do not disturb dnd audio"),
     DISPLAY("display", "Display, Brightness & Saver", "display brightness auto rotate timeout dark screen saver lock screen oled"),
     BATTERY("battery", "Battery, Storage & Apps", "battery charging power saver storage files space ram apps permissions defaults encrypt encryption vault fbe"),
-    EMMA("emma", "Emma OS & Updates", "emma wannamia launcher taskbar shade control center circle search copy passkey passkeys vault autofill lock screen saver camera files phone messages keyboard update ota crash esim sim vpn dns encrypt encryption transfer migrate dev developer adb"),
+    EMMA("emma", "Olvie OS & Updates", "emma wannamia launcher taskbar shade control center circle search copy passkey passkeys vault autofill lock screen saver camera files phone messages keyboard update ota crash esim sim vpn dns encrypt encryption transfer migrate dev developer adb"),
     SYSTEM("system", "Security & About Phone", "security encrypt encryption fbe vault strongbox biometric fingerprint pin privacy accounts time language accessibility developer dev adb usb debugging transfer migrate about")
 }
 
