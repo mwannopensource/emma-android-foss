@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,6 +57,8 @@ import com.wannlabs.emma.core.CallScreeningMode
 import com.wannlabs.emma.core.DefaultRoleHelper
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.EmmaSearchMode
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.core.WebSearchEngine
 import com.wannlabs.emma.dialer.EmmaDialerActivity
 import com.wannlabs.emma.files.EmmaFilesActivity
@@ -88,6 +91,9 @@ fun DefaultAppsReplacementCard(
     val context = LocalContext.current
     var roleTick by remember { mutableIntStateOf(0) }
     val roles = remember(roleTick) { DefaultRoleHelper.snapshot(context) }
+    val provenance = remember { RestrictedSettingsHelper.inspectProvenance(context) }
+    var pendingCapability by remember { mutableStateOf<RestrictedCapability?>(null) }
+    var restrictedDialogCap by remember { mutableStateOf<RestrictedCapability?>(null) }
 
     val roleLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -97,7 +103,34 @@ fun DefaultAppsReplacementCard(
             EmmaTaskbarController.updateConfig(cfg)
             EmmaBackgroundService.ensureRunning(context)
         }
+        val cap = pendingCapability
+        pendingCapability = null
+        if (cap != null) {
+            val granted = when (cap) {
+                RestrictedCapability.DEFAULT_SMS -> DefaultRoleHelper.isDefaultSmsApp(context)
+                RestrictedCapability.DEFAULT_DIALER -> DefaultRoleHelper.isDefaultDialer(context)
+                RestrictedCapability.CALL_SCREENING -> DefaultRoleHelper.isDefaultCallScreener(context)
+                RestrictedCapability.OVERLAY -> DefaultRoleHelper.canDrawOverlays(context)
+                else -> true
+            }
+            if (RestrictedSettingsHelper.shouldShowUnlockDialogAfterDenial(
+                    apiLevel = provenance.apiLevel,
+                    capability = cap,
+                    isGrantedNow = granted,
+                    installerPackage = provenance.installerPackage,
+                    packageSource = provenance.packageSource,
+                    isGrapheneOs = provenance.isGrapheneOrHardenedOs
+                )
+            ) {
+                restrictedDialogCap = cap
+            }
+        }
         roleTick += 1
+    }
+
+    fun launchRole(capability: RestrictedCapability?, intent: Intent) {
+        pendingCapability = capability
+        roleLauncher.launch(intent)
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -138,7 +171,10 @@ fun DefaultAppsReplacementCard(
                     val next = taskbarCfg.copy(enabled = true)
                     storage.setTaskbarConfig(next)
                     EmmaTaskbarController.updateConfig(next)
-                    roleLauncher.launch(DefaultRoleHelper.createRequestOverlayPermissionIntent(context))
+                    launchRole(
+                        RestrictedCapability.OVERLAY,
+                        DefaultRoleHelper.createRequestOverlayPermissionIntent(context)
+                    )
                 } else {
                     val next = taskbarCfg.copy(enabled = !taskbarCfg.enabled)
                     storage.setTaskbarConfig(next)
@@ -239,7 +275,12 @@ fun DefaultAppsReplacementCard(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        onClick = { roleLauncher.launch(DefaultRoleHelper.createRequestDialerIntent(context)) },
+                        onClick = {
+                            launchRole(
+                                RestrictedCapability.DEFAULT_DIALER,
+                                DefaultRoleHelper.createRequestDialerIntent(context)
+                            )
+                        },
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = if (roles.isDefaultDialer) EmmaColors.SurfaceElevated else EmmaColors.Orange,
@@ -250,7 +291,12 @@ fun DefaultAppsReplacementCard(
                         Text(if (roles.isDefaultDialer) "Default Phone ✓" else "Set Phone App", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                     Button(
-                        onClick = { roleLauncher.launch(DefaultRoleHelper.createRequestCallScreeningIntent(context)) },
+                        onClick = {
+                            launchRole(
+                                RestrictedCapability.CALL_SCREENING,
+                                DefaultRoleHelper.createRequestCallScreeningIntent(context)
+                            )
+                        },
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = if (roles.isDefaultCallScreener) EmmaColors.SurfaceElevated else EmmaColors.Teal,
@@ -308,7 +354,12 @@ fun DefaultAppsReplacementCard(
             description = "Replaces Google Messages for SMS, Photo MMS, and Group MMS with inline notification replies, smishing alerts, and Olvie style-matched smart replies.",
             active = roles.isDefaultSmsApp,
             primaryLabel = if (roles.isDefaultSmsApp) "Default SMS ✓" else "Set Default SMS",
-            onPrimaryClick = { roleLauncher.launch(DefaultRoleHelper.createRequestSmsIntent(context)) },
+            onPrimaryClick = {
+                launchRole(
+                    RestrictedCapability.DEFAULT_SMS,
+                    DefaultRoleHelper.createRequestSmsIntent(context)
+                )
+            },
             secondaryLabel = "Open Messages",
             onSecondaryClick = {
                 context.startActivity(Intent(context, EmmaMessagesActivity::class.java))
@@ -451,6 +502,27 @@ fun DefaultAppsReplacementCard(
                 }
             }
         }
+    }
+
+    restrictedDialogCap?.let { cap ->
+        RestrictedSettingsDialog(
+            capability = cap,
+            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+            onOpenDefaultApps = { RestrictedSettingsHelper.openDefaultAppsSettings(context) },
+            onRetry = {
+                restrictedDialogCap = null
+                val retryIntent = when (cap) {
+                    RestrictedCapability.DEFAULT_SMS -> DefaultRoleHelper.createRequestSmsIntent(context)
+                    RestrictedCapability.DEFAULT_DIALER -> DefaultRoleHelper.createRequestDialerIntent(context)
+                    RestrictedCapability.CALL_SCREENING -> DefaultRoleHelper.createRequestCallScreeningIntent(context)
+                    RestrictedCapability.OVERLAY -> DefaultRoleHelper.createRequestOverlayPermissionIntent(context)
+                    else -> RestrictedSettingsHelper.createDefaultAppsSettingsIntent()
+                }
+                launchRole(cap, retryIntent)
+            },
+            onDismiss = { restrictedDialogCap = null }
+        )
     }
 }
 

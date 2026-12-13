@@ -56,6 +56,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wannlabs.emma.core.EmmaConfig
 import com.wannlabs.emma.core.MessagesConfig
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
+import com.wannlabs.emma.ui.components.RestrictedSettingsInlineBanner
 import com.wannlabs.emma.ui.theme.EmmaColors
 
 /**
@@ -86,10 +89,17 @@ fun MessagesSettingsScreen(
     isDefaultSms: Boolean,
     onUpdateConfig: (MessagesConfig) -> Unit,
     onRequestDefaultSms: () -> Unit,
+    onOpenRestrictedHelp: () -> Unit = {},
     onMarkAllRead: () -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val provenance = remember { RestrictedSettingsHelper.inspectProvenance(context) }
+    val showRestrictedHint = RestrictedSettingsHelper.shouldShowInlineRestrictedHint(
+        snapshot = provenance,
+        capability = RestrictedCapability.DEFAULT_SMS,
+        isGrantedNow = isDefaultSms
+    )
     var blockInput by remember { mutableStateOf("") }
 
     Column(
@@ -160,6 +170,14 @@ fun MessagesSettingsScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text("Set Olvie as Default SMS App", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
+                    }
+                    if (showRestrictedHint) {
+                        RestrictedSettingsInlineBanner(
+                            capability = RestrictedCapability.DEFAULT_SMS,
+                            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+                            onShowGuide = onOpenRestrictedHelp
+                        )
                     }
                 }
 

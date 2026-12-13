@@ -55,7 +55,10 @@ import androidx.compose.ui.unit.sp
 import com.wannlabs.emma.MainActivity
 import com.wannlabs.emma.core.DefaultRoleHelper
 import com.wannlabs.emma.core.EmmaApp
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.messaging.EmmaMessagesActivity
+import com.wannlabs.emma.ui.components.RestrictedSettingsDialog
 import com.wannlabs.emma.ui.theme.EmmaColors
 import com.wannlabs.emma.ui.theme.EmmaTheme
 import kotlinx.coroutines.launch
@@ -70,11 +73,39 @@ class EmmaDialerActivity : ComponentActivity() {
     private var initialDialNumber = mutableStateOf("")
     private var initialTab = mutableIntStateOf(0)
     private var roleRefreshNonce = mutableIntStateOf(0)
+    private var pendingRoleCapability: RestrictedCapability? = null
+    private var restrictedRoleDialog = mutableStateOf<RestrictedCapability?>(null)
 
     private val roleLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
         roleRefreshNonce.intValue += 1
+        val cap = pendingRoleCapability
+        pendingRoleCapability = null
+        if (cap != null) {
+            val granted = when (cap) {
+                RestrictedCapability.DEFAULT_DIALER -> DefaultRoleHelper.isDefaultDialer(this)
+                RestrictedCapability.CALL_SCREENING -> DefaultRoleHelper.isDefaultCallScreener(this)
+                else -> true
+            }
+            val provenance = RestrictedSettingsHelper.inspectProvenance(this)
+            if (RestrictedSettingsHelper.shouldShowUnlockDialogAfterDenial(
+                    apiLevel = provenance.apiLevel,
+                    capability = cap,
+                    isGrantedNow = granted,
+                    installerPackage = provenance.installerPackage,
+                    packageSource = provenance.packageSource,
+                    isGrapheneOs = provenance.isGrapheneOrHardenedOs
+                )
+            ) {
+                restrictedRoleDialog.value = cap
+            }
+        }
+    }
+
+    private fun launchRoleRequest(capability: RestrictedCapability, intent: Intent) {
+        pendingRoleCapability = capability
+        roleLauncher.launch(intent)
     }
 
     private val permLauncher = registerForActivityResult(
@@ -197,7 +228,10 @@ class EmmaDialerActivity : ComponentActivity() {
                                     color = EmmaColors.Orange.copy(alpha = 0.16f),
                                     border = BorderStroke(1.dp, EmmaColors.Orange.copy(alpha = 0.5f)),
                                     onClick = {
-                                        roleLauncher.launch(DefaultRoleHelper.createRequestDialerIntent(this@EmmaDialerActivity))
+                                        launchRoleRequest(
+                                            RestrictedCapability.DEFAULT_DIALER,
+                                            DefaultRoleHelper.createRequestDialerIntent(this@EmmaDialerActivity)
+                                        )
                                     },
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -298,10 +332,16 @@ class EmmaDialerActivity : ComponentActivity() {
                                 isDefaultDialer = roles.isDefaultDialer,
                                 isDefaultCallScreener = roles.isDefaultCallScreener,
                                 onRequestDefaultDialer = {
-                                    roleLauncher.launch(DefaultRoleHelper.createRequestDialerIntent(this@EmmaDialerActivity))
+                                    launchRoleRequest(
+                                        RestrictedCapability.DEFAULT_DIALER,
+                                        DefaultRoleHelper.createRequestDialerIntent(this@EmmaDialerActivity)
+                                    )
                                 },
                                 onRequestDefaultScreener = {
-                                    roleLauncher.launch(DefaultRoleHelper.createRequestCallScreeningIntent(this@EmmaDialerActivity))
+                                    launchRoleRequest(
+                                        RestrictedCapability.CALL_SCREENING,
+                                        DefaultRoleHelper.createRequestCallScreeningIntent(this@EmmaDialerActivity)
+                                    )
                                 },
                                 onSetMode = screeningStore::setMode,
                                 onSaveGreeting = {
@@ -317,6 +357,32 @@ class EmmaDialerActivity : ComponentActivity() {
                                 onMessage = ::openMessagesForNumber
                             )
                         }
+                    }
+                }
+
+                restrictedRoleDialog.value?.let { cap ->
+                    val alreadyGranted = when (cap) {
+                        RestrictedCapability.DEFAULT_DIALER -> roles.isDefaultDialer
+                        RestrictedCapability.CALL_SCREENING -> roles.isDefaultCallScreener
+                        else -> false
+                    }
+                    if (!alreadyGranted) {
+                        val provenance = remember { RestrictedSettingsHelper.inspectProvenance(this@EmmaDialerActivity) }
+                        RestrictedSettingsDialog(
+                            capability = cap,
+                            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(this@EmmaDialerActivity) },
+                            onOpenDefaultApps = { RestrictedSettingsHelper.openDefaultAppsSettings(this@EmmaDialerActivity) },
+                            onRetry = {
+                                restrictedRoleDialog.value = null
+                                val retryIntent = when (cap) {
+                                    RestrictedCapability.CALL_SCREENING -> DefaultRoleHelper.createRequestCallScreeningIntent(this@EmmaDialerActivity)
+                                    else -> DefaultRoleHelper.createRequestDialerIntent(this@EmmaDialerActivity)
+                                }
+                                launchRoleRequest(cap, retryIntent)
+                            },
+                            onDismiss = { restrictedRoleDialog.value = null }
+                        )
                     }
                 }
             }

@@ -267,6 +267,12 @@ class AppUpdater(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
                 }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    runCatching { setRequestUpdateOwnership(true) }
+                }
             }
             val sessionId = installer.createSession(params)
             installer.openSession(sessionId).use { session ->
@@ -391,7 +397,8 @@ class AppUpdater(
         }
 
         fun formatInstallFailure(status: Int, rawMessage: String): String = when (status) {
-            PackageInstaller.STATUS_FAILURE_BLOCKED -> "Install blocked by device policy"
+            PackageInstaller.STATUS_FAILURE_BLOCKED ->
+                "Install blocked by device policy — on GrapheneOS / Android 15+, open App Info → ⋮ → Allow restricted settings"
             PackageInstaller.STATUS_FAILURE_ABORTED -> "Update cancelled"
             PackageInstaller.STATUS_FAILURE_INVALID -> "Invalid APK package"
             PackageInstaller.STATUS_FAILURE_CONFLICT -> "Signing conflict — uninstall older conflicting build first"

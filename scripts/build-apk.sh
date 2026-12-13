@@ -26,8 +26,8 @@ if [ -n "${EMMA_KEYSTORE_PASSWORD:-}" ] && [ ! -f "$KEYSTORE" ]; then
     -dname "${EMMA_CERT_DNAME:-CN=Wannlabs Emma, OU=Mobile, O=Wannlabs, C=CA}"
 fi
 
-VERSION_NAME="1.20.0"
-VERSION_CODE=31
+VERSION_NAME="1.21.0"
+VERSION_CODE=32
 
 echo "Running unit tests (directDebug & fdroidDebug)..."
 ./gradlew testDirectDebugUnitTest testFdroidDebugUnitTest --no-daemon
@@ -69,7 +69,7 @@ cat > "$ROOT/releases/emma-android-update.json" <<EOF
   "versionName": "${VERSION_NAME}",
   "apkUrl": "https://wannlabs.com/downloads/Wannlabs-Olvie-${VERSION_NAME}.apk",
   "sha256": "${SHA256}",
-  "notes": "Brand-new Olvie glowing 'O' orb + spark app icon across launcher, widgets & notifications, plus in-app updater fix for smooth upgrades from debug builds to signed releases."
+  "notes": "GrapheneOS & Android 15/16 Restricted Settings recovery UX (1-tap App Info unlock for Default SMS, Phone, Call Screening, Accessibility & Overlay), Setup Wizard RoleManager fix, and PACKAGE_SOURCE_STORE installer sessions."
 }
 EOF
 

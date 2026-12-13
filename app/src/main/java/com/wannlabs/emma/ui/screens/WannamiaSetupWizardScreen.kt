@@ -6,6 +6,8 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -70,10 +72,14 @@ import com.wannlabs.emma.auth.WannlabsMailSetupClient
 import com.wannlabs.emma.core.DefaultRoleHelper
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.EmmaConfig
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.core.WannamiaOsRuntime
 import com.wannlabs.emma.BuildConfig
 import com.wannlabs.emma.R
 import com.wannlabs.emma.ui.EmmaUiState
+import com.wannlabs.emma.ui.components.RestrictedSettingsDialog
+import com.wannlabs.emma.ui.components.RestrictedSettingsInlineBanner
 import com.wannlabs.emma.ui.theme.EmmaColors
 import kotlinx.coroutines.launch
 
@@ -103,6 +109,43 @@ fun WannamiaSetupWizardScreen(
     var mailClaimedAddress by remember { mutableStateOf<String?>(null) }
     var mailBusy by remember { mutableStateOf(false) }
     var roleRefreshTick by remember { mutableIntStateOf(0) }
+    val provenance = remember { RestrictedSettingsHelper.inspectProvenance(context) }
+    var pendingRoleCap by remember { mutableStateOf<RestrictedCapability?>(null) }
+    var restrictedDialogCap by remember { mutableStateOf<RestrictedCapability?>(null) }
+
+    val roleLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        val cap = pendingRoleCap
+        pendingRoleCap = null
+        if (cap != null) {
+            val granted = when (cap) {
+                RestrictedCapability.DEFAULT_SMS -> DefaultRoleHelper.isDefaultSmsApp(context)
+                RestrictedCapability.DEFAULT_DIALER -> DefaultRoleHelper.isDefaultDialer(context)
+                RestrictedCapability.OVERLAY -> DefaultRoleHelper.canDrawOverlays(context)
+                else -> true
+            }
+            if (RestrictedSettingsHelper.shouldShowUnlockDialogAfterDenial(
+                    apiLevel = provenance.apiLevel,
+                    capability = cap,
+                    isGrantedNow = granted,
+                    installerPackage = provenance.installerPackage,
+                    packageSource = provenance.packageSource,
+                    isGrapheneOs = provenance.isGrapheneOrHardenedOs
+                )
+            ) {
+                restrictedDialogCap = cap
+            }
+        }
+        roleRefreshTick++
+    }
+
+    fun launchRole(capability: RestrictedCapability?, intent: Intent) {
+        pendingRoleCap = capability
+        runCatching { roleLauncher.launch(intent) }.onFailure {
+            runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+    }
 
     val roles = remember(roleRefreshTick) { DefaultRoleHelper.snapshot(context) }
     val storeInstalled = remember(roleRefreshTick) {
@@ -561,30 +604,33 @@ fun WannamiaSetupWizardScreen(
                     ) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             RoleSetupRow("Wannamia Home Launcher", roles.isDefaultLauncher) {
-                                runCatching { context.startActivity(DefaultRoleHelper.createRequestHomeIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(null, DefaultRoleHelper.createRequestHomeIntent(context))
                             }
                             RoleSetupRow("Olvie Digital Assistant", roles.isDefaultAssistant) {
-                                runCatching { context.startActivity(DefaultRoleHelper.createRequestAssistantIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(null, DefaultRoleHelper.createRequestAssistantIntent(context))
                             }
                             RoleSetupRow("Olvie Phone (Dialer)", roles.isDefaultDialer) {
-                                runCatching { context.startActivity(DefaultRoleHelper.createRequestDialerIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(RestrictedCapability.DEFAULT_DIALER, DefaultRoleHelper.createRequestDialerIntent(context))
                             }
                             RoleSetupRow("Olvie Messages (SMS/MMS)", roles.isDefaultSmsApp) {
-                                runCatching { context.startActivity(DefaultRoleHelper.createRequestSmsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(RestrictedCapability.DEFAULT_SMS, DefaultRoleHelper.createRequestSmsIntent(context))
                             }
                             RoleSetupRow("Control Center & Taskbar Overlay", roles.canDrawOverlays) {
-                                runCatching { context.startActivity(DefaultRoleHelper.createRequestOverlayPermissionIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(RestrictedCapability.OVERLAY, DefaultRoleHelper.createRequestOverlayPermissionIntent(context))
                             }
                             RoleSetupRow("Olvie AI Keyboard", false) {
-                                runCatching { context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                                roleRefreshTick++
+                                launchRole(null, Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
                             }
                         }
+                    }
+
+                    if (provenance.isRestrictedSettingsApplicable && (!roles.isDefaultSmsApp || !roles.isDefaultDialer)) {
+                        RestrictedSettingsInlineBanner(
+                            capability = RestrictedCapability.DEFAULT_SMS,
+                            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+                            onShowGuide = { restrictedDialogCap = RestrictedCapability.DEFAULT_SMS }
+                        )
                     }
 
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -602,6 +648,26 @@ fun WannamiaSetupWizardScreen(
                 }
             }
         }
+    }
+
+    restrictedDialogCap?.let { cap ->
+        RestrictedSettingsDialog(
+            capability = cap,
+            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+            onOpenDefaultApps = { RestrictedSettingsHelper.openDefaultAppsSettings(context) },
+            onRetry = {
+                restrictedDialogCap = null
+                val retryIntent = when (cap) {
+                    RestrictedCapability.DEFAULT_SMS -> DefaultRoleHelper.createRequestSmsIntent(context)
+                    RestrictedCapability.DEFAULT_DIALER -> DefaultRoleHelper.createRequestDialerIntent(context)
+                    RestrictedCapability.OVERLAY -> DefaultRoleHelper.createRequestOverlayPermissionIntent(context)
+                    else -> RestrictedSettingsHelper.createDefaultAppsSettingsIntent()
+                }
+                launchRole(cap, retryIntent)
+            },
+            onDismiss = { restrictedDialogCap = null }
+        )
     }
 }
 

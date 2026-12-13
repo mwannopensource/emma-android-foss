@@ -94,8 +94,11 @@ import com.wannlabs.emma.core.AdaptiveReplyOption
 import com.wannlabs.emma.core.DefaultRoleHelper
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.MessagesConfig
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.dialer.DialerContact
 import com.wannlabs.emma.dialer.EmmaDialerActivity
+import com.wannlabs.emma.ui.components.RestrictedSettingsDialog
 import com.wannlabs.emma.ui.components.SecureBrowserDialog
 import com.wannlabs.emma.ui.theme.EmmaColors
 import com.wannlabs.emma.ui.theme.EmmaTheme
@@ -127,11 +130,24 @@ class EmmaMessagesActivity : ComponentActivity() {
     private var draftAttachments = mutableStateOf<List<DraftMmsAttachment>>(emptyList())
     private var pendingCameraUri: Uri? = null
     private var refreshNonce = mutableIntStateOf(0)
+    private var showRestrictedSmsDialog = mutableStateOf(false)
 
     private val roleLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
         refreshNonce.intValue += 1
+        val provenance = RestrictedSettingsHelper.inspectProvenance(this)
+        if (RestrictedSettingsHelper.shouldShowUnlockDialogAfterDenial(
+                apiLevel = provenance.apiLevel,
+                capability = RestrictedCapability.DEFAULT_SMS,
+                isGrantedNow = DefaultRoleHelper.isDefaultSmsApp(this),
+                installerPackage = provenance.installerPackage,
+                packageSource = provenance.packageSource,
+                isGrapheneOs = provenance.isGrapheneOrHardenedOs
+            )
+        ) {
+            showRestrictedSmsDialog.value = true
+        }
     }
 
     private val permLauncher = registerForActivityResult(
@@ -429,6 +445,9 @@ class EmmaMessagesActivity : ComponentActivity() {
                             onUpdateConfig = ::updateMsgConfig,
                             onRequestDefaultSms = {
                                 roleLauncher.launch(DefaultRoleHelper.createRequestSmsIntent(this@EmmaMessagesActivity))
+                            },
+                            onOpenRestrictedHelp = {
+                                showRestrictedSmsDialog.value = true
                             },
                             onMarkAllRead = {
                                 scope.launch {
@@ -755,6 +774,21 @@ class EmmaMessagesActivity : ComponentActivity() {
                         blockTrackers = storage.isSecureBrowserBlockTrackers(),
                         trustedDomains = storage.getSecureBrowserTrustedDomains(),
                         onDismiss = { openBrowserUrl = null }
+                    )
+                }
+
+                if (showRestrictedSmsDialog.value && !isDefaultSms) {
+                    val provenance = remember { RestrictedSettingsHelper.inspectProvenance(this@EmmaMessagesActivity) }
+                    RestrictedSettingsDialog(
+                        capability = RestrictedCapability.DEFAULT_SMS,
+                        isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                        onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(this@EmmaMessagesActivity) },
+                        onOpenDefaultApps = { RestrictedSettingsHelper.openDefaultAppsSettings(this@EmmaMessagesActivity) },
+                        onRetry = {
+                            showRestrictedSmsDialog.value = false
+                            roleLauncher.launch(DefaultRoleHelper.createRequestSmsIntent(this@EmmaMessagesActivity))
+                        },
+                        onDismiss = { showRestrictedSmsDialog.value = false }
                     )
                 }
             }

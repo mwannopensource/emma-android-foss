@@ -68,12 +68,16 @@ import com.wannlabs.emma.core.CallScreeningMode
 import com.wannlabs.emma.core.ContactAutoReplyRule
 import com.wannlabs.emma.core.EmmaCrashGuard
 import com.wannlabs.emma.core.EmmaSearchMode
+import com.wannlabs.emma.core.RestrictedCapability
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.core.VoiceEnginePreference
 import com.wannlabs.emma.core.WebSearchEngine
 import com.wannlabs.emma.ui.EmmaUiState
 import com.wannlabs.emma.ui.components.AppUpdateCard
 import com.wannlabs.emma.ui.components.DefaultAppsReplacementCard
 import com.wannlabs.emma.ui.components.EmmaKeyboardAndHabitsSection
+import com.wannlabs.emma.ui.components.RestrictedSettingsDialog
+import com.wannlabs.emma.ui.components.RestrictedSettingsInlineBanner
 import com.wannlabs.emma.ui.components.SecureBrowserSettingsCard
 import com.wannlabs.emma.ui.theme.EmmaColors
 import java.text.SimpleDateFormat
@@ -121,6 +125,8 @@ fun SettingsScreen(
     val timeFmt = remember { SimpleDateFormat("MMM d, h:mm a", Locale.US) }
     var activeTab by remember { mutableIntStateOf(0) }
     var safeModeActive by remember { androidx.compose.runtime.mutableStateOf(EmmaCrashGuard.isSafeModeActive(context)) }
+    val provenance = remember { RestrictedSettingsHelper.inspectProvenance(context) }
+    var showRestrictedDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -535,6 +541,14 @@ fun SettingsScreen(
                     )
 
                     SectionHeader("OPTIONAL ANDROID PERMISSIONS")
+                    if (provenance.isRestrictedSettingsApplicable) {
+                        RestrictedSettingsInlineBanner(
+                            capability = RestrictedCapability.DEFAULT_SMS,
+                            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+                            onShowGuide = { showRestrictedDialog = true }
+                        )
+                    }
                     SetupCard(
                         icon = Icons.Rounded.Security,
                         title = "SMS, Contacts, Phone, Mic & GPS",
@@ -593,6 +607,17 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(16.dp))
         }
+    }
+
+    if (showRestrictedDialog) {
+        RestrictedSettingsDialog(
+            capability = RestrictedCapability.DEFAULT_SMS,
+            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(context) },
+            onOpenDefaultApps = { RestrictedSettingsHelper.openDefaultAppsSettings(context) },
+            onRetry = null,
+            onDismiss = { showRestrictedDialog = false }
+        )
     }
 }
 
