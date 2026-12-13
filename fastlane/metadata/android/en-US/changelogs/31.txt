@@ -1,0 +1,2 @@
+- Brand-new Olvie glowing geometric "O" orb + spark app logo across Android launcher, Material You themed icon, Quick Settings tile, notifications, and widgets.
+- Fixed in-app PackageInstaller session package resolution so upgrades from debug builds to signed releases install cleanly without package-mismatch errors.

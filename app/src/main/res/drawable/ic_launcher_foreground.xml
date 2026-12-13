@@ -5,29 +5,88 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Subtle ember halo -->
-    <path
-        android:fillAlpha="0.18"
-        android:fillColor="#FF7A3D"
-        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
-    <!-- Primary 4-point radiant Emma star -->
-    <path android:pathData="M54,25 C55.6,41 67,52.4 83,54 C67,55.6 55.6,67 54,83 C52.4,67 41,55.6 25,54 C41,52.4 52.4,41 54,25 Z">
+
+    <!-- Soft ambient ember aura -->
+    <path android:pathData="M52.5,20.5 A35,35 0 1,1 52.49,20.5 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="78"
-                android:endY="78"
-                android:startX="30"
-                android:startY="28"
-                android:type="linear">
-                <item android:color="#FFE1B5" android:offset="0.0" />
-                <item android:color="#FFA54C" android:offset="0.4" />
-                <item android:color="#FF7A3D" android:offset="0.72" />
-                <item android:color="#E8513A" android:offset="1.0" />
+                android:centerX="52.5"
+                android:centerY="55.5"
+                android:gradientRadius="35"
+                android:type="radial">
+                <item android:color="#47FF8C42" android:offset="0.0" />
+                <item android:color="#1AFF6B35" android:offset="0.55" />
+                <item android:color="#00FF6B35" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Companion spark accent -->
+
+    <!-- Sculpted open geometric "O" orb ring with top-right spark aperture -->
     <path
-        android:fillColor="#FFD29A"
-        android:pathData="M74,31 C74.7,35 77,37.3 81,38 C77,38.7 74.7,41 74,45 C73.3,41 71,38.7 67,38 C71,37.3 73.3,35 74,31 Z" />
+        android:pathData="M74.78,52.37 A22.5,22.5 0 1,1 55.63,33.22"
+        android:strokeLineCap="round"
+        android:strokeWidth="8.6">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="76"
+                android:endY="80"
+                android:startX="28"
+                android:startY="30"
+                android:type="linear">
+                <item android:color="#FFF2D6" android:offset="0.0" />
+                <item android:color="#FFB457" android:offset="0.30" />
+                <item android:color="#FF7235" android:offset="0.68" />
+                <item android:color="#E04330" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Delicate inner orbital crescent glint -->
+    <path
+        android:pathData="M38.0,60.2 A15.2,15.2 0 0,0 58.2,69.6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="60"
+                android:endY="68"
+                android:startX="37"
+                android:startY="60"
+                android:type="linear">
+                <item android:color="#8FFFE8C4" android:offset="0.0" />
+                <item android:color="#00FF8F45" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Spark ambient glow -->
+    <path android:pathData="M73.5,20.0 A14.5,14.5 0 1,1 73.49,20.0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="73.5"
+                android:centerY="34.5"
+                android:gradientRadius="14.5"
+                android:type="radial">
+                <item android:color="#85FFE4B5" android:offset="0.0" />
+                <item android:color="#26FF9447" android:offset="0.55" />
+                <item android:color="#00FF7A3D" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Radiant 4-point Olvie AI spark -->
+    <path android:pathData="M73.5,23.3 C74.3,30.3 77.7,33.7 84.7,34.5 C77.7,35.3 74.3,38.7 73.5,45.7 C72.7,38.7 69.3,35.3 62.3,34.5 C69.3,33.7 72.7,30.3 73.5,23.3 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="45"
+                android:startX="63"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#FFFDF7" android:offset="0.0" />
+                <item android:color="#FFD89B" android:offset="0.48" />
+                <item android:color="#FF8F42" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

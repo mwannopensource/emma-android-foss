@@ -26,8 +26,8 @@ if [ -n "${EMMA_KEYSTORE_PASSWORD:-}" ] && [ ! -f "$KEYSTORE" ]; then
     -dname "${EMMA_CERT_DNAME:-CN=Wannlabs Emma, OU=Mobile, O=Wannlabs, C=CA}"
 fi
 
-VERSION_NAME="1.19.0"
-VERSION_CODE=30
+VERSION_NAME="1.20.0"
+VERSION_CODE=31
 
 echo "Running unit tests (directDebug & fdroidDebug)..."
 ./gradlew testDirectDebugUnitTest testFdroidDebugUnitTest --no-daemon
@@ -69,7 +69,7 @@ cat > "$ROOT/releases/emma-android-update.json" <<EOF
   "versionName": "${VERSION_NAME}",
   "apkUrl": "https://wannlabs.com/downloads/Wannlabs-Olvie-${VERSION_NAME}.apk",
   "sha256": "${SHA256}",
-  "notes": "Rebranded Emma to Olvie across the full Android suite plus Olvie AR Platform for Android XR Glasses & Phone Simulator: Power Scouter (live power level scanner + Over-9000 overload visor), MonsterDex AR (creature/item/card scanner + catchable Dex collection), Olvie Live Vision, Live OCR & Translate spatial pins, installable starter lenses (T.A.C.S., A.E.G.I.S., Card Forge, NutriScan), AI Custom Lens Builder, IMU head-tilt parallax, optical waveguide simulator, and real Jetpack XR Projected eyewear support."
+  "notes": "Brand-new Olvie glowing 'O' orb + spark app icon across launcher, widgets & notifications, plus in-app updater fix for smooth upgrades from debug builds to signed releases."
 }
 EOF
 

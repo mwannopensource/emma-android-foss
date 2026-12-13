@@ -246,10 +246,22 @@ class AppUpdater(
                     if (!info.isActive) runCatching { installer.abandonSession(info.sessionId) }
                 }
             }
+            val archivePackageName = runCatching {
+                @Suppress("DEPRECATION")
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    context.packageManager.getPackageArchiveInfo(
+                        apkFile.absolutePath,
+                        PackageManager.PackageInfoFlags.of(0)
+                    )?.packageName
+                } else {
+                    context.packageManager.getPackageArchiveInfo(apkFile.absolutePath, 0)?.packageName
+                }
+            }.getOrNull()
+            val resolvedPackageName = resolveSessionPackageName(archivePackageName, targetPackageName)
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
                 setSize(apkFile.length())
-                if (!targetPackageName.isNullOrBlank()) {
-                    setAppPackageName(targetPackageName)
+                if (!resolvedPackageName.isNullOrBlank()) {
+                    setAppPackageName(resolvedPackageName)
                 }
                 setInstallReason(PackageManager.INSTALL_REASON_USER)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -365,6 +377,17 @@ class AppUpdater(
                 val actual = digest.digest().joinToString("") { "%02x".format(it) }
                 actual.equals(expectedSha256.trim(), ignoreCase = true)
             }.getOrDefault(false)
+        }
+
+        fun resolveSessionPackageName(
+            archivePackageName: String?,
+            fallbackTargetPackageName: String?
+        ): String? {
+            val fromArchive = archivePackageName?.trim()?.takeIf { it.isNotEmpty() }
+            if (fromArchive != null) return fromArchive
+            val fallback = fallbackTargetPackageName?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            // Avoid INSTALL_FAILED_INVALID_APK when a .debug build installs a release APK
+            return if (fallback.endsWith(".debug")) null else fallback
         }
 
         fun formatInstallFailure(status: Int, rawMessage: String): String = when (status) {

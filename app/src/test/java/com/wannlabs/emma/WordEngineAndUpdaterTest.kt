@@ -432,4 +432,20 @@ class WordEngineAndUpdaterTest {
         )
         assertTrue(com.wannlabs.emma.settings.EmmaScreenshotHelper.buildScreenshotFilename().startsWith("Emma_Screenshot_"))
     }
+
+    @Test
+    fun resolveSessionPackageNamePrefersArchiveAndAvoidsDebugMismatch() {
+        assertEquals(
+            "com.wannlabs.emma",
+            AppUpdater.resolveSessionPackageName("com.wannlabs.emma", "com.wannlabs.emma.debug")
+        )
+        assertEquals(
+            null,
+            AppUpdater.resolveSessionPackageName(null, "com.wannlabs.emma.debug")
+        )
+        assertEquals(
+            "com.wannlabs.emma",
+            AppUpdater.resolveSessionPackageName(null, "com.wannlabs.emma")
+        )
+    }
 }

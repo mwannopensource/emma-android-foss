@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome Olvie "O" + spark sized for Material You adaptive icon safe zone -->
+    <path
+        android:pathData="M74.78,52.37 A22.5,22.5 0 1,1 55.63,33.22"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="8.6" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M73.5,23.3 C74.3,30.3 77.7,33.7 84.7,34.5 C77.7,35.3 74.3,38.7 73.5,45.7 C72.7,38.7 69.3,35.3 62.3,34.5 C69.3,33.7 72.7,30.3 73.5,23.3 Z" />
+</vector>

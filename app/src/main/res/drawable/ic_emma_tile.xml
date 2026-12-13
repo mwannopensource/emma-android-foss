@@ -4,14 +4,13 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Wannlabs monochrome W + orb status bar / notification mark -->
+    <!-- Monochrome Olvie "O" orb + AI spark for status bar, Quick Settings & widgets -->
+    <path
+        android:pathData="M17.54,11.73 A6.2,6.2 0 1,1 12.26,6.46"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.55" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M12,2.6 A2.4,2.4 0 1,0 12,7.4 A2.4,2.4 0 1,0 12,2.6 Z" />
-    <path
-        android:pathData="M2.6,8.2 L7.2,19.6 L12,11.4 L16.8,19.6 L21.4,8.2"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.8"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:pathData="M17.4,3.4 C17.65,5.5 18.7,6.55 20.8,6.8 C18.7,7.05 17.65,8.1 17.4,10.2 C17.15,8.1 16.1,7.05 14.0,6.8 C16.1,6.55 17.15,5.5 17.4,3.4 Z" />
 </vector>
