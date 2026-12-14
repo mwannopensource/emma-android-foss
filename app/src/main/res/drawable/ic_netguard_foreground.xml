@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.2"
+        android:fillColor="#FF7A3D"
+        android:pathData="M54,25 A29,29 0 1,1 53.99,25 Z" />
+    <!-- Firewall shield -->
+    <path android:pathData="M54,27 L77,35.5 L77,54.5 C77,69 66.5,79 54,83.5 C41.5,79 31,69 31,54.5 L31,35.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="77"
+                android:endY="83.5"
+                android:startX="31"
+                android:startY="27"
+                android:type="linear">
+                <item android:color="#FFA54C" android:offset="0.0" />
+                <item android:color="#FF7A3D" android:offset="0.52" />
+                <item android:color="#E8513A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner radar waves -->
+    <path
+        android:fillColor="#140E0B"
+        android:fillAlpha="0.42"
+        android:pathData="M54,36 L70,42 L70,54.5 C70,64.8 63,72.2 54,75.8 C45,72.2 38,64.8 38,54.5 L38,42 Z" />
+    <path
+        android:pathData="M44,58 C46.8,52.5 61.2,52.5 64,58"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M48,63 C50,59.5 58,59.5 60,63"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#FFD29A"
+        android:pathData="M54,66.5 A2.6,2.6 0 1,1 53.99,66.5 Z" />
+</vector>

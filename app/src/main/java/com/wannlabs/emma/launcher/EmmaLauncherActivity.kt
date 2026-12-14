@@ -54,6 +54,7 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storefront
@@ -94,12 +95,15 @@ import com.wannlabs.emma.camera.EmmaCameraActivity
 import com.wannlabs.emma.core.AppUpdater
 import com.wannlabs.emma.core.CalendarEventItem
 import com.wannlabs.emma.core.ControlCenterConfig
+import com.wannlabs.emma.core.DefaultRoleHelper
+import com.wannlabs.emma.core.DefaultSuiteActivator
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.EmmaConfig
 import com.wannlabs.emma.core.EmmaCrashGuard
 import com.wannlabs.emma.core.LauncherConfig
 import com.wannlabs.emma.core.ManagedAppUpdate
 import com.wannlabs.emma.core.PackageInstallEvent
+import com.wannlabs.emma.core.RestrictedSettingsHelper
 import com.wannlabs.emma.core.TaskbarConfig
 import com.wannlabs.emma.core.UpdateDownloadResult
 import com.wannlabs.emma.core.UpdateInstallEvents
@@ -111,9 +115,12 @@ import com.wannlabs.emma.search.EmmaSearchActivity
 import com.wannlabs.emma.settings.EmmaControlCenterActivity
 import com.wannlabs.emma.settings.EmmaSettingsActivity
 import com.wannlabs.emma.settings.EmmaShadeController
+import com.wannlabs.emma.ui.components.LauncherDefaultSuiteBanner
+import com.wannlabs.emma.ui.components.LauncherDefaultSuiteModal
 import com.wannlabs.emma.ui.components.SecureBrowserDialog
 import com.wannlabs.emma.ui.components.WannlabsAppInfo
 import com.wannlabs.emma.ui.components.WannlabsAppsCatalog
+import com.wannlabs.emma.ui.components.rememberDefaultSuiteController
 import com.wannlabs.emma.ui.theme.EmmaColors
 import com.wannlabs.emma.ui.theme.EmmaTheme
 import kotlinx.coroutines.Dispatchers
@@ -218,6 +225,47 @@ class EmmaLauncherActivity : ComponentActivity() {
                 val pkgNonce = packageRefreshNonce.intValue
                 val cfgNonce = resumeConfigNonce.intValue
                 val accent = remember(launcherCfg.accentTheme) { LauncherCatalog.accentColorForTheme(launcherCfg.accentTheme) }
+
+                var suiteRefreshTick by remember { mutableIntStateOf(0) }
+                var suiteBannerDismissed by remember {
+                    mutableStateOf(DefaultSuiteActivator.isHomeSuitePromptDismissed(this@EmmaLauncherActivity))
+                }
+                var showAutoSuiteModal by remember { mutableStateOf(false) }
+                val provenance = remember { RestrictedSettingsHelper.inspectProvenance(this@EmmaLauncherActivity) }
+                val browserEligible = remember { DefaultSuiteActivator.isBrowserRoleEligible(this@EmmaLauncherActivity) }
+                val roleSnapshot = remember(cfgNonce, suiteRefreshTick) {
+                    DefaultRoleHelper.snapshot(this@EmmaLauncherActivity)
+                }
+                val suiteSummary = remember(roleSnapshot, browserEligible) {
+                    DefaultSuiteActivator.summarize(
+                        snapshot = roleSnapshot,
+                        includeHome = false,
+                        includeOverlay = true,
+                        includeBrowser = browserEligible
+                    )
+                }
+                val suiteController = rememberDefaultSuiteController {
+                    suiteRefreshTick += 1
+                    resumeConfigNonce.intValue += 1
+                }
+
+                LaunchedEffect(roleSnapshot.isDefaultLauncher, suiteSummary.pendingSteps.size, suiteBannerDismissed) {
+                    if (roleSnapshot.isDefaultLauncher) {
+                        val wasDefault = DefaultSuiteActivator.wasLauncherDefaultBefore(this@EmmaLauncherActivity)
+                        if (DefaultSuiteActivator.shouldAutoOpenSuiteModalOnHomeBecomeDefault(
+                                snapshot = roleSnapshot,
+                                wasLauncherDefaultBefore = wasDefault,
+                                bannerDismissed = suiteBannerDismissed,
+                                includeBrowser = browserEligible
+                            )
+                        ) {
+                            showAutoSuiteModal = true
+                        }
+                        if (!wasDefault) {
+                            DefaultSuiteActivator.recordLauncherIsDefault(this@EmmaLauncherActivity)
+                        }
+                    }
+                }
 
                 fun triggerUpdateInstall(target: ManagedAppUpdate, autoTriggered: Boolean) {
                     if (updateJobRunning) return
@@ -557,7 +605,8 @@ class EmmaLauncherActivity : ComponentActivity() {
                         slotKey == "builtin:phone" -> launchBuiltinActivity(EmmaDialerActivity::class.java)
                         slotKey == "builtin:messages" -> launchBuiltinActivity(EmmaMessagesActivity::class.java)
                         slotKey == "builtin:emma" -> launchBuiltinActivity(MainActivity::class.java)
-                        slotKey == "builtin:browser" -> openBrowser = Triple("Private Browser", "https://duckduckgo.com/", false)
+                        slotKey == "builtin:browser" -> com.wannlabs.emma.browser.OlvieBrowserActivity.launch(this@EmmaLauncherActivity)
+                        slotKey == "builtin:netguard" -> com.wannlabs.emma.netguard.OlvieNetGuardActivity.launch(this@EmmaLauncherActivity)
                         slotKey == "builtin:apps" -> drawerOpen = true
                         slotKey == "builtin:search" -> launchBuiltinActivity(EmmaSearchActivity::class.java)
                         slotKey == "builtin:camera" -> launchBuiltinActivity(EmmaCameraActivity::class.java)
@@ -668,6 +717,23 @@ class EmmaLauncherActivity : ComponentActivity() {
                                     }
                                 }
                             }
+                        }
+
+                        // Post-launcher 1-tap default suite banner (Phone, Call Screener, Messages, Assistant, Browser, Taskbar)
+                        if (DefaultSuiteActivator.shouldShowHomeSuiteBanner(
+                                snapshot = roleSnapshot,
+                                bannerDismissed = suiteBannerDismissed,
+                                includeBrowser = browserEligible
+                            )
+                        ) {
+                            LauncherDefaultSuiteBanner(
+                                pendingSteps = suiteSummary.pendingSteps,
+                                onActivateAll = { suiteController.startSuite(includeHome = false) },
+                                onDismiss = {
+                                    suiteBannerDismissed = true
+                                    DefaultSuiteActivator.setHomeSuitePromptDismissed(this@EmmaLauncherActivity, true)
+                                }
+                            )
                         }
 
                         // Auto-detected Wannlabs App Update Banner (Emma, Mail, Calendar)
@@ -927,6 +993,23 @@ class EmmaLauncherActivity : ComponentActivity() {
                                 checkLauncherUpdates(force = true, notifyIfCurrent = true)
                             },
                             onDismiss = { customizeOpen = false }
+                        )
+                    }
+
+                    // Auto-opened 1-tap activation modal when Olvie Home first becomes default launcher
+                    if (showAutoSuiteModal && !suiteSummary.allGranted) {
+                        LauncherDefaultSuiteModal(
+                            summary = suiteSummary,
+                            isRestrictedSideload = provenance.isRestrictedSettingsApplicable,
+                            isGrapheneOs = provenance.isGrapheneOrHardenedOs,
+                            onOpenAppInfo = { RestrictedSettingsHelper.openAppInfo(this@EmmaLauncherActivity) },
+                            onActivateAll = {
+                                showAutoSuiteModal = false
+                                suiteController.startSuite(includeHome = false)
+                            },
+                            onDismiss = {
+                                showAutoSuiteModal = false
+                            }
                         )
                     }
 
@@ -1433,6 +1516,7 @@ private fun CustomizableDockSlot(
         slotKey == "builtin:phone" -> DockSpec(Icons.Rounded.Call, "Phone", Color(0xFF34D399), 0)
         slotKey == "builtin:messages" -> DockSpec(Icons.AutoMirrored.Rounded.Message, "Messages", EmmaColors.Teal, unreadSmsCount)
         slotKey == "builtin:browser" -> DockSpec(Icons.Rounded.Shield, "Browser", Color(0xFF38BDF8), 0)
+        slotKey == "builtin:netguard" -> DockSpec(Icons.Rounded.Security, "NetGuard", EmmaColors.Teal, 0)
         slotKey == "builtin:apps" -> DockSpec(Icons.Rounded.Apps, "Apps", accent, 0)
         slotKey == "builtin:search" -> DockSpec(Icons.Rounded.Search, "Search", accent, 0)
         slotKey == "builtin:camera" -> DockSpec(Icons.Rounded.CameraAlt, "Camera", EmmaColors.Peach, 0)

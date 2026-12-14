@@ -4,8 +4,15 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.wannlabs.emma.browser.BrowserBookmarkItem
+import com.wannlabs.emma.browser.BrowserDataEngine
+import com.wannlabs.emma.browser.BrowserHighlightItem
+import com.wannlabs.emma.browser.BrowserHistoryItem
+import com.wannlabs.emma.browser.BrowserSettingsConfig
+import com.wannlabs.emma.browser.BrowserTabRecord
 import com.wannlabs.emma.keyboard.ClipboardItem
 import com.wannlabs.emma.launcher.LauncherCatalog
+import com.wannlabs.emma.netguard.NetGuardConfig
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.UUID
@@ -145,16 +152,131 @@ class SecureStorage(context: Context) {
     }
 
     fun isSecureBrowserEnabled(): Boolean = prefs.getBoolean(KEY_SECURE_BROWSER_ENABLED, true)
-    fun setSecureBrowserEnabled(enabled: Boolean) =
+    fun setSecureBrowserEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_SECURE_BROWSER_ENABLED, enabled).apply()
+        val cur = getBrowserSettingsRaw()
+        if (cur != null && cur.shieldEnabled != enabled) {
+            saveBrowserSettingsRaw(cur.copy(shieldEnabled = enabled))
+        }
+    }
 
     fun isSecureBrowserAntiFingerprint(): Boolean = prefs.getBoolean(KEY_SECURE_BROWSER_ANTI_FP, true)
-    fun setSecureBrowserAntiFingerprint(enabled: Boolean) =
+    fun setSecureBrowserAntiFingerprint(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_SECURE_BROWSER_ANTI_FP, enabled).apply()
+        val cur = getBrowserSettingsRaw()
+        if (cur != null && cur.antiFingerprinting != enabled) {
+            saveBrowserSettingsRaw(cur.copy(antiFingerprinting = enabled))
+        }
+    }
 
     fun isSecureBrowserBlockTrackers(): Boolean = prefs.getBoolean(KEY_SECURE_BROWSER_BLOCK_TRACKERS, true)
-    fun setSecureBrowserBlockTrackers(enabled: Boolean) =
+    fun setSecureBrowserBlockTrackers(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_SECURE_BROWSER_BLOCK_TRACKERS, enabled).apply()
+        val cur = getBrowserSettingsRaw()
+        if (cur != null && cur.blockTrackers != enabled) {
+            saveBrowserSettingsRaw(cur.copy(blockTrackers = enabled))
+        }
+    }
+
+    private fun getBrowserSettingsRaw(): BrowserSettingsConfig? {
+        val raw = prefs.getString(KEY_BROWSER_SETTINGS, null) ?: return null
+        return runCatching { json.decodeFromString<BrowserSettingsConfig>(raw) }.getOrNull()
+    }
+
+    private fun saveBrowserSettingsRaw(cfg: BrowserSettingsConfig) {
+        prefs.edit().putString(KEY_BROWSER_SETTINGS, json.encodeToString(cfg)).apply()
+    }
+
+    fun getBrowserSettings(): BrowserSettingsConfig {
+        val stored = getBrowserSettingsRaw()
+        if (stored != null) {
+            return stored.copy(
+                defaultZoomPercent = stored.defaultZoomPercent.coerceIn(50, 250),
+                readerFontSizeSp = stored.readerFontSizeSp.coerceIn(13, 30)
+            )
+        }
+        return BrowserSettingsConfig(
+            shieldEnabled = isSecureBrowserEnabled(),
+            antiFingerprinting = isSecureBrowserAntiFingerprint(),
+            blockTrackers = isSecureBrowserBlockTrackers(),
+            searchEngine = getWebSearchEngine()
+        )
+    }
+
+    fun setBrowserSettings(config: BrowserSettingsConfig) {
+        val clean = config.copy(
+            defaultZoomPercent = config.defaultZoomPercent.coerceIn(50, 250),
+            readerFontSizeSp = config.readerFontSizeSp.coerceIn(13, 30)
+        )
+        prefs.edit()
+            .putString(KEY_BROWSER_SETTINGS, json.encodeToString(clean))
+            .putBoolean(KEY_SECURE_BROWSER_ENABLED, clean.shieldEnabled)
+            .putBoolean(KEY_SECURE_BROWSER_ANTI_FP, clean.antiFingerprinting)
+            .putBoolean(KEY_SECURE_BROWSER_BLOCK_TRACKERS, clean.blockTrackers)
+            .apply()
+    }
+
+    fun getBrowserHistory(): List<BrowserHistoryItem> {
+        val raw = prefs.getString(KEY_BROWSER_HISTORY, null) ?: return emptyList()
+        return runCatching { json.decodeFromString<List<BrowserHistoryItem>>(raw) }
+            .getOrDefault(emptyList())
+    }
+
+    fun setBrowserHistory(items: List<BrowserHistoryItem>) {
+        prefs.edit()
+            .putString(KEY_BROWSER_HISTORY, json.encodeToString(items.take(BrowserDataEngine.MAX_HISTORY_ITEMS)))
+            .apply()
+    }
+
+    fun getBrowserBookmarks(): List<BrowserBookmarkItem> {
+        val raw = prefs.getString(KEY_BROWSER_BOOKMARKS, null)
+            ?: return BrowserDataEngine.DEFAULT_BOOKMARKS
+        return runCatching { json.decodeFromString<List<BrowserBookmarkItem>>(raw) }
+            .getOrDefault(BrowserDataEngine.DEFAULT_BOOKMARKS)
+    }
+
+    fun setBrowserBookmarks(items: List<BrowserBookmarkItem>) {
+        prefs.edit()
+            .putString(KEY_BROWSER_BOOKMARKS, json.encodeToString(items.take(BrowserDataEngine.MAX_BOOKMARKS)))
+            .apply()
+    }
+
+    fun getBrowserHighlights(): List<BrowserHighlightItem> {
+        val raw = prefs.getString(KEY_BROWSER_HIGHLIGHTS, null) ?: return emptyList()
+        return runCatching { json.decodeFromString<List<BrowserHighlightItem>>(raw) }
+            .getOrDefault(emptyList())
+    }
+
+    fun setBrowserHighlights(items: List<BrowserHighlightItem>) {
+        prefs.edit()
+            .putString(KEY_BROWSER_HIGHLIGHTS, json.encodeToString(items.take(BrowserDataEngine.MAX_HIGHLIGHTS)))
+            .apply()
+    }
+
+    fun getBrowserTabs(): List<BrowserTabRecord> {
+        val raw = prefs.getString(KEY_BROWSER_TABS, null) ?: return emptyList()
+        return runCatching { json.decodeFromString<List<BrowserTabRecord>>(raw) }
+            .getOrDefault(emptyList())
+    }
+
+    fun setBrowserTabs(tabs: List<BrowserTabRecord>, activeTabId: String?) {
+        val safe = BrowserDataEngine.sanitizeTabsForPersistence(tabs)
+        prefs.edit()
+            .putString(KEY_BROWSER_TABS, json.encodeToString(safe))
+            .putString(KEY_BROWSER_ACTIVE_TAB_ID, activeTabId)
+            .apply()
+    }
+
+    fun getBrowserActiveTabId(): String? = prefs.getString(KEY_BROWSER_ACTIVE_TAB_ID, null)
+
+    fun getNetGuardConfig(): NetGuardConfig {
+        val raw = prefs.getString(KEY_NETGUARD_CONFIG, null) ?: return NetGuardConfig()
+        return runCatching { json.decodeFromString<NetGuardConfig>(raw) }.getOrDefault(NetGuardConfig())
+    }
+
+    fun setNetGuardConfig(config: NetGuardConfig) {
+        prefs.edit().putString(KEY_NETGUARD_CONFIG, json.encodeToString(config)).apply()
+    }
 
     fun getSecureBrowserTrustedDomains(): List<String> {
         val raw = prefs.getString(KEY_SECURE_BROWSER_TRUSTED_DOMAINS, null) ?: return emptyList()
@@ -491,6 +613,13 @@ class SecureStorage(context: Context) {
         private const val KEY_SECURE_BROWSER_ANTI_FP = "secure_browser_anti_fp"
         private const val KEY_SECURE_BROWSER_BLOCK_TRACKERS = "secure_browser_block_trackers"
         private const val KEY_SECURE_BROWSER_TRUSTED_DOMAINS = "secure_browser_trusted_domains"
+        private const val KEY_BROWSER_SETTINGS = "olvie_browser_settings_v1"
+        private const val KEY_BROWSER_HISTORY = "olvie_browser_history_v1"
+        private const val KEY_BROWSER_BOOKMARKS = "olvie_browser_bookmarks_v1"
+        private const val KEY_BROWSER_HIGHLIGHTS = "olvie_browser_highlights_v1"
+        private const val KEY_BROWSER_TABS = "olvie_browser_tabs_v1"
+        private const val KEY_BROWSER_ACTIVE_TAB_ID = "olvie_browser_active_tab_id_v1"
+        private const val KEY_NETGUARD_CONFIG = "olvie_netguard_config_v1"
         private const val KEY_CLIPBOARD_HISTORY = "clipboard_history_v1"
         private const val KEY_CALL_SCREENING_MODE = "call_screening_mode_v1"
         private const val KEY_CALL_SCREENING_GREETING = "call_screening_greeting_v1"

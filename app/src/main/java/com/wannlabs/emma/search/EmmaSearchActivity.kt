@@ -171,7 +171,7 @@ class EmmaSearchActivity : ComponentActivity() {
                 fun openPrivateWeb(rawQuery: String, title: String = "Olvie Private Search") {
                     val url = EmmaSearchEngine.buildWebSearchUrl(rawQuery, webEngine)
                     saveRecent(rawQuery, EmmaSearchMode.PRIVATE_WEB)
-                    browserState = title to url
+                    com.wannlabs.emma.browser.OlvieBrowserActivity.launch(this@EmmaSearchActivity, url)
                 }
 
                 fun runEmmaAiSearch(rawQuery: String) {

@@ -54,7 +54,10 @@ object TaskbarSlotLauncher {
             slotKey == "builtin:search" -> openEmmaSearch(context)
             slotKey == "builtin:apps" -> openAllAppsDrawer(context)
             slotKey == "builtin:browser" -> {
-                WannlabsAppActivity.launch(context, "browser", "Private Browser", "https://duckduckgo.com/")
+                com.wannlabs.emma.browser.OlvieBrowserActivity.launch(context)
+            }
+            slotKey == "builtin:netguard" -> {
+                com.wannlabs.emma.netguard.OlvieNetGuardActivity.launch(context)
             }
             slotKey.startsWith("wl:") -> launchWannlabsApp(context, slotKey.removePrefix("wl:"), scope)
             slotKey.startsWith("cmp:") -> launchComponentKey(context, slotKey.removePrefix("cmp:"))

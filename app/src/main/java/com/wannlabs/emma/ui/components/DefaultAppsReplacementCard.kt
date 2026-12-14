@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.NightlightRound
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Button
@@ -55,6 +56,7 @@ import com.wannlabs.emma.background.EmmaBackgroundService
 import com.wannlabs.emma.camera.EmmaCameraActivity
 import com.wannlabs.emma.core.CallScreeningMode
 import com.wannlabs.emma.core.DefaultRoleHelper
+import com.wannlabs.emma.core.DefaultSuiteActivator
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.EmmaSearchMode
 import com.wannlabs.emma.core.RestrictedCapability
@@ -91,6 +93,16 @@ fun DefaultAppsReplacementCard(
     val context = LocalContext.current
     var roleTick by remember { mutableIntStateOf(0) }
     val roles = remember(roleTick) { DefaultRoleHelper.snapshot(context) }
+    val browserEligible = remember { DefaultSuiteActivator.isBrowserRoleEligible(context) }
+    val suiteSummary = remember(roles, browserEligible) {
+        DefaultSuiteActivator.summarize(
+            snapshot = roles,
+            includeHome = true,
+            includeOverlay = true,
+            includeBrowser = browserEligible
+        )
+    }
+    val suiteController = rememberDefaultSuiteController { roleTick += 1 }
     val provenance = remember { RestrictedSettingsHelper.inspectProvenance(context) }
     var pendingCapability by remember { mutableStateOf<RestrictedCapability?>(null) }
     var restrictedDialogCap by remember { mutableStateOf<RestrictedCapability?>(null) }
@@ -134,14 +146,26 @@ fun DefaultAppsReplacementCard(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // 0. 1-Tap Full Olvie Suite Activation (Launcher + Phone + Call Screener + Messages + Assistant + Browser + Taskbar)
+        DefaultSuiteHeroCard(
+            summary = suiteSummary,
+            onActivateAll = { suiteController.startSuite(includeHome = true) }
+        )
+
         // 1. Replace Pixel Launcher (Emma Home + Wannlabs Apps + Lock Screen)
         RoleReplacementRow(
             icon = Icons.Rounded.Home,
             title = "Home Launcher & Lock Screen (Replace Pixel Launcher)",
-            description = "Replaces Pixel Launcher with Olvie Home (auto-signed-in Wannlabs Workspace, auto-updating Wannlabs apps, customizable grid/dock/clock) plus optional Olvie Lock Screen.",
+            description = "Replaces Pixel Launcher with Olvie Home and automatically steps through your remaining Olvie apps (Phone, Messages, Call Screener, Assistant, Browser & Taskbar).",
             active = roles.isDefaultLauncher,
             primaryLabel = if (roles.isDefaultLauncher) "Default Home ✓" else "Set Default Home",
-            onPrimaryClick = { roleLauncher.launch(DefaultRoleHelper.createRequestHomeIntent(context)) },
+            onPrimaryClick = {
+                if (!roles.isDefaultLauncher || !suiteSummary.allGranted) {
+                    suiteController.startSuite(includeHome = !roles.isDefaultLauncher)
+                } else {
+                    roleLauncher.launch(DefaultRoleHelper.createRequestHomeIntent(context))
+                }
+            },
             secondaryLabel = "Customize",
             onSecondaryClick = {
                 context.startActivity(
@@ -399,6 +423,38 @@ fun DefaultAppsReplacementCard(
                 context.startActivity(
                     Intent(context, EmmaFilesActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
+            }
+        )
+
+        // 5b. Replace Browser App (Olvie Private Browser)
+        RoleReplacementRow(
+            icon = Icons.Rounded.Shield,
+            title = "Olvie Browser (Replace Web Browser)",
+            description = "Multi-tab private browser with Stealth anti-fingerprinting (hides device type, OS, WebView & Client Hints), encrypted local history, Ghost tabs, Desktop View, Zoom, Highlighting, Reading Mode & Web Console.",
+            active = roles.isDefaultBrowser,
+            primaryLabel = if (roles.isDefaultBrowser) "Default Browser ✓" else "Set Default Browser",
+            onPrimaryClick = {
+                roleLauncher.launch(DefaultRoleHelper.createRequestBrowserIntent(context))
+            },
+            secondaryLabel = "Open Browser",
+            onSecondaryClick = {
+                com.wannlabs.emma.browser.OlvieBrowserActivity.launch(context)
+            }
+        )
+
+        // 5c. Olvie NetGuard (Tailscale-Safe Network Monitor & Blocker)
+        RoleReplacementRow(
+            icon = Icons.Rounded.Security,
+            title = "Olvie NetGuard (Tailscale-Safe Firewall)",
+            description = "Watch live network calls & per-app traffic while Tailscale stays connected, plus 1-tap GrapheneOS/OS app kill switches, Private DNS filtering, DNS Domain Watch & Strict Blackhole VPN modes.",
+            active = true,
+            primaryLabel = "Open NetGuard",
+            onPrimaryClick = {
+                com.wannlabs.emma.netguard.OlvieNetGuardActivity.launch(context)
+            },
+            secondaryLabel = "Browser Settings",
+            onSecondaryClick = {
+                com.wannlabs.emma.browser.OlvieBrowserActivity.launch(context, openSettings = true)
             }
         )
 

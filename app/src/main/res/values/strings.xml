@@ -16,6 +16,8 @@
     <string name="ar_glasses_app_name">Olvie AR</string>
     <string name="ar_projected_label">Olvie AR Glasses</string>
     <string name="files_app_name">Olvie Files</string>
+    <string name="browser_app_name">Olvie Browser</string>
+    <string name="netguard_app_name">Olvie NetGuard</string>
     <string name="settings_app_name">Olvie Settings</string>
     <string name="control_center_label">Olvie Control Center</string>
     <string name="circle_search_label">Olvie Circle to Search</string>

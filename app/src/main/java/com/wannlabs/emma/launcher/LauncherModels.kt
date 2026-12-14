@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Slideshow
@@ -91,7 +92,8 @@ object LauncherCatalog {
         BuiltinLauncherApp("builtin:messages", "Messages", "SMS, MMS & smart replies", Icons.AutoMirrored.Rounded.Message, Color(0xFF2DD4BF)),
         BuiltinLauncherApp("builtin:emma", "Olvie AI", "Chat, voice & assistant", Icons.Rounded.AutoAwesome, Color(0xFFFFA54C)),
         BuiltinLauncherApp("builtin:search", "Search", "AI, Private Web & device search", Icons.Rounded.Search, Color(0xFFFBBF24)),
-        BuiltinLauncherApp("builtin:browser", "Browser", "Private anti-fingerprinting browser", Icons.Rounded.Shield, Color(0xFF60A5FA))
+        BuiltinLauncherApp("builtin:browser", "Browser", "Multi-tab anti-fingerprint browser, reader & console", Icons.Rounded.Shield, Color(0xFF60A5FA)),
+        BuiltinLauncherApp("builtin:netguard", "NetGuard", "Tailscale-safe live network monitor & app blocker", Icons.Rounded.Security, Color(0xFF2DD4BF))
     )
 
     fun findBuiltinApp(key: String): BuiltinLauncherApp? =
@@ -194,7 +196,8 @@ object LauncherCatalog {
         "builtin:files" to "Olvie Files",
         "builtin:settings" to "Olvie Settings",
         "builtin:store" to "Wannamia Store",
-        "builtin:browser" to "Private Browser",
+        "builtin:browser" to "Olvie Browser",
+        "builtin:netguard" to "Olvie NetGuard",
         "builtin:apps" to "All Apps Drawer",
         "builtin:search" to "Olvie Search"
     )

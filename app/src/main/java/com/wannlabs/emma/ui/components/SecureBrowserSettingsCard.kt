@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +57,7 @@ fun SecureBrowserSettingsCard(
     onRemoveTrustedDomain: (String) -> Unit
 ) {
     var domainDraft by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     Surface(
         shape = RoundedCornerShape(18.dp),
@@ -66,10 +68,30 @@ fun SecureBrowserSettingsCard(
         Column(modifier = Modifier.padding(16.dp)) {
             SecureToggleRow(
                 title = "Anti-Fingerprinting Secure Browser",
-                subtitle = "Opens external links & third-party apps in an isolated private browser. Wannlabs apps stay trusted with SSO.",
+                subtitle = "Opens external links in Olvie's private multi-tab browser with Stealth device/browser masking. Wannlabs apps stay trusted with SSO.",
                 checked = enabled,
                 onCheckedChange = onSetEnabled
             )
+
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = { com.wannlabs.emma.browser.OlvieBrowserActivity.launch(context) },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = EmmaColors.Orange, contentColor = Color.White),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Open Olvie Browser", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+                Button(
+                    onClick = { com.wannlabs.emma.browser.OlvieBrowserActivity.launch(context, openSettings = true) },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = EmmaColors.SurfaceElevated, contentColor = EmmaColors.Teal),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Full Browser Settings", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+            }
 
             if (enabled) {
                 Spacer(Modifier.height(10.dp))

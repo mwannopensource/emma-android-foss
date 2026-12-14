@@ -70,6 +70,7 @@ import com.wannlabs.emma.auth.MailClaimResult
 import com.wannlabs.emma.auth.MailHandleCheckResult
 import com.wannlabs.emma.auth.WannlabsMailSetupClient
 import com.wannlabs.emma.core.DefaultRoleHelper
+import com.wannlabs.emma.core.DefaultSuiteActivator
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.EmmaConfig
 import com.wannlabs.emma.core.RestrictedCapability
@@ -78,8 +79,10 @@ import com.wannlabs.emma.core.WannamiaOsRuntime
 import com.wannlabs.emma.BuildConfig
 import com.wannlabs.emma.R
 import com.wannlabs.emma.ui.EmmaUiState
+import com.wannlabs.emma.ui.components.DefaultSuiteHeroCard
 import com.wannlabs.emma.ui.components.RestrictedSettingsDialog
 import com.wannlabs.emma.ui.components.RestrictedSettingsInlineBanner
+import com.wannlabs.emma.ui.components.rememberDefaultSuiteController
 import com.wannlabs.emma.ui.theme.EmmaColors
 import kotlinx.coroutines.launch
 
@@ -148,6 +151,16 @@ fun WannamiaSetupWizardScreen(
     }
 
     val roles = remember(roleRefreshTick) { DefaultRoleHelper.snapshot(context) }
+    val browserEligible = remember { DefaultSuiteActivator.isBrowserRoleEligible(context) }
+    val suiteSummary = remember(roles, browserEligible) {
+        DefaultSuiteActivator.summarize(
+            snapshot = roles,
+            includeHome = true,
+            includeOverlay = true,
+            includeBrowser = browserEligible
+        )
+    }
+    val suiteController = rememberDefaultSuiteController { roleRefreshTick++ }
     val storeInstalled = remember(roleRefreshTick) {
         context.packageManager.getLaunchIntentForPackage(EmmaConfig.WANNAMIA_STORE_PACKAGE) != null
     }
@@ -592,9 +605,13 @@ fun WannamiaSetupWizardScreen(
                 else -> {
                     Text("Make Wannamia Your Phone", color = EmmaColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        text = "Tap any item below to switch your Android defaults to Wannamia (all optional and reversible anytime).",
+                        text = "Tap once below to set Olvie Home plus all Olvie apps as default back-to-back, or configure individually.",
                         color = EmmaColors.TextSecondary,
                         fontSize = 13.sp
+                    )
+                    DefaultSuiteHeroCard(
+                        summary = suiteSummary,
+                        onActivateAll = { suiteController.startSuite(includeHome = true) }
                     )
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
@@ -604,7 +621,7 @@ fun WannamiaSetupWizardScreen(
                     ) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             RoleSetupRow("Wannamia Home Launcher", roles.isDefaultLauncher) {
-                                launchRole(null, DefaultRoleHelper.createRequestHomeIntent(context))
+                                suiteController.startSuite(includeHome = true)
                             }
                             RoleSetupRow("Olvie Digital Assistant", roles.isDefaultAssistant) {
                                 launchRole(null, DefaultRoleHelper.createRequestAssistantIntent(context))

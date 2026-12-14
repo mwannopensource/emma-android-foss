@@ -26,8 +26,8 @@ if [ -n "${EMMA_KEYSTORE_PASSWORD:-}" ] && [ ! -f "$KEYSTORE" ]; then
     -dname "${EMMA_CERT_DNAME:-CN=Wannlabs Emma, OU=Mobile, O=Wannlabs, C=CA}"
 fi
 
-VERSION_NAME="1.21.0"
-VERSION_CODE=32
+VERSION_NAME="1.22.0"
+VERSION_CODE=33
 
 echo "Running unit tests (directDebug & fdroidDebug)..."
 ./gradlew testDirectDebugUnitTest testFdroidDebugUnitTest --no-daemon
@@ -69,7 +69,7 @@ cat > "$ROOT/releases/emma-android-update.json" <<EOF
   "versionName": "${VERSION_NAME}",
   "apkUrl": "https://wannlabs.com/downloads/Wannlabs-Olvie-${VERSION_NAME}.apk",
   "sha256": "${SHA256}",
-  "notes": "GrapheneOS & Android 15/16 Restricted Settings recovery UX (1-tap App Info unlock for Default SMS, Phone, Call Screening, Accessibility & Overlay), Setup Wizard RoleManager fix, and PACKAGE_SOURCE_STORE installer sessions."
+  "notes": "Olvie Private Browser v2 (multi-tab + Ghost tabs, encrypted local history, Stealth anti-fingerprinting masking device/browser/Client Hints/X-Requested-With/WebGL/Canvas/Audio/WebRTC, Desktop View, Zoom, Highlighting, Reading Mode, live Web Console & Settings) plus Olvie NetGuard (Tailscale-compatible live app network monitor, Private DNS presets, GrapheneOS kill switches, DNS Firewall & Strict App Blackhole)."
 }
 EOF
 

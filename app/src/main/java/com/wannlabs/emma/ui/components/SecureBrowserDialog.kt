@@ -83,6 +83,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.wannlabs.emma.auth.WannlabsWebViewSso
+import com.wannlabs.emma.browser.BrowserWebViewEngine
+import com.wannlabs.emma.browser.OlvieBrowserActivity
 import com.wannlabs.emma.core.EmmaApp
 import com.wannlabs.emma.core.SecureBrowserPolicy
 import com.wannlabs.emma.ui.theme.EmmaColors
@@ -197,22 +199,22 @@ fun SecureBrowserDialog(
         if (isInternalBlankUrl(targetUrl)) return
         val trusted = SecureBrowserPolicy.isTrustedFirstPartyUrl(targetUrl, trustedDomains)
         if (!trusted) visitedUntrusted = true
-        val cm = CookieManager.getInstance()
-        cm.setAcceptCookie(true)
-        if (trusted) {
-            cm.setAcceptThirdPartyCookies(wv, true)
-            defaultUserAgent?.let { wv.settings.userAgentString = it }
-            wv.settings.cacheMode = WebSettings.LOAD_DEFAULT
-            wv.settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-        } else if (secureBrowserEnabled) {
-            cm.setAcceptThirdPartyCookies(wv, false)
-            if (antiFingerprinting) {
-                wv.settings.userAgentString = SecureBrowserPolicy.GENERIC_MOBILE_CHROME_UA
-            }
-            wv.settings.cacheMode = WebSettings.LOAD_NO_CACHE
-            wv.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            wv.settings.setGeolocationEnabled(false)
-        }
+        val browserCfg = container.storage.getBrowserSettings().copy(
+            shieldEnabled = secureBrowserEnabled,
+            antiFingerprinting = antiFingerprinting,
+            blockTrackers = blockTrackers
+        )
+        BrowserWebViewEngine.applyUrlPolicy(
+            webView = wv,
+            targetUrl = targetUrl,
+            defaultUserAgent = defaultUserAgent,
+            config = browserCfg,
+            trustedDomains = trustedDomains,
+            desktopMode = browserCfg.defaultDesktopMode,
+            zoomPercent = browserCfg.defaultZoomPercent,
+            shieldPausedForTab = false,
+            isGhost = false
+        )
     }
 
     fun navigateTo(raw: String) {
@@ -473,20 +475,16 @@ fun SecureBrowserDialog(
                     }
                     IconButton(
                         onClick = {
-                            val externalUrl = if (WannlabsWebViewSso.isBootstrapUrl(currentUrl)) initialUrl else currentUrl
-                            runCatching {
-                                context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse(redactUrlToken(externalUrl)))
-                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                )
-                            }
+                            val targetUrl = if (WannlabsWebViewSso.isBootstrapUrl(currentUrl)) initialUrl else currentUrl
+                            OlvieBrowserActivity.launch(context, redactUrlToken(targetUrl))
+                            onDismiss()
                         },
                         modifier = Modifier.size(34.dp)
                     ) {
                         Icon(
                             Icons.Rounded.OpenInBrowser,
-                            contentDescription = "Open in external browser",
-                            tint = EmmaColors.TextSecondary,
+                            contentDescription = "Open in full Olvie Browser",
+                            tint = EmmaColors.Teal,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -550,18 +548,23 @@ fun SecureBrowserDialog(
                                     )
                                     setBackgroundColor(android.graphics.Color.parseColor("#0E0F13"))
                                     defaultUserAgent = settings.userAgentString
-                                    settings.javaScriptEnabled = true
-                                    settings.domStorageEnabled = true
-                                    settings.databaseEnabled = true
-                                    settings.allowFileAccess = false
-                                    settings.allowContentAccess = true
-                                    settings.mediaPlaybackRequiresUserGesture = false
-                                    settings.javaScriptCanOpenWindowsAutomatically = true
+                                    BrowserWebViewEngine.applyBaseSettings(this)
                                     settings.setSupportMultipleWindows(false)
-                                    settings.loadWithOverviewMode = true
-                                    settings.useWideViewPort = true
-                                    @Suppress("DEPRECATION")
-                                    settings.saveFormData = false
+                                    val dialogCfg = container.storage.getBrowserSettings().copy(
+                                        shieldEnabled = secureBrowserEnabled,
+                                        antiFingerprinting = antiFingerprinting,
+                                        blockTrackers = blockTrackers
+                                    )
+                                    BrowserWebViewEngine.installDocumentStartScripts(
+                                        webView = this,
+                                        previous = null,
+                                        seed = sessionSeed,
+                                        config = dialogCfg,
+                                        trustedDomains = trustedDomains,
+                                        desktopMode = dialogCfg.defaultDesktopMode,
+                                        shieldPausedForTab = false,
+                                        installConsoleHook = false
+                                    )
 
                                     webChromeClient = object : WebChromeClient() {
                                         override fun onGeolocationPermissionsShowPrompt(

@@ -76,6 +76,9 @@
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -825,6 +828,74 @@
             <meta-data
                 android:name="android.autofill"
                 android:resource="@xml/emma_autofill_service" />
+        </service>
+
+        <!-- ============================================================= -->
+        <!-- OLVIE PRIVATE BROWSER (Multi-Tab, Anti-Fingerprint, Console)  -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".browser.OlvieBrowserActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_browser"
+            android:label="@string/browser_app_name"
+            android:launchMode="singleTask"
+            android:roundIcon="@mipmap/ic_launcher_browser"
+            android:taskAffinity="com.wannlabs.emma.browser"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================================= -->
+        <!-- OLVIE NETGUARD (Tailscale-Safe Network Monitor & Blocker)     -->
+        <!-- ============================================================= -->
+        <activity
+            android:name=".netguard.OlvieNetGuardActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_netguard"
+            android:label="@string/netguard_app_name"
+            android:launchMode="singleTask"
+            android:roundIcon="@mipmap/ic_launcher_netguard"
+            android:taskAffinity="com.wannlabs.emma.netguard"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".netguard.OlvieFirewallVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Olvie NetGuard local DNS and per-app firewall VPN tunnel." />
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
         </service>
 
         <!-- FileProvider for Camera Photo Capture, Updates, MMS PDUs & Internal Files -->

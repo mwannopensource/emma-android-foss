@@ -421,7 +421,14 @@ class EmmaTaskbarOverlay(
             "builtin:browser" -> return buildMonogramBadge(
                 glyph = "B",
                 accentHex = "#38BDF8",
-                contentDesc = "Private Browser",
+                contentDesc = "Olvie Browser",
+                onClick = onClickAction,
+                onLongClick = onLongClickAction
+            )
+            "builtin:netguard" -> return buildMonogramBadge(
+                glyph = "N",
+                accentHex = "#2DD4BF",
+                contentDesc = "Olvie NetGuard",
                 onClick = onClickAction,
                 onLongClick = onLongClickAction
             )

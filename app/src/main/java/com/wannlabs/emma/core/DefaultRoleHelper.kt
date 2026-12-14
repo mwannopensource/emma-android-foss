@@ -19,6 +19,7 @@ data class DefaultRolesSnapshot(
     val isDefaultSmsApp: Boolean = false,
     val isDefaultAssistant: Boolean = false,
     val isDefaultLauncher: Boolean = false,
+    val isDefaultBrowser: Boolean = false,
     val canPinSearchWidget: Boolean = false,
     val hasAllFilesAccess: Boolean = false,
     val canDrawOverlays: Boolean = false
@@ -39,6 +40,7 @@ object DefaultRoleHelper {
             isDefaultSmsApp = isDefaultSmsApp(context),
             isDefaultAssistant = isDefaultAssistant(context),
             isDefaultLauncher = isDefaultLauncher(context),
+            isDefaultBrowser = isDefaultBrowser(context),
             canPinSearchWidget = canPin,
             hasAllFilesAccess = hasAllFilesAccess(),
             canDrawOverlays = canDrawOverlays(context)
@@ -179,6 +181,28 @@ object DefaultRoleHelper {
             }
         }
         return Intent(Settings.ACTION_HOME_SETTINGS)
+    }
+
+    fun isDefaultBrowser(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = context.getSystemService(RoleManager::class.java)
+            if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_BROWSER)) {
+                return rm.isRoleHeld(RoleManager.ROLE_BROWSER)
+            }
+        }
+        val probe = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
+        val resolved = runCatching { context.packageManager.resolveActivity(probe, 0) }.getOrNull()
+        return resolved?.activityInfo?.packageName == context.packageName
+    }
+
+    fun createRequestBrowserIntent(context: Context): Intent {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = context.getSystemService(RoleManager::class.java)
+            if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_BROWSER)) {
+                return rm.createRequestRoleIntent(RoleManager.ROLE_BROWSER)
+            }
+        }
+        return Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
     }
 
     /**
